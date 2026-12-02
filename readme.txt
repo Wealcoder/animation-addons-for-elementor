@@ -5,7 +5,7 @@ Tags: elementor addons, elementor widgets, animation, elementor templates, eleme
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 4.2.14
+Stable tag: 4.2.15
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
  
@@ -392,6 +392,10 @@ Vendored libraries:
 * Select2 4.1.0: https://github.com/select2/select2
 
 == Changelog ==
+
+= 4.2.15 =
+* Added: Atomic (V4): Liquid Glass extension for Flexbox, Div Block and Grid. A frosted, light-bending glass surface with 8 presets (Frosted, Liquid Lens, Ripple, Crystal, Wave, Prism, Soft Blur, Jelly), glow, border and radius, set per device. Outside Chrome-based browsers it falls back to a plain blur. Its script loads only on pages that use it.
+* Added: Dashboard, AI Configuration: a "Connected apps" list shows which AI apps (Claude, ChatGPT, Cursor and others) already use this site, whether each one is connected or idle, when it was last used, and when an unused token will be removed. Each connection has a Disconnect button. Administrators see every user's connections, other users see their own.
 
 = 4.2.14 =
 * Fixed: Header / Footer: the "AllPages", "WooCommerce Shop Page" and custom post type "Singulars" (for example "Products Singulars") display choices were saved but the template never showed. They work now, without saving the template again. Popups set to the shop page also show.
