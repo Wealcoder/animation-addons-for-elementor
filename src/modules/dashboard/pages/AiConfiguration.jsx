@@ -10,6 +10,7 @@ import {
   RiFlashlightLine,
   RiErrorWarningLine,
   RiBookOpenLine,
+  RiLinkUnlinkM,
 } from "react-icons/ri";
 import { aiApi } from "@/lib/aiApi";
 
@@ -237,7 +238,7 @@ function MintError({ err }) {
   );
 }
 
-function HostedTab({ c, mcpUrl, blocked }) {
+function HostedTab({ c, mcpUrl, blocked, onChange }) {
   const [mode, setMode] = useState("quick");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
@@ -247,6 +248,7 @@ function HostedTab({ c, mcpUrl, blocked }) {
     setErr("");
     try {
       const r = await aiApi.createToken(`${c.name} ${__("token", "animation-addons-for-elementor")}`, ["read", "write"]);
+      onChange && onChange();
       if ("url" === c.quick.action) {
         copy(`${mcpUrl}/${r.token}`, __("URL copied — paste it into Server URL", "animation-addons-for-elementor"));
       } else {
@@ -317,7 +319,7 @@ function HostedTab({ c, mcpUrl, blocked }) {
   );
 }
 
-function DevTab({ c }) {
+function DevTab({ c, onChange }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const mintAndCopyPrompt = async () => {
@@ -325,6 +327,7 @@ function DevTab({ c }) {
     setErr("");
     try {
       const r = await aiApi.createToken(`${c.name} ${__("token", "animation-addons-for-elementor")}`, ["read", "write"]);
+      onChange && onChange();
       copy(c.prompt(r.token), __("Prompt copied — a real token is inside, ready to paste", "animation-addons-for-elementor"));
     } catch (e) {
       setErr(e.message);
@@ -358,6 +361,116 @@ function DevTab({ c }) {
 // The "Guide" button in the card header. Point it at the published doc.
 const GUIDE_URL = "https://animation-addons.com/docs/getting-started/connect-ai-app/";
 
+// "Your connected apps" — which AI apps already use this site, from the
+// tokens the viewer may see (their own; everyone's for an administrator).
+// Built from overview().apps (Pro: OAuth\Apps::group()).
+function ago(ts) {
+  if (!ts) return __("not used yet", "animation-addons-for-elementor");
+  const s = Math.max(0, Date.now() / 1000 - ts);
+  if (s < 90) return __("just now", "animation-addons-for-elementor");
+  if (s < 3600) return `${Math.round(s / 60)} ${__("min ago", "animation-addons-for-elementor")}`;
+  if (s < 86400) return `${Math.round(s / 3600)} ${__("h ago", "animation-addons-for-elementor")}`;
+  return `${Math.round(s / 86400)} ${__("days ago", "animation-addons-for-elementor")}`;
+}
+
+// "in 3 days" / "today" — for the unused-token cleanup date.
+function until(ts) {
+  const d = Math.ceil((ts - Date.now() / 1000) / 86400);
+  if (d <= 0) return __("today", "animation-addons-for-elementor");
+  if (d === 1) return __("tomorrow", "animation-addons-for-elementor");
+  return `${__("in", "animation-addons-for-elementor")} ${d} ${__("days", "animation-addons-for-elementor")}`;
+}
+
+function StatusDot({ status }) {
+  const on = status === "connected";
+  return (
+    <span className="relative inline-flex h-2 w-2 shrink-0">
+      {on && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#18A058] opacity-50" />}
+      <span className={"relative inline-flex h-2 w-2 rounded-full " + (on ? "bg-[#18A058]" : "bg-[#B9B9C3]")} />
+    </span>
+  );
+}
+
+function ConnectedApps({ apps, admin, onRevoke }) {
+  const [busy, setBusy] = useState(0);
+  if (!apps || !apps.length) {
+    return (
+      <div className="mb-5 flex items-center gap-2 rounded-xl border border-dashed border-border px-4 py-3 text-[12.5px] text-text-secondary">
+        <StatusDot status="idle" />
+        {__("No AI app is connected yet. Pick one below to connect it.", "animation-addons-for-elementor")}
+      </div>
+    );
+  }
+  const revoke = async (id) => {
+    setBusy(id);
+    try {
+      await onRevoke(id);
+      toast.success(__("Disconnected", "animation-addons-for-elementor"));
+    } catch (e) {
+      toast.error(e.message);
+    } finally {
+      setBusy(0);
+    }
+  };
+  return (
+    <div className="mb-6">
+      <div className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-text-secondary">
+        {admin ? __("Connected apps on this site", "animation-addons-for-elementor") : __("Your connected apps", "animation-addons-for-elementor")}
+      </div>
+      <div className="grid gap-2 sm:grid-cols-2">
+        {apps.map((g) => (
+          <div key={g.app} className="rounded-xl border border-border bg-background px-3.5 py-3">
+            <div className="flex items-center gap-2">
+              <StatusDot status={g.status} />
+              <span className="text-[13px] font-semibold text-text">{g.label}</span>
+              <span
+                className={
+                  "ml-auto rounded-full px-2 py-0.5 text-[10.5px] font-semibold " +
+                  (g.status === "connected" ? "bg-[#18A0581A] text-[#18A058]" : "bg-background-secondary text-text-secondary")
+                }
+              >
+                {g.status === "connected" ? __("Connected", "animation-addons-for-elementor") : __("Idle", "animation-addons-for-elementor")}
+              </span>
+            </div>
+            <ul className="mt-2 space-y-1.5">
+              {g.connections.map((c) => (
+                <li key={c.token_id} className="flex items-center gap-2 text-[12px] text-text-secondary">
+                  <span className="min-w-0">
+                    <span className="block truncate">
+                      {admin && <span className="font-medium text-text">{c.mine ? __("You", "animation-addons-for-elementor") : c.user} · </span>}
+                      {c.kind === "oauth" ? __("Signed in", "animation-addons-for-elementor") : __("Token", "animation-addons-for-elementor")}
+                      {" · "}
+                      {c.last_used ? (
+                        <>{__("used", "animation-addons-for-elementor")} {ago(c.last_used)}</>
+                      ) : (
+                        <span className="font-medium text-[#B7791F]">{__("Waiting for first use", "animation-addons-for-elementor")}</span>
+                      )}
+                    </span>
+                    <span className="block truncate text-[11px] opacity-80">
+                      {__("created", "animation-addons-for-elementor")} {ago(c.created)}
+                      {c.expires_unused ? <> · {__("removed", "animation-addons-for-elementor")} {until(c.expires_unused)} {__("if unused", "animation-addons-for-elementor")}</> : null}
+                    </span>
+                  </span>
+                  <button
+                    type="button"
+                    disabled={busy === c.token_id}
+                    onClick={() => revoke(c.token_id)}
+                    className="ml-auto inline-flex shrink-0 items-center gap-1 rounded-md px-1.5 py-0.5 text-[11.5px] font-medium text-text-secondary hover:bg-[#E5484D14] hover:text-[#E5484D] disabled:opacity-50"
+                    title={__("Disconnect: revokes this token", "animation-addons-for-elementor")}
+                  >
+                    <RiLinkUnlinkM size={13} />
+                    {__("Disconnect", "animation-addons-for-elementor")}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const NotAvailable = () => (
   <div className="border rounded-2xl p-6 shadow-common bg-background max-w-[560px]">
     <div className="flex gap-2 items-center">
@@ -381,14 +494,25 @@ const AiConfiguration = () => {
   };
 
   const [status, setStatus] = useState(null);
+  const [apps, setApps] = useState([]);
+  const [admin, setAdmin] = useState(false);
   const [open, setOpen] = useState("claude");
+
+  const apply = (r) => {
+    setStatus(r.status);
+    setApps(r.apps || []);
+    setAdmin(!!r.user?.admin);
+  };
+  const reload = () => aiApi.overview().then(apply);
+  const revoke = async (id) => {
+    const r = await aiApi.revokeToken(id);
+    if (r && r.overview) apply(r.overview);
+    else await reload();
+  };
 
   useEffect(() => {
     if (!boot.available) return;
-    aiApi
-      .overview()
-      .then((r) => setStatus(r.status))
-      .catch((e) => toast.error(e.message));
+    reload().catch((e) => toast.error(e.message));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -397,6 +521,23 @@ const AiConfiguration = () => {
   }
 
   const mcpUrl = status?.mcp_url || "";
+  const stateOf = (id) => (apps.find((g) => g.app === id) || {}).status;
+  const TabLabel = ({ c }) => (
+    <span className="flex items-center gap-2">
+      <span className="truncate">{c.name}</span>
+      {stateOf(c.id) && (
+        <span
+          className={
+            "ml-auto inline-flex shrink-0 items-center gap-1.5 text-[10.5px] font-semibold " +
+            (stateOf(c.id) === "connected" ? "text-[#18A058]" : "text-text-secondary")
+          }
+        >
+          <StatusDot status={stateOf(c.id)} />
+          {stateOf(c.id) === "connected" ? __("Connected", "animation-addons-for-elementor") : __("Idle", "animation-addons-for-elementor")}
+        </span>
+      )}
+    </span>
+  );
   const hosted = HOSTED_CLIENTS();
   const dev = DEV_CLIENTS(mcpUrl);
 
@@ -436,6 +577,7 @@ const AiConfiguration = () => {
         <p className="text-sm text-text-secondary">{__("Loading…", "animation-addons-for-elementor")}</p>
       ) : (
         <>
+          <ConnectedApps apps={apps} admin={admin} onRevoke={revoke} />
           <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-text-secondary">{__("Hosted chat apps", "animation-addons-for-elementor")}</div>
           <div className="grid gap-2 sm:grid-cols-3">
             {hosted.map((c) => (
@@ -448,7 +590,7 @@ const AiConfiguration = () => {
                   (open === c.id ? "border-[#7C5CFC] bg-[#7C5CFC1A] text-text" : "border-border hover:bg-background-secondary text-text-secondary")
                 }
               >
-                {c.name}
+                <TabLabel c={c} />
               </button>
             ))}
           </div>
@@ -464,13 +606,13 @@ const AiConfiguration = () => {
                   (open === c.id ? "border-[#7C5CFC] bg-[#7C5CFC1A] text-text" : "border-border hover:bg-background-secondary text-text-secondary")
                 }
               >
-                {c.name}
+                <TabLabel c={c} />
               </button>
             ))}
           </div>
 
-          {hosted.filter((c) => c.id === open).map((c) => <HostedTab key={c.id} c={c} mcpUrl={mcpUrl} blocked={status.discovery_blocked} />)}
-          {dev.filter((c) => c.id === open).map((c) => <DevTab key={c.id} c={c} />)}
+          {hosted.filter((c) => c.id === open).map((c) => <HostedTab key={c.id} c={c} mcpUrl={mcpUrl} blocked={status.discovery_blocked} onChange={reload} />)}
+          {dev.filter((c) => c.id === open).map((c) => <DevTab key={c.id} c={c} onChange={reload} />)}
         </>
       )}
 

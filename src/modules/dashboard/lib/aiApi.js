@@ -42,4 +42,5 @@ export const aiApi = {
   test: () => request("ai/test", { method: "POST" }),
   overview: () => request("connections"),
   createToken: (name, scopes) => request("tokens", { method: "POST", body: { name, scopes } }),
+  revokeToken: (id) => request(`tokens/${id}`, { method: "DELETE" }),
 };
