@@ -5,7 +5,7 @@ Tags: elementor addons, elementor widgets, animation, elementor templates, eleme
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 4.2.15
+Stable tag: 4.2.16
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
  
@@ -392,6 +392,9 @@ Vendored libraries:
 * Select2 4.1.0: https://github.com/select2/select2
 
 == Changelog ==
+
+= 4.2.16 =
+* Fixed: A critical error on PHP 7.4 right after activation (Advanced Heading, Atomic V4): public pages and the Elementor editor stopped with "Cannot make non static method ... sanitize_children() static". PHP 8 and newer were not affected.
 
 = 4.2.15 =
 * Added: Atomic (V4): Liquid Glass extension for Flexbox, Div Block and Grid. A frosted, light-bending glass surface with 8 presets (Frosted, Liquid Lens, Ripple, Crystal, Wave, Prism, Soft Blur, Jelly), glow, border and radius, set per device. Outside Chrome-based browsers it falls back to a plain blur. Its script loads only on pages that use it.

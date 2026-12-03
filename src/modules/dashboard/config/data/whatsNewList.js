@@ -12,14 +12,14 @@
  * beside v2.6.6's date and notes — a wrong answer that looks authoritative.
  * Revisit once the changelog page actually carries 4.x releases.
  *
- * TODO: `notes` are still placeholders, not the shipped 4.1.0 changelog —
- * replace them with the real highlights. `date` is set by hand per release.
+ * `notes` and `date` are set by hand per release, from changelog.txt.
  */
 export const WhatsNewData = {
-  date: "30 August 2026",
+  date: "3 December 2026",
   changelogUrl: "https://animation-addons.com/docs/changelogs/",
   notes: [
-    "Security hardening across the whole plugin.",
-    "Performance improvements and unused code removed.",
+    "Liquid Glass extension for Atomic (V4) Flexbox, Div Block and Grid.",
+    "Connected apps list in AI Configuration, with a Disconnect button.",
+    "Fixed a critical error on PHP 7.4.",
   ],
 };

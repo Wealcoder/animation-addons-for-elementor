@@ -130,15 +130,15 @@ const WizPro = () => {
                     </p>
                     <div className="mt-10 flex items-center gap-9">
                       <div>
-                        <h3 className="text-[42px] text-text">200+</h3>
+                        <h3 className="text-[42px] text-text">400+</h3>
                         <p className="text-xs text-text-secondary uppercase mt-2.5">
                           Pre-built Websites
                         </p>
                       </div>
                       <div>
-                        <h3 className="text-[42px] text-text">54+</h3>
+                        <h3 className="text-[42px] text-text">10,000+</h3>
                         <p className="text-xs text-text-secondary uppercase mt-2.5">
-                          Different Categories
+                          Section Templates
                         </p>
                       </div>
                     </div>

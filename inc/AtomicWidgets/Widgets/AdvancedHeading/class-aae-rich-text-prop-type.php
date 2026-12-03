@@ -74,7 +74,7 @@ class Aaeaddon_Rich_Text_Prop_Type extends Html_V3_Prop_Type {
 		}
 
 		if ( isset( $value['children'] ) && is_array( $value['children'] ) ) {
-			$value['children'] = self::sanitize_children( $value['children'] );
+			$value['children'] = self::aaeaddon_sanitize_children( $value['children'] );
 		}
 
 		return $value;
@@ -181,7 +181,7 @@ class Aaeaddon_Rich_Text_Prop_Type extends Html_V3_Prop_Type {
 	 * @param array $children
 	 * @return array
 	 */
-	private static function sanitize_children( array $children ): array {
+	private static function aaeaddon_sanitize_children( array $children ): array {
 		$sanitized = [];
 
 		foreach ( $children as $child ) {
@@ -198,7 +198,7 @@ class Aaeaddon_Rich_Text_Prop_Type extends Html_V3_Prop_Type {
 			}
 
 			if ( isset( $child['children'] ) && is_array( $child['children'] ) ) {
-				$clean['children'] = self::sanitize_children( $child['children'] );
+				$clean['children'] = self::aaeaddon_sanitize_children( $child['children'] );
 			}
 
 			$sanitized[] = $clean;
