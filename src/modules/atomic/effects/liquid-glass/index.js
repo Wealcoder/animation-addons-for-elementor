@@ -29,16 +29,21 @@ const HOLDER_ID = 'aae-lg-filters';
  * blur (px) + the displacement filter. `scale` is the strength at 100%
  * distortion; a preset without `freq` is blur only. Keep the key list in sync
  * with LiquidGlass\Schema::presets().
+ *
+ * `radius` is the corner rounding the preset looks right at, used when the
+ * Border Radius control is left at 0 — square corners read as a blurred box,
+ * not as glass, so enabling the effect alone has to give a usable result.
+ * Same "0 means the preset decides" rule as `blur`.
  */
 const PRESETS = {
-	'frosted': { blur: 12, freq: '0.012 0.012', octaves: 2, seed: 7, scale: 28 },
-	'liquid-lens': { blur: 10, freq: '0.0016 0.0016', octaves: 1, seed: 3, scale: 180, smooth: 3 },
-	'ripple': { blur: 8, freq: '0.004 0.014', octaves: 2, seed: 11, scale: 90, smooth: 1.5 },
-	'crystal': { blur: 5, freq: '0.04 0.04', octaves: 3, seed: 5, scale: 16 },
-	'wave': { blur: 9, freq: '0.012 0.004', octaves: 1, seed: 21, scale: 70, smooth: 1 },
-	'prism': { blur: 6, freq: '0.025 0.008', octaves: 2, seed: 13, scale: 60, saturate: 1.6 },
-	'soft-blur': { blur: 16 },
-	'jelly': { blur: 12, freq: '0.002 0.005', octaves: 2, seed: 4, scale: 210, smooth: 4 },
+	'frosted': { blur: 12, radius: 16, freq: '0.012 0.012', octaves: 2, seed: 7, scale: 28 },
+	'liquid-lens': { blur: 10, radius: 24, freq: '0.0016 0.0016', octaves: 1, seed: 3, scale: 180, smooth: 3 },
+	'ripple': { blur: 8, radius: 16, freq: '0.004 0.014', octaves: 2, seed: 11, scale: 90, smooth: 1.5 },
+	'crystal': { blur: 5, radius: 12, freq: '0.04 0.04', octaves: 3, seed: 5, scale: 16 },
+	'wave': { blur: 9, radius: 20, freq: '0.012 0.004', octaves: 1, seed: 21, scale: 70, smooth: 1 },
+	'prism': { blur: 6, radius: 16, freq: '0.025 0.008', octaves: 2, seed: 13, scale: 60, saturate: 1.6 },
+	'soft-blur': { blur: 16, radius: 16 },
+	'jelly': { blur: 12, radius: 28, freq: '0.002 0.005', octaves: 2, seed: 4, scale: 210, smooth: 4 },
 };
 
 const SHADOWS = {
@@ -184,7 +189,9 @@ export function playLiquidGlass(el, cfg) {
 		el.style.setProperty('border', `${borderWidth}px solid ${COLOR_RE.test(color) ? color : 'rgba(255,255,255,0.35)'}`);
 	}
 
-	const radius = num(r(cfg, 'radius', 0), 0, 0, 500);
+	// 0 = use the preset's own rounding (see PRESETS), like `blur` above.
+	const customRadius = num(r(cfg, 'radius', 0), 0, 0, 500);
+	const radius = customRadius > 0 ? customRadius : (preset.radius || 0);
 	if (radius > 0) el.style.setProperty('border-radius', `${radius}px`);
 
 	el[APPLIED_KEY] = true;

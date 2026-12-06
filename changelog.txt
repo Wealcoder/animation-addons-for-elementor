@@ -1,13 +1,13 @@
 
 == Changelog ==
 
-= 🌀 Animation Addons for Elementor v4.2.16 – 3rd December 2026
+= 🌀 Animation Addons for Elementor v4.2.16 – 6th December 2026
 
   - **Fixed:** A critical error on PHP 7.4 right after activation (Advanced Heading, Atomic V4): public pages and the Elementor editor stopped with "Cannot make non static method ... sanitize_children() static". PHP 8 and newer were not affected.
 
 = 🌀 Animation Addons for Elementor v4.2.15 – 2nd December 2026
 
-  - **Added:** Atomic (V4): Liquid Glass extension for Flexbox, Div Block and Grid. A frosted, light-bending glass surface with 8 presets (Frosted, Liquid Lens, Ripple, Crystal, Wave, Prism, Soft Blur, Jelly), glow, border and radius, set per device. Outside Chrome-based browsers it falls back to a plain blur. Its script loads only on pages that use it.
+  - **Added:** Atomic (V4): Liquid Glass extension for Flexbox, Div Block and Grid. A frosted, light-bending glass surface with 8 presets (Frosted, Liquid Lens, Ripple, Crystal, Wave, Prism, Soft Blur, Jelly), glow, border and radius, set per device. One switch is the whole set-up: the chosen style brings its own blur and corner rounding, so the glass looks right before anything is adjusted. Every field explains itself on its "?" mark, including what the glass needs behind it to be visible. Outside Chrome-based browsers it falls back to a plain blur. Its script loads only on pages that use it.
   - **Added:** Dashboard, AI Configuration: a "Connected apps" list shows which AI apps (Claude, ChatGPT, Cursor and others) already use this site, whether each one is connected or idle, when it was last used, and when an unused token will be removed. Each connection has a Disconnect button. Administrators see every user's connections, other users see their own.
 
 = 🌀 Animation Addons for Elementor v4.2.14 – 24th November 2026

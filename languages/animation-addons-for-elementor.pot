@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Animation Addons 4.2.14\n"
+"Project-Id-Version: Animation Addons 4.2.16\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/animation-addons-for-elementor\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-24T09:57:52+00:00\n"
+"POT-Creation-Date: 2026-12-03T06:19:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: animation-addons-for-elementor\n"
@@ -5455,6 +5455,10 @@ msgstr ""
 msgid "Image Overlay"
 msgstr ""
 
+#: inc/Atomic/LiquidGlass/Controls.php:32
+msgid "Liquid Glass"
+msgstr ""
+
 #: inc/Atomic/MouseMoveEffect/Controls.php:62
 #: inc/class-blacklist.php:831
 msgid "Mouse Move Effect"
@@ -6515,10 +6519,10 @@ msgstr ""
 #: widgets/testimonial3.php:396
 #: src/modules/atomic/element-controls/FormActionsControl.jsx:1279
 #: src/modules/dashboard/components/dashboard/RequestFeatureForm.jsx:92
-#: src/modules/dashboard/pages/AiConfiguration.jsx:149
-#: src/modules/dashboard/pages/AiConfiguration.jsx:166
-#: src/modules/dashboard/pages/AiConfiguration.jsx:185
-#: src/modules/dashboard/pages/AiConfiguration.jsx:200
+#: src/modules/dashboard/pages/AiConfiguration.jsx:150
+#: src/modules/dashboard/pages/AiConfiguration.jsx:167
+#: src/modules/dashboard/pages/AiConfiguration.jsx:186
+#: src/modules/dashboard/pages/AiConfiguration.jsx:201
 msgid "Name"
 msgstr ""
 
@@ -19093,7 +19097,7 @@ msgid "Contact list"
 msgstr ""
 
 #: src/modules/atomic/element-controls/FormActionsControl.jsx:1124
-#: src/modules/dashboard/pages/AiConfiguration.jsx:524
+#: src/modules/dashboard/pages/AiConfiguration.jsx:665
 #: src/modules/dashboard/pages/Migration.jsx:169
 msgid "Loading…"
 msgstr ""
@@ -20753,282 +20757,388 @@ msgstr ""
 msgid "Filterable Gallery"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:45
-#: src/modules/dashboard/pages/AiConfiguration.jsx:63
+#: src/modules/dashboard/pages/AiConfiguration.jsx:46
+#: src/modules/dashboard/pages/AiConfiguration.jsx:64
 msgid "Copied"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:134
+#: src/modules/dashboard/pages/AiConfiguration.jsx:135
 msgid "Open Claude connectors"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:136
+#: src/modules/dashboard/pages/AiConfiguration.jsx:137
 msgid "Team or Enterprise: an owner adds it under Organization settings → Connectors → Add → Custom. Then each member presses Connect."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:137
+#: src/modules/dashboard/pages/AiConfiguration.jsx:138
 msgid "A connector cannot be edited later. To change something, remove it and add it again."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:142
+#: src/modules/dashboard/pages/AiConfiguration.jsx:143
 msgid "No Request headers in your form? Look under Advanced. Claude has it only in some accounts; without it, use the OAuth sign-in, which needs no header and no token."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:144
-#: src/modules/dashboard/pages/AiConfiguration.jsx:161
+#: src/modules/dashboard/pages/AiConfiguration.jsx:145
+#: src/modules/dashboard/pages/AiConfiguration.jsx:162
 msgid "In Claude: Customize → Connectors → Add → Add custom connector."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:145
-#: src/modules/dashboard/pages/AiConfiguration.jsx:181
+#: src/modules/dashboard/pages/AiConfiguration.jsx:146
+#: src/modules/dashboard/pages/AiConfiguration.jsx:182
 msgid "Press the button below, then fill in the form: open \"What to enter in each field\"."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:146
+#: src/modules/dashboard/pages/AiConfiguration.jsx:147
 msgid "Press Add. Claude can work on this site now."
-msgstr ""
-
-#: src/modules/dashboard/pages/AiConfiguration.jsx:150
-#: src/modules/dashboard/pages/AiConfiguration.jsx:167
-#: src/modules/dashboard/pages/AiConfiguration.jsx:360
-msgid "MCP server URL"
 msgstr ""
 
 #: src/modules/dashboard/pages/AiConfiguration.jsx:151
 #: src/modules/dashboard/pages/AiConfiguration.jsx:168
-#: src/modules/dashboard/pages/AiConfiguration.jsx:187
-#: src/modules/dashboard/pages/AiConfiguration.jsx:202
+#: src/modules/dashboard/pages/AiConfiguration.jsx:362
+msgid "MCP server URL"
+msgstr ""
+
+#: src/modules/dashboard/pages/AiConfiguration.jsx:152
+#: src/modules/dashboard/pages/AiConfiguration.jsx:169
+#: src/modules/dashboard/pages/AiConfiguration.jsx:188
+#: src/modules/dashboard/pages/AiConfiguration.jsx:203
 msgid "Authentication"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:152
+#: src/modules/dashboard/pages/AiConfiguration.jsx:153
 msgid "Request headers → name"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:152
+#: src/modules/dashboard/pages/AiConfiguration.jsx:153
 msgid "Choose it from the list."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:153
+#: src/modules/dashboard/pages/AiConfiguration.jsx:154
 msgid "Request headers → value"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:153
-#: src/modules/dashboard/pages/AiConfiguration.jsx:186
+#: src/modules/dashboard/pages/AiConfiguration.jsx:154
+#: src/modules/dashboard/pages/AiConfiguration.jsx:187
 msgid "Press the button above to create it."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:153
+#: src/modules/dashboard/pages/AiConfiguration.jsx:154
 msgid "Paste all of it: the word \"Bearer\", a space, then the token."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:155
+#: src/modules/dashboard/pages/AiConfiguration.jsx:156
 msgid "Create token & copy header value"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:156
+#: src/modules/dashboard/pages/AiConfiguration.jsx:157
 msgid "Everyone using this connector shares that one token — revoke it anytime under Personal tokens on the full Connections page."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:162
+#: src/modules/dashboard/pages/AiConfiguration.jsx:163
 msgid "Fill in the form (open \"What to enter in each field\"), then press Continue and Add."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:163
+#: src/modules/dashboard/pages/AiConfiguration.jsx:164
 msgid "Press Connect — you log in to this site and press Allow."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:168
+#: src/modules/dashboard/pages/AiConfiguration.jsx:169
 msgid "Keep what Claude selects."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:169
+#: src/modules/dashboard/pages/AiConfiguration.jsx:170
 msgid "OAuth client"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:169
+#: src/modules/dashboard/pages/AiConfiguration.jsx:170
 msgid "Keep what Claude selects. Client ID and secret stay empty."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:180
-#: src/modules/dashboard/pages/AiConfiguration.jsx:195
+#: src/modules/dashboard/pages/AiConfiguration.jsx:181
+#: src/modules/dashboard/pages/AiConfiguration.jsx:196
 msgid "In ChatGPT: Plugins → Add → Add custom MCP server."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:182
+#: src/modules/dashboard/pages/AiConfiguration.jsx:183
 msgid "Tick \"I understand\", then Create as a plugin."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:186
-#: src/modules/dashboard/pages/AiConfiguration.jsx:201
+#: src/modules/dashboard/pages/AiConfiguration.jsx:187
+#: src/modules/dashboard/pages/AiConfiguration.jsx:202
 msgid "Server URL"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:187
+#: src/modules/dashboard/pages/AiConfiguration.jsx:188
 msgid "Not \"OAuth or no authentication\"."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:189
+#: src/modules/dashboard/pages/AiConfiguration.jsx:190
 msgid "Create token & copy ready URL"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:190
+#: src/modules/dashboard/pages/AiConfiguration.jsx:191
 msgid "The token rides inside this URL, so treat the URL like a password — revoke it anytime under Personal tokens on the full Connections page."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:196
+#: src/modules/dashboard/pages/AiConfiguration.jsx:197
 msgid "Fill in the form: open \"What to enter in each field\"."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:197
+#: src/modules/dashboard/pages/AiConfiguration.jsx:198
 msgid "Create as a plugin — you're sent here to log in and press Allow."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:236
-#: src/modules/dashboard/pages/AiConfiguration.jsx:252
-#: src/modules/dashboard/pages/AiConfiguration.jsx:268
+#: src/modules/dashboard/pages/AiConfiguration.jsx:237
+#: src/modules/dashboard/pages/AiConfiguration.jsx:253
+#: src/modules/dashboard/pages/AiConfiguration.jsx:269
 msgid "Copy the prompt below — a real personal token is minted into it."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:237
+#: src/modules/dashboard/pages/AiConfiguration.jsx:238
 msgid "Paste it into a Claude Code chat, in any project."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:238
+#: src/modules/dashboard/pages/AiConfiguration.jsx:239
 msgid "It runs the command itself and confirms the connection."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:240
+#: src/modules/dashboard/pages/AiConfiguration.jsx:241
 msgid "Terminal command"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:253
+#: src/modules/dashboard/pages/AiConfiguration.jsx:254
 msgid "Paste it into Cursor's chat (Agent/Composer), in any project."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:254
+#: src/modules/dashboard/pages/AiConfiguration.jsx:255
 msgid "It writes the file itself — restart Cursor (or reload MCP servers) once it says done."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:256
+#: src/modules/dashboard/pages/AiConfiguration.jsx:257
 msgid "Config file — .cursor/mcp.json (or ~/.cursor/mcp.json)"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:269
+#: src/modules/dashboard/pages/AiConfiguration.jsx:270
 msgid "Paste it into Codex's chat, in any project."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:270
+#: src/modules/dashboard/pages/AiConfiguration.jsx:271
 msgid "It edits the file itself — restart Codex once it says done."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:272
+#: src/modules/dashboard/pages/AiConfiguration.jsx:273
 msgid "Config file — ~/.codex/config.toml"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:292
+#: src/modules/dashboard/pages/AiConfiguration.jsx:293
 msgid "Manage personal tokens →"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:308
-#: src/modules/dashboard/pages/AiConfiguration.jsx:415
+#: src/modules/dashboard/pages/AiConfiguration.jsx:309
+#: src/modules/dashboard/pages/AiConfiguration.jsx:417
 msgid "token"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:311
+#: src/modules/dashboard/pages/AiConfiguration.jsx:313
 msgid "URL copied — paste it into Server URL"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:314
+#: src/modules/dashboard/pages/AiConfiguration.jsx:316
 msgid "Header value copied — paste it as the Authorization header's value"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:324
+#: src/modules/dashboard/pages/AiConfiguration.jsx:326
 msgid "Quick connect"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:325
+#: src/modules/dashboard/pages/AiConfiguration.jsx:327
 msgid "Sign in with OAuth"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:349
+#: src/modules/dashboard/pages/AiConfiguration.jsx:351
 msgid "One paste, no login screen — uses a personal token."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:350
+#: src/modules/dashboard/pages/AiConfiguration.jsx:352
 msgid "Each person logs in to this site and approves the app."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:355
+#: src/modules/dashboard/pages/AiConfiguration.jsx:357
 msgid "This site's host blocks /.well-known/, which ChatGPT needs for OAuth — it will say it couldn't discover OAuth settings. Use Quick connect instead."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:361
+#: src/modules/dashboard/pages/AiConfiguration.jsx:363
 msgid "MCP URL"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:370
-#: src/modules/dashboard/pages/AiConfiguration.jsx:430
+#: src/modules/dashboard/pages/AiConfiguration.jsx:372
+#: src/modules/dashboard/pages/AiConfiguration.jsx:433
 msgid "Creating…"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:378
+#: src/modules/dashboard/pages/AiConfiguration.jsx:380
 msgid "What to enter in each field"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:394
+#: src/modules/dashboard/pages/AiConfiguration.jsx:396
 msgid "Use the OAuth sign-in"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:416
+#: src/modules/dashboard/pages/AiConfiguration.jsx:419
 msgid "Prompt copied — a real token is inside, ready to paste"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:430
+#: src/modules/dashboard/pages/AiConfiguration.jsx:433
 msgid "Copy prompt (mints a token)"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:432
+#: src/modules/dashboard/pages/AiConfiguration.jsx:435
 msgid "Template copied"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:434
+#: src/modules/dashboard/pages/AiConfiguration.jsx:437
 msgid "Copy template only"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:454
-msgid "AI Configuration"
+#: src/modules/dashboard/pages/AiConfiguration.jsx:456
+msgid "not used yet"
 msgstr ""
 
 #: src/modules/dashboard/pages/AiConfiguration.jsx:458
+msgid "just now"
+msgstr ""
+
+#: src/modules/dashboard/pages/AiConfiguration.jsx:459
+msgid "min ago"
+msgstr ""
+
+#: src/modules/dashboard/pages/AiConfiguration.jsx:460
+msgid "h ago"
+msgstr ""
+
+#: src/modules/dashboard/pages/AiConfiguration.jsx:461
+msgid "days ago"
+msgstr ""
+
+#: src/modules/dashboard/pages/AiConfiguration.jsx:467
+msgid "today"
+msgstr ""
+
+#: src/modules/dashboard/pages/AiConfiguration.jsx:468
+msgid "tomorrow"
+msgstr ""
+
+#: src/modules/dashboard/pages/AiConfiguration.jsx:469
+msgid "in"
+msgstr ""
+
+#: src/modules/dashboard/pages/AiConfiguration.jsx:469
+msgid "days"
+msgstr ""
+
+#: src/modules/dashboard/pages/AiConfiguration.jsx:488
+msgid "No AI app is connected yet. Pick one below to connect it."
+msgstr ""
+
+#: src/modules/dashboard/pages/AiConfiguration.jsx:496
+msgid "Disconnected"
+msgstr ""
+
+#: src/modules/dashboard/pages/AiConfiguration.jsx:506
+msgid "Connected apps on this site"
+msgstr ""
+
+#: src/modules/dashboard/pages/AiConfiguration.jsx:506
+msgid "Your connected apps"
+msgstr ""
+
+#: src/modules/dashboard/pages/AiConfiguration.jsx:520
+#: src/modules/dashboard/pages/AiConfiguration.jsx:624
+#: src/modules/dashboard/pages/Submissions.jsx:1079
+#: src/modules/dashboard/pages/Submissions.jsx:1251
+msgid "Connected"
+msgstr ""
+
+#: src/modules/dashboard/pages/AiConfiguration.jsx:520
+#: src/modules/dashboard/pages/AiConfiguration.jsx:624
+msgid "Idle"
+msgstr ""
+
+#: src/modules/dashboard/pages/AiConfiguration.jsx:528
+msgid "You"
+msgstr ""
+
+#: src/modules/dashboard/pages/AiConfiguration.jsx:529
+msgid "Signed in"
+msgstr ""
+
+#: src/modules/dashboard/pages/AiConfiguration.jsx:529
+msgid "Token"
+msgstr ""
+
+#: src/modules/dashboard/pages/AiConfiguration.jsx:532
+msgid "used"
+msgstr ""
+
+#: src/modules/dashboard/pages/AiConfiguration.jsx:534
+msgid "Waiting for first use"
+msgstr ""
+
+#: src/modules/dashboard/pages/AiConfiguration.jsx:538
+msgid "created"
+msgstr ""
+
+#: src/modules/dashboard/pages/AiConfiguration.jsx:539
+msgid "removed"
+msgstr ""
+
+#: src/modules/dashboard/pages/AiConfiguration.jsx:539
+msgid "if unused"
+msgstr ""
+
+#: src/modules/dashboard/pages/AiConfiguration.jsx:547
+msgid "Disconnect: revokes this token"
+msgstr ""
+
+#: src/modules/dashboard/pages/AiConfiguration.jsx:550
+#: src/modules/dashboard/pages/Submissions.jsx:1137
+#: src/modules/dashboard/pages/Submissions.jsx:1309
+msgid "Disconnect"
+msgstr ""
+
+#: src/modules/dashboard/pages/AiConfiguration.jsx:567
+msgid "AI Configuration"
+msgstr ""
+
+#: src/modules/dashboard/pages/AiConfiguration.jsx:571
 msgid "This needs Animation Addons Pro, active, with the AI & Connections module on."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:500
+#: src/modules/dashboard/pages/AiConfiguration.jsx:641
 msgid "Connect an AI app"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:503
+#: src/modules/dashboard/pages/AiConfiguration.jsx:644
 msgid "One URL for Claude, ChatGPT or a coding agent to work on this site. The login happens on this site, in your browser, and you choose what the app may do."
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:517
+#: src/modules/dashboard/pages/AiConfiguration.jsx:658
 msgid "Guide"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:527
+#: src/modules/dashboard/pages/AiConfiguration.jsx:669
 msgid "Hosted chat apps"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:543
+#: src/modules/dashboard/pages/AiConfiguration.jsx:685
 msgid "Developer tools"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:572
+#: src/modules/dashboard/pages/AiConfiguration.jsx:714
 msgid "Need the full settings, personal tokens or your AI provider key? Manage them here"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:581
+#: src/modules/dashboard/pages/AiConfiguration.jsx:723
 msgid "What is MCP?"
 msgstr ""
 
@@ -21525,11 +21635,6 @@ msgstr ""
 msgid "Healthy"
 msgstr ""
 
-#: src/modules/dashboard/pages/Submissions.jsx:1079
-#: src/modules/dashboard/pages/Submissions.jsx:1251
-msgid "Connected"
-msgstr ""
-
 #: src/modules/dashboard/pages/Submissions.jsx:1080
 msgid "Key saved — verify with Pro"
 msgstr ""
@@ -21550,11 +21655,6 @@ msgstr ""
 #: src/modules/dashboard/pages/Submissions.jsx:1128
 #: src/modules/dashboard/pages/Submissions.jsx:1300
 msgid "Change"
-msgstr ""
-
-#: src/modules/dashboard/pages/Submissions.jsx:1137
-#: src/modules/dashboard/pages/Submissions.jsx:1309
-msgid "Disconnect"
 msgstr ""
 
 #. translators: %s: provider name
