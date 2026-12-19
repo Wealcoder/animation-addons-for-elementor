@@ -143,7 +143,7 @@ Off until an administrator allows it. Used when you open the template library in
 
 Off until an administrator allows it; one answer covers this service and the template library. Used when you browse, search, mark as favourite or import a starter template. Sends the search term, category or template ID. An import also downloads the template's files and images from the template's demo site.
 
-[Terms](https://animation-addons.com/terms-and-conditions/) | [Privacy](https://animation-addons.com/privacy-policy/)
+[Terms](https://www.themecrowdy.com/terms/) | [Privacy](https://www.themecrowdy.com/privacy-policy/)
 
 = 4. crowdytheme.com (preset server) =
 
