@@ -275,8 +275,9 @@ class Mailchimp_Api {
         $url = "https://{$dc}.api.mailchimp.com/3.0/lists/".trim($list_id)."/merge-fields?count=30";
         $res = self::request('GET', $url, $api);
         if ($res['http_code'] >= 200 && !empty($res['body']['merge_fields'])) {
-            update_option('aaeaddon_mailchimp_form_field', $res['body']['merge_fields']);
-            return $res['body']['merge_fields'];
+            $fields = map_deep($res['body']['merge_fields'], static fn($value) => is_string($value) ? sanitize_text_field($value) : $value);
+            update_option('aaeaddon_mailchimp_form_field', $fields);
+            return $fields;
         }
         return [];
     }

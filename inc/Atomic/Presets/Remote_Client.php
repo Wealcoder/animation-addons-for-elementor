@@ -35,7 +35,7 @@ final class Remote_Client {
 	public function fetch_manifest( string $element_type = '', string $category = '' ): array {
 		$data = $this->request( '/manifest', $element_type, $category );
 
-		return $data['presets'] ?? [];
+		return $this->clean_list( $data['presets'] ?? [] );
 	}
 
 	/**
@@ -58,7 +58,7 @@ final class Remote_Client {
 			return null;
 		}
 
-		return $data['presets'] ?? [];
+		return $this->clean_list( $data['presets'] ?? [] );
 	}
 
 	/**
@@ -82,7 +82,69 @@ final class Remote_Client {
 
 		$decoded = json_decode( wp_remote_retrieve_body( $response ), true );
 
-		return is_array( $decoded ) ? $decoded : null;
+		return is_array( $decoded ) ? $this->clean_entry( $decoded ) : null;
+	}
+
+	/**
+	 * @param mixed $entries Decoded list.
+	 * @return array<int, array>
+	 */
+	private function clean_list( $entries ): array {
+		if ( ! is_array( $entries ) ) {
+			return [];
+		}
+
+		return array_map( [ $this, 'clean_entry' ], array_values( array_filter( $entries, 'is_array' ) ) );
+	}
+
+	/**
+	 * Sanitize one answer of the server before it is cached or shown.
+	 *
+	 * Everything is plain text, except the design itself (`model`), where a
+	 * text setting may hold the same markup as a post.
+	 */
+	private function clean_entry( array $entry ): array {
+		$clean = [];
+
+		foreach ( $entry as $key => $value ) {
+			switch ( $key ) {
+				case 'id':
+					$clean[ $key ] = (int) $value;
+					break;
+				case 'pro':
+					$clean[ $key ] = (bool) $value;
+					break;
+				case 'thumbnail_url':
+					$clean[ $key ] = is_string( $value ) ? esc_url_raw( $value, [ 'https', 'http' ] ) : '';
+					break;
+				case 'model':
+					$clean[ $key ] = $this->clean_value( $value, 'wp_kses_post' );
+					break;
+				default:
+					$clean[ sanitize_text_field( (string) $key ) ] = $this->clean_value( $value, 'sanitize_text_field' );
+			}
+		}
+
+		return $clean;
+	}
+
+	/**
+	 * @param mixed    $value    Decoded JSON value.
+	 * @param callable $sanitize For text that holds markup.
+	 * @return mixed
+	 */
+	private function clean_value( $value, callable $sanitize ) {
+		if ( is_array( $value ) ) {
+			foreach ( $value as $key => $item ) {
+				$value[ $key ] = $this->clean_value( $item, $sanitize );
+			}
+
+			return $value;
+		}
+
+		// Only text with a "<" can hold markup. The rest (CSS, sizes, URLs,
+		// "&") stays exactly as the design was made.
+		return is_string( $value ) && false !== strpos( $value, '<' ) ? $sanitize( $value ) : $value;
 	}
 
 	/**

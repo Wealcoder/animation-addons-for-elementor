@@ -41,8 +41,6 @@ class Plugin
 	 */
 	use \Wealcoder\AnimationAddons\Aaeaddon_Extension_Widgets_Trait;
 
-	const LIBRARY_OPTION_KEY = 'aaeaddon_templates_library';
-
 	/**
 	 * Carrier handle for generated inline CSS (Custom Fonts, category colours).
 	 * Has no stylesheet of its own and is always enqueued, so inline CSS never
@@ -1694,64 +1692,6 @@ class Plugin
 		);
 
 		return $template_type;
-	}
-
-	/**
-	 * Get templates data.
-	 *
-	 * This function the templates data.
-	 *
-	 * @param bool $force_update Optional. Whether to force the data retrieval or * not. Default is false.
-	 *
-	 * @return array|false Templates data, or false.
-	 * @since 1.0
-	 * @access private
-	 * @static
-	 */
-	private static function get_templates_data($force_update = false)
-	{
-
-		$cache_key      = 'aaeaddon_templates_data_' . 3.1;
-		$templates_data = get_transient($cache_key);
-
-		if ($force_update || false === $templates_data) {
-
-			$timeout = ($force_update) ? 15 : 25;
-
-			$response = wp_safe_remote_get(
-				esc_url_raw(self::$instance->api_url),
-				array(
-					'timeout' => $timeout,
-					'body'    => array(
-						// Which API version is used.
-						'api_version' => 1.1,
-						// Which language to return.
-						'site_lang'   => get_bloginfo('language'),
-					),
-				)
-			);
-
-			if (is_wp_error($response) || 200 !== (int) wp_remote_retrieve_response_code($response)) {
-				set_transient($cache_key, array(), 1 * HOUR_IN_SECONDS);
-				return false;
-			}
-
-			$templates_data = json_decode(wp_remote_retrieve_body($response), true);
-
-			if (empty($templates_data) || ! is_array($templates_data)) {
-				set_transient($cache_key, array(), 1 * HOUR_IN_SECONDS);
-
-				return false;
-			}
-
-			if (isset($templates_data['library'])) {
-				update_option(self::LIBRARY_OPTION_KEY, $templates_data['library'], 'no');
-				unset($templates_data['library']);
-			}
-			set_transient($cache_key, $templates_data, 12 * HOUR_IN_SECONDS);
-		}
-
-		return $templates_data;
 	}
 
 	public static function admin_scripts($hook)

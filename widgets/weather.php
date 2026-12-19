@@ -1222,8 +1222,8 @@ class Weather extends Widget_Base {
 				return;
 			}
 
-			$current_data  = json_decode( wp_remote_retrieve_body( $current_res ) );
-			$forecast_data = json_decode( wp_remote_retrieve_body( $forecast_res ) );
+			$current_data  = $this->clean_current( json_decode( wp_remote_retrieve_body( $current_res ) ) );
+			$forecast_data = $this->clean_forecast( json_decode( wp_remote_retrieve_body( $forecast_res ) ) );
 
 			// Save in cache for 3 hours (10800 seconds)
 			set_transient( $cache_key_current, $current_data, 10800 );
@@ -1343,6 +1343,56 @@ class Weather extends Widget_Base {
 			<?php } ?>
         </div>
 		<?php
+	}
+
+	/**
+	 * Keep only what this widget prints from one API entry, sanitized.
+	 *
+	 * @param mixed $entry Decoded entry: the current weather, or one forecast step.
+	 * @return object|null Null when the entry has no temperature.
+	 */
+	private function clean_entry( $entry ) {
+		if ( ! isset( $entry->main->temp ) || ! is_numeric( $entry->main->temp ) ) {
+			return null;
+		}
+
+		$weather = isset( $entry->weather[0] ) ? $entry->weather[0] : null;
+		$text    = static function ( $value ) {
+			return is_scalar( $value ) ? sanitize_text_field( (string) $value ) : '';
+		};
+
+		return (object) [
+			'dt_txt'  => $text( $entry->dt_txt ?? '' ),
+			'main'    => (object) [
+				'temp'       => (float) $entry->main->temp,
+				'feels_like' => isset( $entry->main->feels_like ) && is_numeric( $entry->main->feels_like ) ? (float) $entry->main->feels_like : (float) $entry->main->temp,
+			],
+			'weather' => [
+				(object) [
+					'description' => $text( $weather->description ?? '' ),
+					'icon'        => preg_replace( '/[^A-Za-z0-9]/', '', $text( $weather->icon ?? '' ) ),
+				],
+			],
+		];
+	}
+
+	/**
+	 * @param mixed $data Decoded "current weather" answer.
+	 * @return object|array Empty array when the answer is not usable, e.g. a wrong API key.
+	 */
+	private function clean_current( $data ) {
+		return $this->clean_entry( $data ) ?? [];
+	}
+
+	/**
+	 * @param mixed $data Decoded "forecast" answer.
+	 * @return object|array Empty array when the answer is not usable.
+	 */
+	private function clean_forecast( $data ) {
+		$list = isset( $data->list ) && is_array( $data->list ) ? $data->list : [];
+		$list = array_values( array_filter( array_map( [ $this, 'clean_entry' ], $list ) ) );
+
+		return $list ? (object) [ 'list' => $list ] : [];
 	}
 
 	protected function render_hourly_weather( $forecast_data, $unit_symbol ) {
