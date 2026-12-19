@@ -1,7 +1,7 @@
 /* eslint-env browser */
 
 /**
- * Section header branding (logo + lock/unlock or "Try").
+ * Section header branding (our logo).
  *
  * WHY this is global and not per-section: Elementor v4's <Section> renders its
  * body inside a <Collapse unmountOnExit>. A collapsed section's body is NOT in
@@ -14,9 +14,6 @@
  * header's label text against the known AAE section titles — regardless of
  * whether that section is expanded. Runs once per editor session.
  */
-
-/* global aaeAtomicBridge */
-const IS_PRO = typeof aaeAtomicBridge !== 'undefined' && !!aaeAtomicBridge.is_pro;
 
 // The exact section titles AAE registers (must match the PHP set_label() text
 // in inc/Atomic/<Feature>/Controls.php). Used to recognise our headers in the
@@ -51,8 +48,8 @@ const AAE_SECTION_LABELS = new Set([
  * is registered in the General tab.
  *
  * Needed because branding matches on the header's TEXT, and Elementor ships its
- * own "Custom CSS" section in the Style tab. Sharing the name meant our logo and
- * "Try" link were painted onto Elementor's section (its own upgrade promo), which
+ * own "Custom CSS" section in the Style tab. Sharing the name meant our logo
+ * was painted onto Elementor's section (its own upgrade promo), which
  * looked like we had taken over their control. Outside the Style tab nothing
  * changes. */
 const AAE_STYLE_TAB_LABELS = new Set([
@@ -82,7 +79,7 @@ function brandLabel(labelEl) {
 
 	labelEl.dataset.aaeBranded = '1';
 
-	// 1. Prepend the wcf-logo icon. Make the label a flex row so the logo and
+	// Prepend the wcf-logo icon. Make the label a flex row so the logo and
 	// the section name sit vertically centred next to each other. The section
 	// name is nudged down 0.5px to optically align with the logo.
 	const nameSpan = document.createElement('span');
@@ -98,47 +95,6 @@ function brandLabel(labelEl) {
 	logoIcon.className = 'wcf-logo';
 	logoIcon.style.cssText = 'margin-right: 4px; display: inline-flex; align-items: center;';
 	labelEl.insertBefore(logoIcon, labelEl.firstChild);
-
-	// 2. Append the lock/unlock indicator to the RIGHT of the header row. We put
-	// it after the label's container (MUI ListItemText) with margin-left:auto so
-	// it sits at the section's right edge, before the collapse arrow.
-	const labelContainer = labelEl.closest('.MuiListItemText-root') || labelEl;
-
-	if (IS_PRO) {
-		const unlockIcon = document.createElement('span');
-		unlockIcon.className = 'wcfpro_text aae-icon-unlock';
-		unlockIcon.style.cssText = 'margin-left: auto; vertical-align: middle;';
-		labelContainer.insertAdjacentElement('afterend', unlockIcon);
-	} else {
-		// "Try" text FIRST, then the lock glyph. Colour comes from the logo (orange).
-		const tryLink = document.createElement('a');
-		tryLink.href = 'https://try.animation-addons.com';
-		tryLink.target = '_blank';
-		tryLink.className = 'wcfpro_text';
-		tryLink.style.cssText = 'margin-left: auto; font-size: 11px; font-weight: 500; color: #FC6848; text-decoration: none; display: inline-flex; align-items: center; gap: 3px; vertical-align: middle; transition: color .15s;';
-
-		const tryText = document.createElement('span');
-		tryText.textContent = 'Try';
-		tryText.style.transition = 'text-decoration .15s';
-		const lockGlyph = document.createElement('span');
-		lockGlyph.className = 'aae-icon-lock';
-		tryLink.appendChild(tryText);
-		tryLink.appendChild(lockGlyph);
-
-		// On hover, underline "Try" and brighten the colour so it reads as a
-		// clickable link.
-		tryLink.addEventListener('mouseenter', () => {
-			tryText.style.textDecoration = 'underline';
-			tryLink.style.color = '#FF8460';
-		});
-		tryLink.addEventListener('mouseleave', () => {
-			tryText.style.textDecoration = 'none';
-			tryLink.style.color = '#FC6848';
-		});
-
-		tryLink.addEventListener('click', (e) => e.stopPropagation());
-		labelContainer.insertAdjacentElement('afterend', tryLink);
-	}
 }
 
 let scanRafId = null;

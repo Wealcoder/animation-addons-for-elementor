@@ -2,19 +2,19 @@ import { CheckList, STAGE_BG, UTM } from "@/components/wizards/WizShared";
 
 const PLAN_FACTS = [
   "Every GSAP animation effect, plus Lottie and the preset library",
-  "41 atomic elements and 29 V4 extensions",
-  "Advanced form fields, multi-step forms, conditional fields and Create User",
-  "Dynamic Tags and PHP in Code Snippets",
+  "50 atomic elements and 29 V4 extensions",
+  "Conditional form fields, extra validation, Brevo, Mailchimp and Create User",
+  "Popups, Custom Fields and PHP in Code Snippets",
   "400+ website templates, 10,000+ sections and new templates every month",
   "Priority help desk, usually within one business day",
 ];
 
 const ROWS = [
-  { f: "V4 atomic elements", free: "30", pro: "41" },
-  { f: "V4 extensions", free: "9", pro: "29" },
+  { f: "V4 atomic elements", free: "33", pro: "50" },
+  { f: "V4 extensions", free: "11", pro: "29" },
   { f: "GSAP animation", free: "None", pro: "Every effect" },
-  { f: "Classic widgets", free: "73", pro: "102" },
-  { f: "Classic extensions", free: "7", pro: "25+" },
+  { f: "Classic widgets", free: "71", pro: "100" },
+  { f: "Classic extensions", free: "8", pro: "24" },
   { f: "Classic starter templates", free: "80+", pro: "300+" },
   { f: "V4 website templates", free: "Free selection", pro: "100+" },
   { f: "V4 section templates", free: "Free selection", pro: "500+" },
@@ -33,11 +33,11 @@ const WizGoPro = () => (
         PRO
       </span>
       <h1 className="overflow-visible m-0 p-0 text-4xl leading-[1.15] font-bold tracking-[-0.02em] text-[#020202]">
-        Access all Pro features
+        What Pro adds
       </h1>
       <p className="m-0 text-base leading-relaxed text-[#4A4A55]">
-        Unlock every premium widget, extension and template. Works with Elementor
-        3 and 4, no Elementor Pro needed.
+        A separate plugin with more widgets, animation extensions and templates.
+        The free plugin works without it.
       </p>
       <h2 className="overflow-visible m-0 mt-1 p-0 text-[15px] leading-snug font-semibold text-[#020202]">
         What Pro includes

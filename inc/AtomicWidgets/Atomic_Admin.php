@@ -590,6 +590,26 @@ final class Atomic_Admin
 			}
 		}
 
+		// Without Pro the dashboard has no switch for its extensions, so a save
+		// here must not change them. Their saved state decides whether the
+		// props stay registered (see Atomic\Bootstrap), and losing it would
+		// delete a customer's settings on the next page save.
+		if (! aaeaddon_pro_defined('VERSION')) {
+			$saved = Atomic::instance()->get_saved_extension_options();
+
+			foreach (Atomic::instance()->extensions_registry() as $slug => $entry) {
+				if (empty($entry['is_pro'])) {
+					continue;
+				}
+
+				unset($clean[$slug]);
+
+				if (isset($saved[$slug])) {
+					$clean[$slug] = true;
+				}
+			}
+		}
+
 		$updated = \Wealcoder\AnimationAddons\Compat\Key_Bridge::update_option(Atomic::EXTENSIONS_OPTION_NAME, $clean);
 
 		// Record what the user was just shown. Without this the setup wizard's

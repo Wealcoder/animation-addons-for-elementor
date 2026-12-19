@@ -31,6 +31,10 @@ import Widgets from "@/pages/Widgets";
  */
 export const LEGACY_TAB_ALIASES = {
   "free-pro": "animation-settings",
+  // The GSAP Library belongs to Pro, so without Pro there is nothing to set.
+  ...(window.WCF_ADDONS_ADMIN?.addons_config?.wcf_valid
+    ? {}
+    : { integrations: "animation-settings" }),
 };
 
 export const resolveTabKey = (tabKey) => LEGACY_TAB_ALIASES[tabKey] || tabKey;

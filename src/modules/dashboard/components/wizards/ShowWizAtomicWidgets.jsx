@@ -3,7 +3,8 @@ import React, { useEffect, useState } from "react";
 import { Switch } from "../ui/switch";
 import { Label } from "../ui/label";
 import { deviceMediaMatch } from "@/lib/utils";
-import { useActiveItem, useAtomicWidgets, useSetup } from "@/hooks/app.hooks";
+import { useActivate, useActiveItem, useAtomicWidgets, useSetup } from "@/hooks/app.hooks";
+import { hasUsableItem } from "@/lib/proAccess";
 
 /**
  * The wizard's widget step, on the V4 atomic registry.
@@ -20,6 +21,7 @@ import { useActiveItem, useAtomicWidgets, useSetup } from "@/hooks/app.hooks";
  * all-off default for a fresh site is untouched.
  */
 const ShowWizAtomicWidgets = () => {
+  const { activated } = useActivate();
   const { allAtomicWidgets } = useAtomicWidgets();
   const { updateActiveAtomicWidget, updateActiveAtomicGroupWidget } =
     useActiveItem();
@@ -49,14 +51,16 @@ const ShowWizAtomicWidgets = () => {
         <div className="mt-3 first:mt-0" key={`atomic-widget-cat-${tab}`}>
           <div className="bg-background flex justify-between items-center p-5 rounded">
             <h3 className="text-base font-medium">{catWidgets[tab].title}</h3>
-            <div className="flex items-center space-x-2">
-              <Switch
-                id={tab}
-                checked={catWidgets[tab].is_active}
-                onCheckedChange={(value) => setCheck({ value, slug: tab })}
-              />
-              <Label htmlFor={tab}>Enable All</Label>
-            </div>
+            {hasUsableItem(catWidgets[tab].elements, activated) && (
+              <div className="flex items-center space-x-2">
+                <Switch
+                  id={tab}
+                  checked={catWidgets[tab].is_active}
+                  onCheckedChange={(value) => setCheck({ value, slug: tab })}
+                />
+                <Label htmlFor={tab}>Enable All</Label>
+              </div>
+            )}
           </div>
           <div className="grid grid-cols-2 xl:grid-cols-3 gap-1 mt-1">
             {Object.keys(catWidgets[tab].elements)?.map((content, i) => (

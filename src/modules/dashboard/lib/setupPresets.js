@@ -12,10 +12,7 @@ const BASIC_EXCLUDED_CATEGORIES = ["animation"];
 /**
  * Should a "Basic" setup switch this item on?
  *
- * Free, and not an animation effect. A PRO badge is a promise to the user, so
- * a `badge_only` item — Pro-badged but shipping free code — deliberately stays
- * OFF here even though it would work: pre-enabling it would make the badge
- * read as a lie and quietly give away the upsell.
+ * Free, and not an animation effect.
  */
 const isBasicItem = (def, categoryKey) =>
   !def.is_pro && !BASIC_EXCLUDED_CATEGORIES.includes(categoryKey);
@@ -32,7 +29,7 @@ const isBasicItem = (def, categoryKey) =>
  */
 const isCustomItem = (def) => {
   if (def.is_pro && (def?.pro_only ?? false)) return isOnlyPro;
-  if (def.is_pro && !def.badge_only && !isValid) return false;
+  if (def.is_pro && !isValid) return false;
   return true;
 };
 

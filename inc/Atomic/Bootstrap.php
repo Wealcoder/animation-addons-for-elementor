@@ -11,6 +11,22 @@ final class Bootstrap {
 
 	const MIN_ELEMENTOR_VERSION = '4.0.0';
 
+	/** Extension slug => namespace under inc/Atomic/. Their effects run in Pro. */
+	const PRO_EXTENSIONS = [
+		'regular-animation'      => 'RegularAnimation',
+		'parallax'               => 'Parallax',
+		'text-animation'         => 'TextAnimation',
+		'image-animation'        => 'ImageAnimation',
+		'image-hover'            => 'ImageHover',
+		'sticky'                 => 'Sticky',
+		'horizontal-scroll-anim' => 'HorizontalScrollAnim',
+		'cursor-hover-effect'    => 'CursorHoverEffect',
+		'mouse-move-effect'      => 'MouseMoveEffect',
+		'advance-tooltip'        => 'AdvanceTooltip',
+		'tilt'                   => 'Tilt',
+		'scroll-to'              => 'ScrollTo',
+	];
+
 
 	public static function get_label( $text ) {
 		return $text;
@@ -36,99 +52,32 @@ final class Bootstrap {
 
 		$extensions = Atomic::instance();
 
-		// Schema + Controls only. The editor UI for these twelve extensions stays
-		// in the free plugin — the panel sections must keep appearing and saving
-		// on a free site, and the Schema must keep existing or Elementor erases
-		// every aae_* prop from _elementor_data on the next save.
+		// Twelve animation extensions of the separate Pro plugin. The code that
+		// animates is in Pro (inc/AtomicV4/Extensions/), not here.
 		//
-		// Their Render classes and effect bundles live in the Pro plugin
-		// (inc/AtomicV4/Extensions/). Nothing here renders them; a site without a
-		// licensed Pro shows the settings and no animation, which is the point.
-		// See animation-addons-for-elementor-pro/docs/atomic-v4/extension-frontend-migration.md.
+		//   - Schema: registered with or without Pro. Elementor deletes every
+		//     saved value whose prop it does not know, so without this a customer
+		//     who switches Pro off and saves a page loses their settings.
+		//   - Controls: only while Pro is active. Without Pro nothing would run
+		//     them, so the panel must not offer them.
+		$pro_is_active = aaeaddon_pro_defined( 'VERSION' );
 
-		// Regular (preset-based) animation — applied to every atomic widget.
-		// Frontend reads window.AAE_INTERACTIONS_ANIM[<id>].
-		if ( $extensions->is_extension_active( 'regular-animation' ) ) {
-			( new \Wealcoder\AnimationAddons\Atomic\RegularAnimation\Schema() )->register();
-			( new \Wealcoder\AnimationAddons\Atomic\RegularAnimation\Controls() )->register();
-		}
+		foreach ( self::PRO_EXTENSIONS as $slug => $namespace ) {
+			if ( ! $extensions->is_extension_active( $slug ) ) {
+				continue;
+			}
 
-		// Parallax (ScrollSmoother) — applied to every atomic widget.
-		// Frontend reads window.AAE_INTERACTIONS_PLX[<id>].
-		if ( $extensions->is_extension_active( 'parallax' ) ) {
-			( new \Wealcoder\AnimationAddons\Atomic\Parallax\Schema() )->register();
-			( new \Wealcoder\AnimationAddons\Atomic\Parallax\Controls() )->register();
-		}
+			$schema = __NAMESPACE__ . '\\' . $namespace . '\\Schema';
+			( new $schema() )->register();
 
-		// Text animation — char/word/reveal/etc. for heading-class widgets.
-		if ( $extensions->is_extension_active( 'text-animation' ) ) {
-			( new \Wealcoder\AnimationAddons\Atomic\TextAnimation\Schema() )->register();
-			( new \Wealcoder\AnimationAddons\Atomic\TextAnimation\Controls() )->register();
-		}
-
-		// Image animation — reveal/scale/stretch for e-image / e-svg.
-		// Frontend reads window.AAE_INTERACTIONS_IMG[<id>].
-		//
-		// Schema + Controls only, like its eleven siblings: the settings are
-		// editable here, Pro's Extensions\ImageAnimation\Render emits the
-		// config and runs the animation. No Pro, no animation.
-		if ( $extensions->is_extension_active( 'image-animation' ) ) {
-			( new \Wealcoder\AnimationAddons\Atomic\ImageAnimation\Schema() )->register();
-			( new \Wealcoder\AnimationAddons\Atomic\ImageAnimation\Controls() )->register();
-		}
-
-		// Image hover — cursor-following floating image overlay on any
-		// atomic widget. Frontend reads window.AAE_INTERACTIONS_IH[<id>].
-		if ( $extensions->is_extension_active( 'image-hover' ) ) {
-			( new \Wealcoder\AnimationAddons\Atomic\ImageHover\Schema() )->register();
-			( new \Wealcoder\AnimationAddons\Atomic\ImageHover\Controls() )->register();
-		}
-
-		// Sticky — pin elements
-		if ( $extensions->is_extension_active( 'sticky' ) ) {
-			( new \Wealcoder\AnimationAddons\Atomic\Sticky\Schema() )->register();
-			( new \Wealcoder\AnimationAddons\Atomic\Sticky\Controls() )->register();
-		}
-
-		// horizontal scroll animation
-		if ( $extensions->is_extension_active( 'horizontal-scroll-anim' ) ) {
-			( new \Wealcoder\AnimationAddons\Atomic\HorizontalScrollAnim\Schema() )->register();
-			( new \Wealcoder\AnimationAddons\Atomic\HorizontalScrollAnim\Controls() )->register();
-		}
-
-		// Cursor hover effect — cursor-following floating element on any
-		if ( $extensions->is_extension_active( 'cursor-hover-effect' ) ) {
-			( new \Wealcoder\AnimationAddons\Atomic\CursorHoverEffect\Schema() )->register();
-			( new \Wealcoder\AnimationAddons\Atomic\CursorHoverEffect\Controls() )->register();
-		}
-
-		// Mouse move effect — element moves based on mouse position.
-		if ( $extensions->is_extension_active( 'mouse-move-effect' ) ) {
-			( new \Wealcoder\AnimationAddons\Atomic\MouseMoveEffect\Schema() )->register();
-			( new \Wealcoder\AnimationAddons\Atomic\MouseMoveEffect\Controls() )->register();
-		}
-
-		// Advance Tooltip
-		if ( $extensions->is_extension_active( 'advance-tooltip' ) ) {
-			( new \Wealcoder\AnimationAddons\Atomic\AdvanceTooltip\Schema() )->register();
-			( new \Wealcoder\AnimationAddons\Atomic\AdvanceTooltip\Controls() )->register();
-		}
-
-		// Tilt
-		if ( $extensions->is_extension_active( 'tilt' ) ) {
-			( new \Wealcoder\AnimationAddons\Atomic\Tilt\Schema() )->register();
-			( new \Wealcoder\AnimationAddons\Atomic\Tilt\Controls() )->register();
-		}
-
-		// scrollto
-		if ( $extensions->is_extension_active( 'scroll-to' ) ) {
-			( new \Wealcoder\AnimationAddons\Atomic\ScrollTo\Schema() )->register();
-			( new \Wealcoder\AnimationAddons\Atomic\ScrollTo\Controls() )->register();
+			if ( $pro_is_active ) {
+				$controls = __NAMESPACE__ . '\\' . $namespace . '\\Controls';
+				( new $controls() )->register();
+			}
 		}
 
 		// Image Overlay — static color/gradient tint on e-image / e-svg.
-		// Fully free (Schema+Controls+Render), unlike the twelve GSAP-driven
-		// shared extensions above: it needs no JS animation runtime, just a
+		// Complete here (Schema, Controls and Render): it needs no JS, just a
 		// plain background + mix-blend-mode application. See Render.php.
 		if ( $extensions->is_extension_active( 'image-overlay' ) ) {
 			( new \Wealcoder\AnimationAddons\Atomic\ImageOverlay\Schema() )->register();

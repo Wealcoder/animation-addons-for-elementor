@@ -11,12 +11,19 @@ import {
 import { Dot } from "lucide-react";
 import { Badge } from "../ui/badge";
 import { deviceMediaMatch } from "@/lib/utils";
-import { useActiveItem, useExtensions, useSetup } from "@/hooks/app.hooks";
+import {
+  useActivate,
+  useActiveItem,
+  useExtensions,
+  useSetup,
+} from "@/hooks/app.hooks";
+import { hasUsableItem } from "@/lib/proAccess";
 import { ExtensionSettingConfig } from "@/config/extensionSettingConfig";
 import ExtensionGsapSettings from "../extentions/ExtensionGsapSettings";
 import { allSetupExtensionFn } from "@/lib/extensionService";
 
 const ShowWizExtensions = () => {
+  const { activated } = useActivate();
   const exSettings = ExtensionSettingConfig;
   const { allExtensions } = useExtensions();
   const {
@@ -60,16 +67,18 @@ const ShowWizExtensions = () => {
           <h3 className="text-base font-medium">
             {filteredGsapExtensions?.title}
           </h3>
-          <div className="flex items-center space-x-2">
-            <Switch
-              id={`enable-gsap`}
-              checked={filteredGsapExtensions?.is_active}
-              onCheckedChange={(value) =>
-                updateActiveGsapAllExtension({ value })
-              }
-            />
-            <Label htmlFor={`enable-gsap`}>Enable All</Label>
-          </div>
+          {hasUsableItem(filteredGsapExtensions?.elements, activated) && (
+            <div className="flex items-center space-x-2">
+              <Switch
+                id={`enable-gsap`}
+                checked={filteredGsapExtensions?.is_active}
+                onCheckedChange={(value) =>
+                  updateActiveGsapAllExtension({ value })
+                }
+              />
+              <Label htmlFor={`enable-gsap`}>Enable All</Label>
+            </div>
+          )}
         </div>
 
         <Accordion
@@ -118,37 +127,44 @@ const ShowWizExtensions = () => {
                         </>
                       )}
 
-                      <ExtensionGsapSettings
-                        extension={filteredGsapExtensions?.elements[extension]}
-                      >
-                        {
-                          exSettings?.find((item) => item.key === extension)
-                            ?.component
-                        }
-                      </ExtensionGsapSettings>
+                      {hasUsableItem(
+                        filteredGsapExtensions?.elements[extension]?.elements,
+                        activated
+                      ) && (
+                        <>
+                          <ExtensionGsapSettings
+                            extension={filteredGsapExtensions?.elements[extension]}
+                          >
+                            {
+                              exSettings?.find((item) => item.key === extension)
+                                ?.component
+                            }
+                          </ExtensionGsapSettings>
 
-                      <Switch
-                        checked={
-                          filteredGsapExtensions?.elements[extension]?.is_active
-                        }
-                        onCheckedChange={(value) => {
-                          value
-                            ? setOpenAccordion((prev) => [...prev, extension])
-                            : setOpenAccordion((prev) =>
-                                prev?.filter((el) => el !== extension)
-                              );
-                          updateActiveGsapGroupExtension({
-                            value,
-                            slug: extension,
-                          });
-                        }}
-                        disabled={
-                          !Object.keys(
-                            filteredGsapExtensions?.elements[extension]
-                              ?.elements
-                          )?.length
-                        }
-                      />
+                          <Switch
+                            checked={
+                              filteredGsapExtensions?.elements[extension]?.is_active
+                            }
+                            onCheckedChange={(value) => {
+                              value
+                                ? setOpenAccordion((prev) => [...prev, extension])
+                                : setOpenAccordion((prev) =>
+                                    prev?.filter((el) => el !== extension)
+                                  );
+                              updateActiveGsapGroupExtension({
+                                value,
+                                slug: extension,
+                              });
+                            }}
+                            disabled={
+                              !Object.keys(
+                                filteredGsapExtensions?.elements[extension]
+                                  ?.elements
+                              )?.length
+                            }
+                          />
+                        </>
+                      )}
                     </div>
                   </div>
                 </div>

@@ -12,8 +12,7 @@
  * ELEMENT (its own settings, the page it is on) cannot be written here —
  * define_atomic_controls() runs once per widget TYPE, not per instance — so a
  * dynamic notice passes a `source` the component resolves against the element
- * at render time (see NoticeControl.jsx; ProNoticeControl does the same with
- * `elementor.config.v4Promotions`).
+ * at render time (see NoticeControl.jsx).
  *
  * BOTH set_label() and set_meta() must be called before this is serialised:
  * Element_Control_Base types get_label(): string and get_meta(): array while

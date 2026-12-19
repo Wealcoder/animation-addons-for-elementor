@@ -44,14 +44,15 @@ const SECTIONS = [
    * The GSAP Library screen, moved in from the Integrations page (its old
    * `?tab=integrations` URL stays routable for bookmarks, same as
    * Performance's). Pro feeds the whole section through the dashboard config
-   * filter, so with Pro absent there is no data to render and the tab is
-   * filtered out below rather than shown empty.
+   * filter, so with Pro absent there is nothing to set and the tab is
+   * filtered out below.
    */
   { id: "library", schemaKey: null, label: "Library" },
 ];
 
 const HAS_LIBRARY = !!(
   typeof WCF_ADDONS_ADMIN !== "undefined" &&
+  WCF_ADDONS_ADMIN?.addons_config?.wcf_valid &&
   WCF_ADDONS_ADMIN?.addons_config?.integrations?.library
 );
 

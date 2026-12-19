@@ -225,7 +225,6 @@ return array(
 	'AAEImporter'                        => 'Aaeaddon_Content_Importer',
 	'AAEAddon_Importer'                  => 'Aaeaddon_Template_Importer',
 	'AAEAddon_Row_Actions'               => 'Aaeaddon_Row_Actions',
-	'WCFAddon_BlackList_Notice'          => 'Aaeaddon_BlackList_Notice',
 	'WCF_ADDONS_Plugin'                  => 'Aaeaddon_Plugin',
 	'WCF_Admin_Init'                     => 'Aaeaddon_Admin_Init',
 	'WCF_Button_Trait'                   => 'Aaeaddon_Button_Trait',

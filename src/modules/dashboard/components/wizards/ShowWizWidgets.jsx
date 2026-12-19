@@ -3,10 +3,12 @@ import React, { useEffect, useState } from "react";
 import { Switch } from "../ui/switch";
 import { Label } from "../ui/label";
 import { deviceMediaMatch } from "@/lib/utils";
-import { useActiveItem, useSetup, useWidgets } from "@/hooks/app.hooks";
+import { useActivate, useActiveItem, useSetup, useWidgets } from "@/hooks/app.hooks";
+import { hasUsableItem } from "@/lib/proAccess";
 import { activeFullSetupWidgetFn } from "@/lib/widgetService";
 
 const ShowWizWidgets = () => {
+  const { activated } = useActivate();
   const { allWidgets } = useWidgets();
   const { updateActiveWidget, updateActiveGroupWidget } = useActiveItem();
   const { setupType } = useSetup();
@@ -36,14 +38,16 @@ const ShowWizWidgets = () => {
         <div className="mt-3 first:mt-0">
           <div className="bg-background flex justify-between items-center p-5 rounded">
             <h3 className="text-base font-medium">{catWidgets[tab].title}</h3>
-            <div className="flex items-center space-x-2">
-              <Switch
-                id={tab}
-                checked={catWidgets[tab].is_active}
-                onCheckedChange={(value) => setCheck({ value, slug: tab })}
-              />
-              <Label htmlFor={tab}>Enable All</Label>
-            </div>
+            {hasUsableItem(catWidgets[tab].elements, activated) && (
+              <div className="flex items-center space-x-2">
+                <Switch
+                  id={tab}
+                  checked={catWidgets[tab].is_active}
+                  onCheckedChange={(value) => setCheck({ value, slug: tab })}
+                />
+                <Label htmlFor={tab}>Enable All</Label>
+              </div>
+            )}
           </div>
           <div className="grid grid-cols-2 xl:grid-cols-3 gap-1 mt-1">
             {Object.keys(catWidgets[tab].elements)?.map((content, i) => (

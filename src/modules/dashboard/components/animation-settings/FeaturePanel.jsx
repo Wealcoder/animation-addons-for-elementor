@@ -85,8 +85,9 @@ const FeaturePanel = ({
   // Settings keeps its badge without having to opt in.
   const isPro = schema?.pro !== false;
 
-  // Without Pro nothing renders these on the front end, so the panel is
-  // readable but inert rather than hidden — the point is the upsell.
+  // The code that runs these is in the separate Pro plugin. Without it there is
+  // nothing to set, so the panel says where the feature comes from instead of
+  // showing controls that do nothing.
   const locked = isPro && !hasPro;
   const dirty = JSON.stringify(draft) !== JSON.stringify(value);
 
@@ -129,7 +130,6 @@ const FeaturePanel = ({
           </span>
           <Switch
             checked={!!current}
-            disabled={locked}
             onCheckedChange={(next) => set(key, next)}
             sx={{ marginTop: "0" }}
             data-aae-field={`${feature}.${key}`}
@@ -145,7 +145,6 @@ const FeaturePanel = ({
           label={field.label}
           value={current}
           globals={globals}
-          disabled={locked}
           onChange={(next) => set(key, next)}
         />
       );
@@ -161,7 +160,6 @@ const FeaturePanel = ({
             // Radix treats "" as "no selection", but an empty string is a real
             // choice here ("Default"), so it travels as a sentinel.
             value={current === "" ? "__default__" : current ?? ""}
-            disabled={locked}
             onValueChange={(next) =>
               set(key, next === "__default__" ? "" : next)
             }
@@ -210,7 +208,6 @@ const FeaturePanel = ({
             </span>
             <Select
               value={currentValue}
-              disabled={locked}
               onValueChange={(next) =>
                 set(key, { value: next, library: "fa-solid" })
               }
@@ -254,7 +251,6 @@ const FeaturePanel = ({
             type="number"
             min={field.min}
             max={field.max}
-            disabled={locked}
             value={current ?? ""}
             data-aae-field={`${feature}.${key}`}
             onChange={(e) =>
@@ -295,7 +291,6 @@ const FeaturePanel = ({
                 >
                   <Switch
                     checked={!!row.enabled}
-                    disabled={locked}
                     onCheckedChange={(next) =>
                       setDevice(device, { enabled: next })
                     }
@@ -314,7 +309,7 @@ const FeaturePanel = ({
                     // Disabled rather than hidden when the device is off: the
                     // value is still stored, so hiding it would make switching
                     // the device back on look like it lost the setting.
-                    disabled={locked || !row.enabled}
+                    disabled={!row.enabled}
                     value={row.level ?? ""}
                     data-aae-field={`${feature}.${key}.${device}.level`}
                     onChange={(e) =>
@@ -343,7 +338,6 @@ const FeaturePanel = ({
           feature={feature}
           field={field}
           value={current}
-          disabled={locked}
           onChange={(next) => set(key, next)}
         />
       );
@@ -361,7 +355,6 @@ const FeaturePanel = ({
             min={field.min}
             max={field.max}
             step={field.step}
-            disabled={locked}
             value={current?.size ?? ""}
             data-aae-field={`${feature}.${key}`}
             onChange={(e) =>
@@ -382,6 +375,22 @@ const FeaturePanel = ({
   // otherwise — display-condition rows are two selects side by side and do not
   // fit in 420px.
   const width = schema?.width === "wide" ? "max-w-[720px]" : "max-w-[420px]";
+
+  if (locked) {
+    return (
+      <div className={`bg-background rounded-lg p-6 ${width}`} data-aae-pro-info={feature}>
+        <h3 className="text-[16px] font-medium text-[var(--900,#181B25)]">
+          {schema?.label}
+        </h3>
+        <p className="text-sm text-text-secondary mt-3">
+          {__(
+            "This feature comes with the separate Animation Addons Pro plugin. There is nothing to set here without it.",
+            "animation-addons-for-elementor",
+          )}
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className={`bg-background rounded-lg p-6 ${width}`}>
@@ -466,15 +475,6 @@ const FeaturePanel = ({
         </p>
       )}
 
-      {locked && (
-        <p className="text-[12px] text-[var(--600,#525866)] mt-2">
-          {__(
-            "Animation Addons Pro renders this. Settings here are saved, but nothing shows on the front end until Pro is active.",
-            "animation-addons-for-elementor",
-          )}
-        </p>
-      )}
-
       {enableField && (
         <div className="flex flex-row items-center justify-between gap-3 mt-6">
           <span className="text-[13px] text-[var(--900,#181B25)]">
@@ -483,7 +483,6 @@ const FeaturePanel = ({
           <span className="flex items-center gap-2">
             <Switch
               checked={!!draft?.enable}
-              disabled={locked}
               onCheckedChange={(next) => set("enable", next)}
               sx={{ marginTop: "0" }}
               data-aae-field={`${feature}.enable`}

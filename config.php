@@ -2529,7 +2529,7 @@ return array(
 							'cTab' => 'all',
 						),
 						'is_upcoming'  => false,
-						'is_pro'       => false,
+						'is_pro'       => true,
 						'is_extension' => false,
 						'keywords'     => array(
 							'gallery with filters',

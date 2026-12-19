@@ -993,16 +993,21 @@ class Feature_Posts extends Widget_Base
 				'label'   => esc_html__('Meta', 'animation-addons-for-elementor'),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'comments',
-				'options' => [
-					'author'   => esc_html__('Author', 'animation-addons-for-elementor'),
-					'view'     => esc_html__('View', 'animation-addons-for-elementor'),
-					'date'     => esc_html__('Date', 'animation-addons-for-elementor'),
-					'time'     => esc_html__('Time', 'animation-addons-for-elementor'),
-					'time-ago' => esc_html__('Time Ago', 'animation-addons-for-elementor'),
-					'comments' => esc_html__('Comments', 'animation-addons-for-elementor'),
-					'reviews'    => esc_html__('Reviews', 'animation-addons-for-elementor'),
-					'read-later' => esc_html__('Read Later', 'animation-addons-for-elementor'),
-				],
+				'options' => array_merge(
+					[
+						'author'   => esc_html__('Author', 'animation-addons-for-elementor'),
+						'view'     => esc_html__('View', 'animation-addons-for-elementor'),
+						'date'     => esc_html__('Date', 'animation-addons-for-elementor'),
+						'time'     => esc_html__('Time', 'animation-addons-for-elementor'),
+						'time-ago' => esc_html__('Time Ago', 'animation-addons-for-elementor'),
+						'comments' => esc_html__('Comments', 'animation-addons-for-elementor'),
+						'reviews'    => esc_html__('Reviews', 'animation-addons-for-elementor'),
+					],
+					// The Save button's script is in the Pro plugin.
+					aaeaddon_pro_defined( 'VERSION' )
+						? [ 'read-later' => esc_html__('Read Later', 'animation-addons-for-elementor') ]
+						: []
+				),
 			]
 		);
 

@@ -13,6 +13,7 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import ProConfirmDialog from "./ProConfirmDialog";
 import { useActivate } from "@/hooks/app.hooks";
+import { canUseItem } from "@/lib/proAccess";
 import ExtensionCardSettings from "../extentions/ExtensionCardSettings";
 
 const WidgetCard = ({
@@ -42,31 +43,11 @@ const WidgetCard = ({
   const parts = widget?.parts ?? [];
   const [partsOpen, setPartsOpen] = useState(false);
 
-  const checkStatus = () => {
-    if (widget?.is_pro && (widget?.pro_only ?? false)) {
-      if (activated?.product_status?.item_id === 13) {
-        return true;
-      } else {
-        return false;
-      }
-    } else if (widget?.is_pro) {
-      if (activated.wcf_valid) {
-        return true;
-      } else {
-        return false;
-      }
-    } else {
-      return true;
-    }
-  };
+  const usable = canUseItem(widget, activated);
 
   const setCheck = (value, slug) => {
-    if (checkStatus()) {
-      if (updateActiveItem) {
-        updateActiveItem({ value, slug });
-      }
-    } else {
-      setOpen(value);
+    if (updateActiveItem) {
+      updateActiveItem({ value, slug });
     }
   };
 
@@ -277,10 +258,9 @@ const WidgetCard = ({
               </div>
             </div>
             <div className="flex justify-end items-center gap-2 shrink-0">
-              {exSettings && (
+              {exSettings && usable && (
                 <div>
                   <ExtensionCardSettings
-                    disabled={!checkStatus()}
                     defaultOpen={settingOpen === slug ? true : false}
                   >
                     {exSettings}
@@ -290,23 +270,30 @@ const WidgetCard = ({
 
               {widget?.is_upcoming ? (
                 ""
+              ) : !usable ? (
+                // Not part of this plugin, so there is no switch to show.
+                <button
+                  type="button"
+                  data-aae-get-pro={slug}
+                  onClick={() => setOpen(true)}
+                  className="bg-transparent border-0 p-0 cursor-pointer text-sm text-label hover:text-text underline whitespace-nowrap"
+                >
+                  {__("Get Pro", "animation-addons-for-elementor")}
+                </button>
               ) : (
                 <div>
                   {/*
                     `auto_with_pro` (AI & Connections): no user switch. It is on
-                    whenever a Pro licence is active and locked off without one —
-                    Pro's Platform\Bootstrap::enabled() follows the licence, not
-                    the saved option, so the switch only reports that.
+                    whenever a Pro licence is active, so the switch only
+                    reports that.
                   */}
                   <Switch
-                    disabled={widget?.auto_with_pro || widget?.is_upcoming || isDisable}
-                    checked={widget?.auto_with_pro ? checkStatus() : widget?.is_active}
+                    disabled={widget?.auto_with_pro || isDisable}
+                    checked={widget?.auto_with_pro ? true : widget?.is_active}
                     onCheckedChange={(value) => setCheck(value, slug)}
                     title={
                       widget?.auto_with_pro
-                        ? checkStatus()
-                          ? __("Always on with an active Pro licence", "animation-addons-for-elementor")
-                          : __("Turns on automatically when you activate a Pro licence", "animation-addons-for-elementor")
+                        ? __("Always on with an active Pro licence", "animation-addons-for-elementor")
                         : undefined
                     }
                   />

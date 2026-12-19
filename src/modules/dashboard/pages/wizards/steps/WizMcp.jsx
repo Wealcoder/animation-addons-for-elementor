@@ -9,7 +9,7 @@ const FEATURES = [
 ];
 
 const HOW_TO = [
-  "In the Animation Addons dashboard, open Extensions and turn on AI & Connections.",
+  "Install and activate Animation Addons Pro, then open AI Configuration in the dashboard.",
   "In Claude or ChatGPT, add a custom connector with your website address.",
   "Sign in with your WordPress account and approve the connection.",
   "Start a new chat and describe the page or animation you want.",

@@ -426,11 +426,6 @@ class Aaeaddon_Admin_Init
 		$ai        = 'admin.php?page=aaeaddon_settings&tab=ai-configuration';
 
 		add_submenu_page(self::MENU_PAGE_SLUG, esc_html__('Templates Library', 'animation-addons-for-elementor'), esc_html__('Templates Library', 'animation-addons-for-elementor'), 'manage_options', $templates, null);
-		if (! self::ai_configuration_available()) {
-			// Without Pro the tab opens on its own "needs Pro" screen.
-			add_submenu_page(self::MENU_PAGE_SLUG, esc_html__('AI & MCP', 'animation-addons-for-elementor'), esc_html__('AI & MCP', 'animation-addons-for-elementor'), 'manage_options', $ai, null);
-			add_filter('submenu_file', array(__CLASS__, 'highlight_ai_configuration'));
-		}
 		add_filter('submenu_file', array(__CLASS__, 'highlight_templates_library'));
 
 		$upgrade = '';

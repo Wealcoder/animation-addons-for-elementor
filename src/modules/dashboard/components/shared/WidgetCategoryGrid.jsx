@@ -3,6 +3,8 @@ import WidgetCard from "./WidgetCard";
 import { Switch } from "../ui/switch";
 import { Label } from "../ui/label";
 import { deviceMediaMatch } from "@/lib/utils";
+import { useActivate } from "@/hooks/app.hooks";
+import { hasUsableItem } from "@/lib/proAccess";
 import { __ } from "@wordpress/i18n";
 
 /**
@@ -42,6 +44,7 @@ const WidgetCategoryGrid = ({
   settingOpen = null,
   widgetSettings = null,
 }) => {
+  const { activated } = useActivate();
   const slugs = Object.keys(category?.elements || {});
 
   // Pads the last row so the grid keeps its columns. Same arithmetic the two
@@ -59,9 +62,10 @@ const WidgetCategoryGrid = ({
           Hidden on a FILTERED view. "Enable All" acts on the whole category,
           not on the cards currently shown — offering it above a list of four
           used widgets, where it would silently switch on the other thirty,
-          is a control that lies about its own scope.
+          is a control that lies about its own scope. Hidden too when nothing
+          in the group can be switched on without Pro.
         */}
-        {showGroupToggle && (
+        {showGroupToggle && hasUsableItem(category?.elements, activated) && (
           <div className="flex items-center space-x-2">
             <Switch
               id={categorySlug}

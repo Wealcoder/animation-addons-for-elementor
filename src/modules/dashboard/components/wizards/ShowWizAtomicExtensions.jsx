@@ -3,11 +3,8 @@ import React, { useEffect, useState } from "react";
 import { Switch } from "../ui/switch";
 import { Label } from "../ui/label";
 import { deviceMediaMatch } from "@/lib/utils";
-import {
-  useActiveItem,
-  useAtomicExtensions,
-  useSetup,
-} from "@/hooks/app.hooks";
+import { useActivate, useActiveItem, useAtomicExtensions, useSetup } from "@/hooks/app.hooks";
+import { hasUsableItem } from "@/lib/proAccess";
 
 /**
  * The wizard's extension step, on the V4 atomic registry.
@@ -25,6 +22,7 @@ import {
  * utility ones. That is intended, not a gap.
  */
 const ShowWizAtomicExtensions = () => {
+  const { activated } = useActivate();
   const { allAtomicExtensions } = useAtomicExtensions();
   const { updateActiveAtomicExtension, updateActiveAtomicGroupExtension } =
     useActiveItem();
@@ -54,14 +52,16 @@ const ShowWizAtomicExtensions = () => {
         <div className="mt-3 first:mt-0" key={`atomic-ext-cat-${tab}`}>
           <div className="bg-background flex justify-between items-center p-5 rounded">
             <h3 className="text-base font-medium">{catExtensions[tab].title}</h3>
-            <div className="flex items-center space-x-2">
-              <Switch
-                id={`atomic-ext-${tab}`}
-                checked={catExtensions[tab].is_active}
-                onCheckedChange={(value) => setCheck({ value, slug: tab })}
-              />
-              <Label htmlFor={`atomic-ext-${tab}`}>Enable All</Label>
-            </div>
+            {hasUsableItem(catExtensions[tab].elements, activated) && (
+              <div className="flex items-center space-x-2">
+                <Switch
+                  id={`atomic-ext-${tab}`}
+                  checked={catExtensions[tab].is_active}
+                  onCheckedChange={(value) => setCheck({ value, slug: tab })}
+                />
+                <Label htmlFor={`atomic-ext-${tab}`}>Enable All</Label>
+              </div>
+            )}
           </div>
           <div className="grid grid-cols-2 xl:grid-cols-3 gap-1 mt-1">
             {Object.keys(catExtensions[tab].elements)?.map((content, i) => (

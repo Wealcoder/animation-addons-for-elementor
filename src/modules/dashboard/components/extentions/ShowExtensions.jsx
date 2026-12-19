@@ -20,10 +20,12 @@ import {
   isEqual,
 } from "@/lib/utils";
 import {
+  useActivate,
   useActiveItem,
   useExtensions,
   useNotification,
 } from "@/hooks/app.hooks";
+import { hasUsableItem } from "@/lib/proAccess";
 import ExtensionGsapSettings from "./ExtensionGsapSettings";
 import { ExtensionSettingConfig } from "@/config/extensionSettingConfig";
 import { toast } from "sonner";
@@ -34,6 +36,7 @@ const ShowExtensions = ({
   pluginIdParam,
   setExtensionCount,
 }) => {
+  const { activated } = useActivate();
   const exSettings = ExtensionSettingConfig;
   const { allExtensions } = useExtensions();
   const { updateNotice } = useNotification();
@@ -52,7 +55,12 @@ const ShowExtensions = ({
     allExtensions.elements["general-extensions"]
   );
   const [openAccordion, setOpenAccordion] = useState([]);
-  const [tabValue, setTabValue] = useState("gsap");
+  const [tabValue, setTabValue] = useState(
+    // Every GSAP extension is in Pro, so open the list that has switches.
+    hasUsableItem(allExtensions.elements["gsap-extensions"]?.elements, activated)
+      ? "gsap"
+      : "general"
+  );
 
   useEffect(() => {
     if (filterKey) {
@@ -153,16 +161,18 @@ const ShowExtensions = ({
             <h3 className="text-base font-medium">
               {filteredGsapExtensions?.title}
             </h3>
-            <div className="flex items-center space-x-2">
-              <Switch
-                id={`enable-gsap`}
-                checked={filteredGsapExtensions?.is_active}
-                onCheckedChange={(value) =>
-                  updateActiveGsapAllExtension({ value })
-                }
-              />
-              <Label htmlFor={`enable-gsap`}>{__("Enable All", "animation-addons-for-elementor")}</Label>
-            </div>
+            {hasUsableItem(filteredGsapExtensions?.elements, activated) && (
+              <div className="flex items-center space-x-2">
+                <Switch
+                  id={`enable-gsap`}
+                  checked={filteredGsapExtensions?.is_active}
+                  onCheckedChange={(value) =>
+                    updateActiveGsapAllExtension({ value })
+                  }
+                />
+                <Label htmlFor={`enable-gsap`}>{__("Enable All", "animation-addons-for-elementor")}</Label>
+              </div>
+            )}
           </div>
 
           <Accordion
@@ -210,42 +220,49 @@ const ShowExtensions = ({
                         </>
                       )}
 
-                      <ExtensionGsapSettings
-                        extension={filteredGsapExtensions?.elements[extension]}
-                        contentSx={{
-                          width: "440px",
-                          maxWidth: "420px",
-                          borderRadius: "16px",
-                        }}
-                      >
-                        {
-                          exSettings?.find((item) => item.key === extension)
-                            ?.component
-                        }
-                      </ExtensionGsapSettings>
+                      {hasUsableItem(
+                        filteredGsapExtensions?.elements[extension]?.elements,
+                        activated
+                      ) && (
+                        <>
+                          <ExtensionGsapSettings
+                            extension={filteredGsapExtensions?.elements[extension]}
+                            contentSx={{
+                              width: "440px",
+                              maxWidth: "420px",
+                              borderRadius: "16px",
+                            }}
+                          >
+                            {
+                              exSettings?.find((item) => item.key === extension)
+                                ?.component
+                            }
+                          </ExtensionGsapSettings>
 
-                      <Switch
-                        checked={
-                          filteredGsapExtensions?.elements[extension]?.is_active
-                        }
-                        onCheckedChange={(value) => {
-                          value
-                            ? setOpenAccordion((prev) => [...prev, extension])
-                            : setOpenAccordion((prev) =>
-                                prev?.filter((el) => el !== extension)
-                              );
-                          updateActiveGsapGroupExtension({
-                            value,
-                            slug: extension,
-                          });
-                        }}
-                        disabled={
-                          !Object.keys(
-                            filteredGsapExtensions?.elements[extension]
-                              ?.elements
-                          )?.length
-                        }
-                      />
+                          <Switch
+                            checked={
+                              filteredGsapExtensions?.elements[extension]?.is_active
+                            }
+                            onCheckedChange={(value) => {
+                              value
+                                ? setOpenAccordion((prev) => [...prev, extension])
+                                : setOpenAccordion((prev) =>
+                                    prev?.filter((el) => el !== extension)
+                                  );
+                              updateActiveGsapGroupExtension({
+                                value,
+                                slug: extension,
+                              });
+                            }}
+                            disabled={
+                              !Object.keys(
+                                filteredGsapExtensions?.elements[extension]
+                                  ?.elements
+                              )?.length
+                            }
+                          />
+                        </>
+                      )}
                     </div>
                   </div>
                 </div>

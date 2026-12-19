@@ -489,15 +489,20 @@ class Banner_Posts extends Widget_Base
 				'label'   => __('Meta', 'animation-addons-for-elementor'),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'comments',
-				'options' => array(
-					'author'     => __('Author', 'animation-addons-for-elementor'),
-					'view'       => __('View', 'animation-addons-for-elementor'),
-					'date'       => __('Date', 'animation-addons-for-elementor'),
-					'time'       => __('Time', 'animation-addons-for-elementor'),
-					'time-ago'   => __('Time Ago', 'animation-addons-for-elementor'),
-					'comments'   => __('Comments', 'animation-addons-for-elementor'),
-					'reviews'    => __('Reviews', 'animation-addons-for-elementor'),
-					'read-later' => __('Read Later', 'animation-addons-for-elementor'),
+				'options' => array_merge(
+					array(
+						'author'     => __('Author', 'animation-addons-for-elementor'),
+						'view'       => __('View', 'animation-addons-for-elementor'),
+						'date'       => __('Date', 'animation-addons-for-elementor'),
+						'time'       => __('Time', 'animation-addons-for-elementor'),
+						'time-ago'   => __('Time Ago', 'animation-addons-for-elementor'),
+						'comments'   => __('Comments', 'animation-addons-for-elementor'),
+						'reviews'    => __('Reviews', 'animation-addons-for-elementor'),
+					),
+					// The Save button's script is in the Pro plugin.
+					aaeaddon_pro_defined( 'VERSION' )
+						? array( 'read-later' => __('Read Later', 'animation-addons-for-elementor') )
+						: array()
 				),
 			)
 		);

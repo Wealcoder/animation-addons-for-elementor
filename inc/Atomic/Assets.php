@@ -404,8 +404,6 @@ final class Assets
 			self::HANDLE . '-editor-bridge',
 			'aaeAtomicBridge',
 			[
-				'is_pro' => aaeaddon_pro_defined( 'FILE' ),
-
 				// Mask shape catalogue for the Style-tab section's picker.
 				// Sent from PHP rather than rebuilt in JS so the panel and the
 				// renderer can never disagree about which shapes exist or where
@@ -456,16 +454,6 @@ final class Assets
 				'ajaxUrl'          => esc_url_raw( admin_url( 'admin-ajax.php' ) ),
 				'requiresAction'   => \Wealcoder\AnimationAddons\Atomic\Presets\Requires::ACTION,
 
-				// Unlocked for WordPress.org Guideline 5 compliance: the built-in
-				// slider has no licence-gated slide cap in the free plugin.
-				'proLicensed'      => true,
-
-				// Slides an unlicensed site may author, shared with the PHP
-				// constant Atomic::FREE_SLIDE_LIMIT so the Nested
-				// Slider's JS control and the Loop Grid Slider's panel cap cannot
-				// drift apart. PANEL ONLY — nothing here reaches the renderer, so
-				// existing sliders keep every slide they were built with.
-				'freeSlideLimit'   => \Wealcoder\AnimationAddons\AtomicWidgets\Atomic::FREE_SLIDE_LIMIT,
 				'placeholderThumb' => AAEADDON_URL . 'assets/images/preset-placeholder.png',
 
 				// This site's plugins URL. Presets carry absolute plugin-asset

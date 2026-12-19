@@ -98,8 +98,7 @@ export const MainNavData = [
     path: "ai-configuration",
     role: ["administrator"],
     icon: <RiSparklingLine size={20} />,
-    // Always listed; without Pro (or with its AI module off) it is shown
-    // locked with a PRO badge and cannot be opened (MainNav.jsx `locked`).
-    locked: !window.WCF_ADDONS_ADMIN?.addons_config?.ai?.available,
+    // Listed only while Pro and its AI module are there to answer.
+    visible: !!window.WCF_ADDONS_ADMIN?.addons_config?.ai?.available,
   },
 ];

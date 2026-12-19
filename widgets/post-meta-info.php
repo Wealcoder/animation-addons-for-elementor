@@ -161,10 +161,14 @@ class Post_Meta_Info extends Widget_Base {
 			'reading_time' => esc_html__( 'Reading Time', 'animation-addons-for-elementor' ),
 			'comment'      => esc_html__( 'Comment', 'animation-addons-for-elementor' ),
 			'review'       => esc_html__( 'Review', 'animation-addons-for-elementor' ),
-			'read-later'   => esc_html__( 'Save', 'animation-addons-for-elementor' ),
 			'time-ago'     => esc_html__( 'Post Time Ago', 'animation-addons-for-elementor' ),
 			'last-update'  => esc_html__( 'Last Updated', 'animation-addons-for-elementor' ),
 		];
+
+		// The Save button's script is in the Pro plugin.
+		if ( aaeaddon_pro_defined( 'VERSION' ) ) {
+			$meta_types['read-later'] = esc_html__( 'Save', 'animation-addons-for-elementor' );
+		}
 
 		$repeater->add_control(
 			'list_type',
@@ -179,11 +183,11 @@ class Post_Meta_Info extends Widget_Base {
 
 		if ( ! post_type_exists( 'aaeaddon_post_rating' ) ) {
 			$repeater->add_control(
-				'review_pro_alert',
+				'review_widget_alert',
 				[
 					'type'       => Controls_Manager::ALERT,
 					'alert_type' => 'warning',
-					'heading'    => esc_html__( 'This is a Pro feature. Please install the Pro plugin!', 'animation-addons-for-elementor' ),
+					'heading'    => esc_html__( 'Reviews need the Post Rating Form widget. Switch it on under Animation Addons > Widgets.', 'animation-addons-for-elementor' ),
 					'condition'  => [
 						'list_type' => 'review',
 					],

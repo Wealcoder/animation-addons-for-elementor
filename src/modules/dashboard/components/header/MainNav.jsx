@@ -9,8 +9,6 @@ import { MainNavData } from "@/config/nav/main-nav";
 import { useTNavigation } from "@/hooks/app.hooks";
 import { cn } from "@/lib/utils";
 import { useEffect, useState } from "react";
-import { __ } from "@wordpress/i18n";
-import { Badge } from "@/components/ui/badge";
 
 const MainNav = () => {
   const [currentPath, setCurrentPath] = useState("");
@@ -93,21 +91,6 @@ const MainNav = () => {
                   </span>
                 </a>
               </NavigationMenuLink>
-            ) : item.locked ? (
-              // Listed but not openable (e.g. AI Configuration without Pro).
-              <div
-                aria-disabled="true"
-                title={__("Available with Animation Addons Pro", "animation-addons-for-elementor")}
-                className={cn(
-                  navigationMenuTriggerStyle(),
-                  "rounded-lg gap-2 text-base text-text-secondary opacity-60 cursor-not-allowed hover:bg-transparent",
-                  hasCommonElement(item?.role, role) ? "" : "hidden",
-                )}
-              >
-                <span className="flex">{item.icon}</span>
-                {item.name}
-                <Badge variant="pro">{__("PRO", "animation-addons-for-elementor")}</Badge>
-              </div>
             ) : (
               <NavigationMenuLink
                 asChild
