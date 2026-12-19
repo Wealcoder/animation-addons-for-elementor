@@ -3,9 +3,9 @@ Contributors: wealcoder, habib00, wcrayhan, ahsanriad
 Donate link: https://buy.stripe.com/3cs3dI7DQauI0py9AC
 Tags: elementor addons, elementor widgets, animation, elementor templates, elementor v4
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.2.16
+Stable tag: 4.2.17
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
  
@@ -392,6 +392,14 @@ Vendored libraries:
 * Select2 4.1.0: https://github.com/select2/select2
 
 == Changelog ==
+
+= 4.2.17 =
+* Changed: Setup wizard: rebuilt as seven short steps (Welcome, Widgets & Extensions, Templates, Elementor MCP, Go Pro, MotionKit, Finish; Go Pro is skipped when Pro is active). It opens once, right after activation, instead of taking over the plugin's settings page on every visit until it was finished. An unfinished wizard stays one click away under the "Setup" menu item.
+* Added: Setup wizard: an optional, opt-in question about sharing anonymous usage data (nothing is sent unless you say yes), and a one-click install of the free MotionKit plugin from WordPress.org.
+* Changed: Admin menu: reorganised into Dashboard, Templates Library, AI & MCP, CPT Builders and the rest, with the current page highlighted correctly.
+* Removed: Dashboard, Extensions: the "AI & Connections" card. With Pro active the AI & MCP connections are always available, so the switch did nothing useful.
+* Added: Atomic (V4): a child-items control, so widgets made of repeating cards (used by Pro's Morph Slider and Cylinder Gallery) can add, remove and reorder their items from the panel.
+* Changed: Tested with WordPress 7.2.
 
 = 4.2.16 =
 * Fixed: A critical error on PHP 7.4 right after activation (Advanced Heading, Atomic V4): public pages and the Elementor editor stopped with "Cannot make non static method ... sanitize_children() static". PHP 8 and newer were not affected.

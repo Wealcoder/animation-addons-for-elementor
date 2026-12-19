@@ -58,6 +58,116 @@ class Aaeaddon_Setup_Wizard_Init
 
 		// Hook to check the admin screen after it's loaded
 		add_action('current_screen', [$this, 'maybe_remove_admin_footer']);
+
+		// Step 1: the usage-data answer. Step 6: the opt-in MotionKit install.
+		add_action('wp_ajax_aaeaddon_wizard_usage_optin', [$this, 'ajax_usage_optin']);
+		add_action('wp_ajax_aaeaddon_wizard_install_motionkit', [$this, 'ajax_install_motionkit']);
+	}
+
+	/**
+	 * Records the step 1 usage-data answer, "yes" or "no".
+	 *
+	 * Only the answer is stored. Nothing is sent anywhere from here: WordPress.org
+	 * guideline 7 forbids contacting an external server without explicit consent,
+	 * so anything that reports usage must check this option first and send
+	 * nothing unless it is "yes".
+	 */
+	public function ajax_usage_optin()
+	{
+		check_ajax_referer( Nonce::action( Nonce::ADMIN, 'nonce' ), 'nonce' );
+
+		if ( ! current_user_can( self::MENU_CAPABILITY ) ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Permission denied.', 'animation-addons-for-elementor' ) ) );
+		}
+
+		$answer = isset( $_POST['optin'] ) && 'yes' === sanitize_key( wp_unslash( $_POST['optin'] ) ) ? 'yes' : 'no';
+		update_option( 'aaeaddon_usage_optin', $answer, false );
+
+		wp_send_json_success( array( 'optin' => $answer ) );
+	}
+
+	/**
+	 * Installs and activates MotionKit from WordPress.org.
+	 *
+	 * Only ever runs because the user ticked the (unchecked by default) box on
+	 * the MotionKit step and pressed "Install MotionKit & Continue" — the Plugin
+	 * Review Team's rule for plugins that install other plugins. The package
+	 * comes from the WordPress.org API, never from anywhere else (guideline 8).
+	 */
+	public function ajax_install_motionkit()
+	{
+		check_ajax_referer( Nonce::action( Nonce::ADMIN, 'nonce' ), 'nonce' );
+
+		if ( ! current_user_can( 'install_plugins' ) || ! current_user_can( 'activate_plugins' ) ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'You do not have permission to install plugins.', 'animation-addons-for-elementor' ) ) );
+		}
+
+		require_once ABSPATH . 'wp-admin/includes/plugin.php';
+
+		$file = $this->find_plugin_file( 'motionkit' );
+
+		if ( '' === $file ) {
+			if ( ! wp_is_file_mod_allowed( 'aaeaddon_install_motionkit' ) ) {
+				wp_send_json_error( array( 'message' => esc_html__( 'This site does not allow installing plugins. You can install MotionKit from WordPress.org yourself.', 'animation-addons-for-elementor' ) ) );
+			}
+
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+			require_once ABSPATH . 'wp-admin/includes/misc.php';
+			require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
+			require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+
+			$api = plugins_api(
+				'plugin_information',
+				array(
+					'slug'   => 'motionkit',
+					'fields' => array( 'sections' => false ),
+				)
+			);
+
+			if ( is_wp_error( $api ) || empty( $api->download_link ) ) {
+				wp_send_json_error( array( 'message' => esc_html__( 'Could not reach WordPress.org to download MotionKit. Please try again later.', 'animation-addons-for-elementor' ) ) );
+			}
+
+			$skin     = new \WP_Ajax_Upgrader_Skin();
+			$upgrader = new \Plugin_Upgrader( $skin );
+			$result   = $upgrader->install( $api->download_link );
+
+			if ( is_wp_error( $result ) || is_wp_error( $skin->result ) || ! $result ) {
+				$error = is_wp_error( $result ) ? $result : ( is_wp_error( $skin->result ) ? $skin->result : $skin->get_errors() );
+				$text  = ( is_wp_error( $error ) && $error->has_errors() ) ? $error->get_error_message() : esc_html__( 'MotionKit could not be installed.', 'animation-addons-for-elementor' );
+				wp_send_json_error( array( 'message' => wp_strip_all_tags( $text ) ) );
+			}
+
+			wp_clean_plugins_cache();
+			$file = $this->find_plugin_file( 'motionkit' );
+
+			if ( '' === $file ) {
+				wp_send_json_error( array( 'message' => esc_html__( 'MotionKit was downloaded but its plugin file was not found.', 'animation-addons-for-elementor' ) ) );
+			}
+		}
+
+		if ( ! is_plugin_active( $file ) ) {
+			$activated = activate_plugin( $file );
+			if ( is_wp_error( $activated ) ) {
+				wp_send_json_error( array( 'message' => wp_strip_all_tags( $activated->get_error_message() ) ) );
+			}
+		}
+
+		wp_send_json_success( array( 'plugin' => $file ) );
+	}
+
+	/**
+	 * The installed plugin file inside `<slug>/`, or '' when not installed.
+	 */
+	private function find_plugin_file( $slug )
+	{
+		foreach ( array_keys( get_plugins() ) as $plugin_file ) {
+			if ( 0 === strpos( $plugin_file, $slug . '/' ) ) {
+				return $plugin_file;
+			}
+		}
+
+		return '';
 	}
 
 	/**

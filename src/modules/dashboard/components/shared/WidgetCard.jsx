@@ -292,10 +292,23 @@ const WidgetCard = ({
                 ""
               ) : (
                 <div>
+                  {/*
+                    `auto_with_pro` (AI & Connections): no user switch. It is on
+                    whenever a Pro licence is active and locked off without one —
+                    Pro's Platform\Bootstrap::enabled() follows the licence, not
+                    the saved option, so the switch only reports that.
+                  */}
                   <Switch
-                    disabled={widget?.is_upcoming || isDisable}
-                    checked={widget?.is_active}
+                    disabled={widget?.auto_with_pro || widget?.is_upcoming || isDisable}
+                    checked={widget?.auto_with_pro ? checkStatus() : widget?.is_active}
                     onCheckedChange={(value) => setCheck(value, slug)}
+                    title={
+                      widget?.auto_with_pro
+                        ? checkStatus()
+                          ? __("Always on with an active Pro licence", "animation-addons-for-elementor")
+                          : __("Turns on automatically when you activate a Pro licence", "animation-addons-for-elementor")
+                        : undefined
+                    }
                   />
                 </div>
               )}

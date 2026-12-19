@@ -128,6 +128,10 @@ class Aaeaddon_Admin_Init
 	{
 
 		add_action('admin_menu', array($this, 'add_menu'), 25);
+		// Runs after every plugin has added its submenu items (the wizard uses
+		// 999, Pro's License item 9999).
+		add_action('admin_menu', array($this, 'arrange_submenu'), 10050);
+		add_action('admin_head', array(__CLASS__, 'submenu_styles'));
 		add_action('admin_enqueue_scripts', array($this, 'enqueue_scripts'));
 		// 'aae_save_dynamic_settings' is a deprecated alias (a cached admin bundle) -- remove in 4.3.
 		\Wealcoder\AnimationAddons\Ajax_Alias::register( 'aae_save_dynamic_settings', 'aaeaddon_save_dynamic_settings', array($this, 'save_dynamic_settings') );
@@ -400,8 +404,145 @@ class Aaeaddon_Admin_Init
 			array($this, 'plugin_dashboard_entry_page')
 		);
 
+		// AI Configuration: a shortcut to the dashboard's own tab, shown under
+		// the same rule as that tab (main-nav.jsx `ai.available`): Pro is
+		// active and its AI & Connections module is switched on.
+		if ( self::ai_configuration_available() ) {
+			add_submenu_page(
+				self::MENU_PAGE_SLUG,
+				esc_html__('AI Configuration', 'animation-addons-for-elementor'),
+				esc_html__('AI Configuration', 'animation-addons-for-elementor'),
+				'manage_options',
+				'admin.php?page=aaeaddon_settings&tab=ai-configuration',
+				null
+			);
+			add_filter('submenu_file', array(__CLASS__, 'highlight_ai_configuration'));
+		}
+
 		// Remove Parent Submenu
 		remove_submenu_page(self::MENU_PAGE_SLUG, self::MENU_PAGE_SLUG);
+	}
+
+	/**
+	 * Short menu (version B): renames, adds two shortcuts and puts the
+	 * Animation Addon submenu in one fixed order. Items are only reordered and
+	 * relabelled; every page keeps its slug, so bookmarks and links still work.
+	 * An item this list does not know about (another plugin, a future screen)
+	 * keeps its place after the known ones.
+	 */
+	public function arrange_submenu()
+	{
+		global $submenu;
+
+		if (! current_user_can('manage_options') || empty($submenu[self::MENU_PAGE_SLUG])) {
+			return;
+		}
+
+		$templates = 'admin.php?page=aaeaddon_settings&tab=stater-template';
+		$ai        = 'admin.php?page=aaeaddon_settings&tab=ai-configuration';
+
+		add_submenu_page(self::MENU_PAGE_SLUG, esc_html__('Templates Library', 'animation-addons-for-elementor'), esc_html__('Templates Library', 'animation-addons-for-elementor'), 'manage_options', $templates, null);
+		if (! self::ai_configuration_available()) {
+			// Without Pro the tab opens on its own "needs Pro" screen.
+			add_submenu_page(self::MENU_PAGE_SLUG, esc_html__('AI & MCP', 'animation-addons-for-elementor'), esc_html__('AI & MCP', 'animation-addons-for-elementor'), 'manage_options', $ai, null);
+			add_filter('submenu_file', array(__CLASS__, 'highlight_ai_configuration'));
+		}
+		add_filter('submenu_file', array(__CLASS__, 'highlight_templates_library'));
+
+		$upgrade = '';
+		// Pro must be ACTIVE and licensed. The licence option outlives a
+		// deactivated or deleted Pro, so it alone is not proof of Pro.
+		if (! defined('AAEADDON_PRO_VERSION') || 'valid' !== get_option('wcf_addon_sl_license_status')) {
+			$upgrade = 'https://animation-addons.com/pricing/?utm_source=animation-addons&utm_medium=admin-menu&utm_campaign=upgrade-to-pro';
+			add_submenu_page(self::MENU_PAGE_SLUG, esc_html__('Upgrade to Pro', 'animation-addons-for-elementor'), esc_html__('Upgrade to Pro', 'animation-addons-for-elementor'), 'manage_options', $upgrade, null);
+		}
+
+		$labels = array(
+			'aaeaddon_settings'      => esc_html__('Dashboard', 'animation-addons-for-elementor'),
+			$ai                      => esc_html__('AI & MCP', 'animation-addons-for-elementor') . ' <span class="aaeaddon-menu-new">' . esc_html__('New', 'animation-addons-for-elementor') . '</span>',
+			'aaeaddon-cpt-builder'   => esc_html__('CPT Builders', 'animation-addons-for-elementor'),
+		);
+		$order = array(
+			'aaeaddon_settings',
+			$templates,
+			$ai,
+			'aaeaddon-page-importer',
+			'aaeaddon-cpt-builder',
+			'edit.php?post_type=wcf-addons-template',
+			'edit.php?post_type=wcf-custom-fonts',
+			'edit.php?post_type=wcf-custom-icons',
+			'aaeaddon-code-snippet',
+			'admin.php?page=aaeaddon_settings&tab=submissions',
+		);
+
+		$known = array();
+		$other = array();
+		$last  = null;
+		foreach ($submenu[self::MENU_PAGE_SLUG] as $item) {
+			if (isset($labels[$item[2]])) {
+				$item[0] = $labels[$item[2]];
+			}
+			if ('' !== $upgrade && $upgrade === $item[2]) {
+				$item[4] = (isset($item[4]) ? $item[4] . ' ' : '') . 'aaeaddon-menu-upgrade';
+				$last    = $item;
+				continue;
+			}
+			$pos = array_search($item[2], $order, true);
+			if (false === $pos) {
+				$other[] = $item;
+			} else {
+				$known[$pos] = $item;
+			}
+		}
+		ksort($known);
+
+		$submenu[self::MENU_PAGE_SLUG] = array_merge(array_values($known), $other, $last ? array($last) : array()); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- reordering our own submenu.
+	}
+
+	/** Mark "Templates Library" as the current submenu item while that tab is open. */
+	public static function highlight_templates_library($submenu_file)
+	{
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only menu highlight.
+		$page = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : '';
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only menu highlight.
+		$tab = isset($_GET['tab']) ? sanitize_key(wp_unslash($_GET['tab'])) : '';
+		if ('aaeaddon_settings' === $page && 'stater-template' === $tab) {
+			return 'admin.php?page=aaeaddon_settings&tab=stater-template';
+		}
+		return $submenu_file;
+	}
+
+	/** The NEW badge and the Upgrade to Pro button in the admin menu. */
+	public static function submenu_styles()
+	{
+		if (! current_user_can('manage_options')) {
+			return;
+		}
+		$css = '#adminmenu .aaeaddon-menu-new{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:3px;background:#2BB673;color:#0A0A0F;font-size:9px;font-weight:700;line-height:1.6;letter-spacing:.04em;text-transform:uppercase;vertical-align:1px}'
+			. '#adminmenu .wp-submenu li.aaeaddon-menu-upgrade{padding:6px 10px 8px}'
+			. '#adminmenu .wp-submenu li.aaeaddon-menu-upgrade a{display:block;padding:8px 10px;border-radius:4px;background:#FC6B4A;color:#fff;font-weight:600;text-align:center}'
+			. '#adminmenu .wp-submenu li.aaeaddon-menu-upgrade a:hover,#adminmenu .wp-submenu li.aaeaddon-menu-upgrade a:focus{background:#F6512C;color:#fff;box-shadow:none}';
+		echo '<style id="aaeaddon-admin-menu">' . esc_html($css) . '</style>';
+	}
+
+	/** Pro is active and its AI & Connections module is on (same test Pro uses for `addons_config.ai`). */
+	private static function ai_configuration_available()
+	{
+		$bootstrap = '\Wealcoder\AnimationAddonsPro\Platform\Bootstrap';
+		return class_exists($bootstrap) && method_exists($bootstrap, 'enabled') && $bootstrap::enabled();
+	}
+
+	/** Mark "AI Configuration" as the current submenu item while that tab is open. */
+	public static function highlight_ai_configuration($submenu_file)
+	{
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only menu highlight.
+		$page = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : '';
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only menu highlight.
+		$tab = isset($_GET['tab']) ? sanitize_key(wp_unslash($_GET['tab'])) : '';
+		if ('aaeaddon_settings' === $page && 'ai-configuration' === $tab) {
+			return 'admin.php?page=aaeaddon_settings&tab=ai-configuration';
+		}
+		return $submenu_file;
 	}
 
 	/**
