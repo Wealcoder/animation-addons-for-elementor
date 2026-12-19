@@ -384,7 +384,7 @@ class CustomIcons_Icon_Admin
 
 		if ( false === $creds ) {			
 			wp_send_json_error( [
-				'message' => $msg ?: esc_html__( 'Filesystem credentials required.', 'animation-addons-for-elementor' ),
+				'message' => esc_html__( 'Filesystem credentials required.', 'animation-addons-for-elementor' ),
 			], 400 );
 		}
 
@@ -392,7 +392,7 @@ class CustomIcons_Icon_Admin
 			// Try again to prompt for correct creds
 			request_filesystem_credentials( $url, '', true, ABSPATH, [] );
 			wp_send_json_error( [
-				'message' => $msg ?: esc_html__( 'Could not initialize WordPress filesystem.', 'animation-addons-for-elementor' ),
+				'message' => esc_html__( 'Could not initialize WordPress filesystem.', 'animation-addons-for-elementor' ),
 			], 400 );
 			
 		}
