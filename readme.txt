@@ -47,12 +47,12 @@ Built as real Atomic Elements: they use the Style tab, Classes, Variables and re
 * Custom post types, custom fonts and custom icons.
 * Dynamic Tags, Custom CSS, and CSS, JavaScript and HTML code snippets.
 * Background Video, Mask, Image Overlay and Liquid Glass for Elementor 4.
-* Form builder with email notifications, auto-reply, webhook and saved submissions.
-* (Pro) Popups for Atomic Elements, Custom Fields, Conditional Display, extra form validation, Create User, and Brevo, Mailchimp and reCAPTCHA for forms.
+* Form builder with multi-step forms, email notifications, auto-reply, webhook, Google reCAPTCHA and saved submissions.
+* (Pro) Popups for Atomic Elements, Custom Fields, Conditional Display, extra form validation, Create User, and Brevo and Mailchimp for forms.
 
 = Animation extensions (Pro) =
 
-Animation Addons Pro adds [GSAP animation controls](https://animation-addons.com/extensions/) to Elementor elements: scroll animation, parallax, text and image animation, horizontal scroll, sticky and pinned elements, image hover, cursor effects, mouse move, tilt, tooltip, Scroll To and smooth scrolling. In the free plugin these controls are shown, but they have no effect on the page.
+Animation Addons Pro adds [GSAP animation controls](https://animation-addons.com/extensions/) to Elementor elements: scroll animation, parallax, text and image animation, horizontal scroll, sticky and pinned elements, image hover, cursor effects, mouse move, tilt, tooltip, Scroll To and smooth scrolling. These controls come with the Pro plugin.
 
 = Templates =
 
@@ -141,7 +141,9 @@ Off until an administrator allows it. Used when you open the template library in
 
 = 3. themecrowdy.com (starter templates) =
 
-Off until an administrator allows it; one answer covers this service and the template library. Used when you browse, search, mark as favourite or import a starter template. Sends the search term, category or template ID. An import also downloads the template's files and images from the template's demo site.
+Off until an administrator allows it; one answer covers this service and the template library. Used when you browse, search, mark as favourite or import a starter template. Sends the search term, category or template ID. An import also downloads the template's files and images from the template's demo site (v4sites.animation-addons.com, crowdytheme.com or themecrowdy.com).
+
+"Copy the images into my Media Library" decides where the images of an Elementor 4 template live. If you leave it off, the pages you import keep linking to the demo site, so your visitors' browsers load those images from there. Your server also downloads each linked SVG icon once and keeps a copy. Tick the option, or replace the images, to stop this.
 
 [Terms](https://www.themecrowdy.com/terms/) | [Privacy](https://www.themecrowdy.com/privacy-policy/)
 
@@ -180,7 +182,7 @@ Used when a page shows the Google Maps widget. The visitor's browser loads the m
 
 = 9. Google reCAPTCHA v3 =
 
-Used only on pages with a form that has reCAPTCHA switched on and a site key saved. The visitor's browser loads Google's script, which collects device and usage data. Checking the result needs Pro.
+Used only on pages with a form that has reCAPTCHA switched on and a site key saved. The visitor's browser loads Google's script, which collects device and usage data. When the form is sent, your server sends the token from that script and your secret key to Google to check it.
 
 [Terms](https://policies.google.com/terms) | [Privacy](https://policies.google.com/privacy)
 
@@ -224,10 +226,18 @@ Vendored libraries:
 * Changed: The permission screens have a new design.
 * Changed: The dashboard no longer loads blog posts from our website by itself.
 * Changed: The offer banner shows only on the plugin's own screens, and the WordPress admin footer is visible again.
+* Changed: Atomic (V4) forms: Multi-step forms and the Country, Password, Range, Rating, Calculation, Step, Next and Previous fields are now free, with no limits.
+* Changed: Atomic (V4) sliders have no slide limit any more, and Loop Grid can show up to 50 posts per page.
+* Added: Forms: Google reCAPTCHA v3 now works in the free plugin, with your own Google keys.
+* Changed: Settings that only work with Animation Addons Pro are no longer shown in the editor and the dashboard without Pro. Settings you already saved are kept.
+* Changed: Starter templates and Page Import open on the free designs when Animation Addons Pro is not active. Pro designs are still in the list when you switch the filter to All, and their button says "Get Pro".
 * Changed: Code Snippet uses the code editor that comes with WordPress.
 * Changed: Setup wizard: the box that installs MotionKit is no longer ticked by default.
 * Security: A demo import can only change the plugin's own settings, ZIP files are checked before they are unpacked, and answers from other services are cleaned before they are saved.
 * Fixed: Atomic (V4): the Liquid Glass help texts and the corner rounding of its presets, which were missing in 4.2.17.
+* Fixed: A database timeout on sites with very long Elementor pages.
+* Fixed: Pages imported from an Elementor 4 template loaded slowly, because every icon was downloaded again on each view. Each icon is now downloaded once and kept on your site.
+* Fixed: Importing a starter template could switch off widgets and extensions that were already on. An import now only switches things on.
 * Fixed: Custom Icons: two upload errors showed a wrong message.
 
 = 4.2.17 =

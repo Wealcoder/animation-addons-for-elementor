@@ -1,16 +1,24 @@
 
 == Changelog ==
 
-= 🌀 Animation Addons for Elementor v4.2.18 – Unreleased
+= 🌀 Animation Addons for Elementor v4.2.18 – 19th December 2026
 
   - **Changed:** Starter templates, page import, the template library in the editor and the widget presets now ask an administrator before they contact our servers. You can stop the connection at any time. After the update, press Allow once to load them again.
   - **Changed:** The permission screens have a new design.
   - **Changed:** The dashboard no longer loads blog posts from our website by itself.
   - **Changed:** The offer banner shows only on the plugin's own screens, and the WordPress admin footer is visible again.
+  - **Changed:** Atomic (V4) forms: Multi-step forms and the Country, Password, Range, Rating, Calculation, Step, Next and Previous fields are now free, with no limits.
+  - **Changed:** Atomic (V4) sliders have no slide limit any more, and Loop Grid can show up to 50 posts per page.
+  - **Added:** Forms: Google reCAPTCHA v3 now works in the free plugin, with your own Google keys.
+  - **Changed:** Settings that only work with Animation Addons Pro are no longer shown in the editor and the dashboard without Pro. Settings you already saved are kept.
+  - **Changed:** Starter templates and Page Import open on the free designs when Animation Addons Pro is not active. Pro designs are still in the list when you switch the filter to All, and their button says "Get Pro".
   - **Changed:** Code Snippet uses the code editor that comes with WordPress.
   - **Changed:** Setup wizard: the box that installs MotionKit is no longer ticked by default.
   - **Security:** A demo import can only change the plugin's own settings, ZIP files are checked before they are unpacked, and answers from other services are cleaned before they are saved.
   - **Fixed:** Atomic (V4): the Liquid Glass help texts and the corner rounding of its presets, which were missing in 4.2.17.
+  - **Fixed:** A database timeout on sites with very long Elementor pages.
+  - **Fixed:** Pages imported from an Elementor 4 template loaded slowly, because every icon was downloaded again on each view. Each icon is now downloaded once and kept on your site.
+  - **Fixed:** Importing a starter template could switch off widgets and extensions that were already on. An import now only switches things on.
   - **Fixed:** Custom Icons: two upload errors showed a wrong message.
 
 = 🌀 Animation Addons for Elementor v4.2.17 – 14th December 2026

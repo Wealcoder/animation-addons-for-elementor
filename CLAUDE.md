@@ -328,6 +328,32 @@ the effect should run.
 
 ---
 
+## WordPress.org rule: nothing in free is locked (2026-12-19)
+
+Guideline 5 of the plugin directory. The free plugin was closed over it once, so
+check every new feature against these four lines:
+
+- **Code that ships in free works in free.** No licence check, no count limit
+  (slides, steps, rows), no PRO badge on it.
+- **A Pro feature appears in free only as plain text or a "Get Pro" link.** Never
+  a switch, gear, input or panel section that does nothing. `WidgetCard` draws
+  "Get Pro" for an `is_pro` item; `lib/proAccess.js` (`canUseItem`,
+  `hasUsableItem`) decides when a group switch or a tab may show at all.
+- **V4 extensions: Schema always, Controls only with Pro.**
+  `Atomic\Bootstrap::PRO_EXTENSIONS` registers the Schema whenever the extension
+  is active, because Elementor erases a saved prop that no schema declares. A
+  lapsed licence hides the panel, it never costs saved work.
+  `Atomic_Admin::write_extension_option()` keeps the saved on/off state for the
+  same reason.
+- **An `is_pro => true` entry in `config.php` must have its code in Pro only.**
+
+Removed for this: `Pro_Gate`, `Pro_Gated`, `Pro_Notice_Control`,
+`ProNoticeControl.jsx`, `pro-upsell.js`, `class-blacklist.php`,
+`class-blacklist-widget.php`, `class-pro-promotion.php`, `FREE_SLIDE_LIMIT`,
+`badge_only`. Do not bring them back.
+
+---
+
 ## Registering a new widget or extension — what must stay in sync
 
 Read this **before** adding either. Registration is split across several
@@ -536,11 +562,10 @@ the rule cannot drift between them.
 Three decisions behind that, each of which could reasonably have gone the other
 way:
 
-- **A `badge_only` item stays OFF in Basic.** Those are Pro-BADGED but ship
-  free code, so pre-enabling them would work — and would make the badge read as
-  a lie while quietly giving away the upsell. The badge is the promise; honour
-  it. (`isCustomItem` still enables them, because Custom means "everything that
-  can run".)
+- **`badge_only` is gone (2026-12-19).** It marked items that ship free code but
+  wore a PRO badge. WordPress.org Guideline 5 does not allow that: whatever the
+  free plugin ships works in full, with no badge and no lock. See
+  *WordPress.org rule: nothing in free is locked* below.
 - **Custom never enables what the licence cannot register.** Its three branches
   mirror `activeAtomicFullWidgetFn` / `activeAtomicFullExtensionFn` exactly.
   `get_dashboard_config()` computes a card's `is_active` from the raw saved
@@ -581,7 +606,7 @@ second `admin_init`, never straight after the save.
 
 `E:\Local Testing\verify-wizard-setup-presets.mjs` (16 checks) drives both
 modes and audits every card against the registry's own
-`is_pro`/`badge_only`/`category` read out of `WCF_ADDONS_ADMIN.addons_config` —
+`is_pro`/`category` read out of `WCF_ADDONS_ADMIN.addons_config` —
 **never a hand-written slug list**, which would go stale the moment a widget is
 added and then pass by not knowing about it.
 
@@ -2197,7 +2222,7 @@ Static copy in props; instance-specific copy through a `source` the component
 resolves against the ELEMENT (controls are built once per widget TYPE, not per
 instance) and a data map PHP localizes — `AAE_LOOP_GRID.notices.taxonomies`,
 per post type: count / unregistered / nonPublic. Same lazy-read pattern as
-`ProNoticeControl` and the same trap: `make()` sets label + meta, because
+the old `ProNoticeControl` (removed 2026-12-19) and the same trap: `make()` sets label + meta, because
 `Element_Control_Base` types both non-null while defaulting them to null and
 `jsonSerialize()` takes the editor down otherwise. A resolver returning null
 renders nothing — a notice with nothing to say takes no space.
@@ -2404,7 +2429,7 @@ the first of the visible half: `e-aae-a-loop-filter-tax`, and it is **PRO-owned*
 | Registration | **PRO** `AtomicV4\Widgets\Bootstrap::WIDGETS` + `cards()`, through free's `aae/atomic/*` filters |
 | What it declares against | **FREE** `Loop_Filter_Auth` — the authoriser, which decides whether a URL is honoured at all |
 
-**Free registers nothing for it, and there is no `Pro_Gate` entry.** An earlier
+**Free registers nothing for it, and there is no gate.** (`Pro_Gate` / `Pro_Gated` were removed on 2026-12-19.) An earlier
 revision of this section put the widget in free with the `Pro_Gated` trait,
 citing the old rule that Elementor's atomic registry is free-plugin territory.
 **That rule is out of date** — `AtomicV4\Widgets\Bootstrap` has owned twelve
@@ -11085,9 +11110,9 @@ visitor, where PHP never runs.
 3. **DANGER — a file that registers Elementor CONTROLS is not editor-only.**
    `get_settings_for_display()` filters settings by ACTIVE controls, so a control not
    registered on the front end is dropped and its saved value is invisible at render.
-   `inc/class-blacklist.php` (51 KB) and `inc/class-wcf-starter-animations.php` (37 KB) hook
-   only `elementor/element/*/after_section_end` and `elementor/editor/after_enqueue_scripts`,
-   read as pure editor code, and **must stay eager**. The ATOMIC side is the opposite — panel
+   `inc/class-wcf-starter-animations.php` (37 KB; `inc/class-blacklist.php` was the other one,
+   removed 2026-12-19) hooks only `elementor/element/*/after_section_end` and `elementor/editor/after_enqueue_scripts`,
+   reads as pure editor code, and **must stay eager**. The ATOMIC side is the opposite — panel
    Controls are separate from the props Schema and the render reads the Schema — which is why
    `Atomic\Editor\Schema_Trim` and `Atomic\Presets\Requires` *are* safely gated. Check which
    layer the render reads; do not generalise either way.
