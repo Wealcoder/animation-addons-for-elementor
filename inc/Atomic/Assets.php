@@ -541,23 +541,21 @@ final class Assets
 			return;
 		}
 
-		$js = <<<'JS'
-(function(){try{
+		$js = '(function(){try{
 var v2=window.elementorV2;if(!v2)return;
-var d=Object.getOwnPropertyDescriptor(v2,'editorProps');
-if(!d||!('value' in d)||!d.writable||!d.configurable)return;
-var o=d.value;if(!o||typeof o.isTransformable!=='function')return;
+var d=Object.getOwnPropertyDescriptor(v2,\'editorProps\');
+if(!d||!(\'value\' in d)||!d.writable||!d.configurable)return;
+var o=d.value;if(!o||typeof o.isTransformable!==\'function\')return;
 var orig=o.isTransformable;
-var fast=function(v){return typeof v==='object'&&v!==null&&!Array.isArray(v)&&typeof v.$$type==='string'&&(v.disabled===undefined||typeof v.disabled==='boolean');};
-var probes=[null,undefined,0,1,'','x',true,false,[],{},{$$type:'a'},{$$type:'a',value:1},{$$type:'a',value:null},{$$type:1},{$$type:''},{$$type:'a',disabled:true},{$$type:'a',disabled:false},{$$type:'a',disabled:'x'},{$$type:'a',disabled:null},{value:1},[{$$type:'a'}],function(){},new Date()];
+var fast=function(v){return typeof v===\'object\'&&v!==null&&!Array.isArray(v)&&typeof v.$$type===\'string\'&&(v.disabled===undefined||typeof v.disabled===\'boolean\');};
+var probes=[null,undefined,0,1,\'\',\'x\',true,false,[],{},{$$type:\'a\'},{$$type:\'a\',value:1},{$$type:\'a\',value:null},{$$type:1},{$$type:\'\'},{$$type:\'a\',disabled:true},{$$type:\'a\',disabled:false},{$$type:\'a\',disabled:\'x\'},{$$type:\'a\',disabled:null},{value:1},[{$$type:\'a\'}],function(){},new Date()];
 for(var i=0;i<probes.length;i++){if(!!orig(probes[i])!==fast(probes[i]))return;}
 var n=Object.create(Object.getPrototypeOf(o));
-Object.getOwnPropertyNames(o).forEach(function(k){var pd=Object.getOwnPropertyDescriptor(o,k);if(k==='isTransformable')pd={value:fast,writable:true,configurable:true,enumerable:true};Object.defineProperty(n,k,pd);});
+Object.getOwnPropertyNames(o).forEach(function(k){var pd=Object.getOwnPropertyDescriptor(o,k);if(k===\'isTransformable\')pd={value:fast,writable:true,configurable:true,enumerable:true};Object.defineProperty(n,k,pd);});
 Object.getOwnPropertySymbols(o).forEach(function(s){Object.defineProperty(n,s,Object.getOwnPropertyDescriptor(o,s));});
 v2.editorProps=n;
 window.__aaeFastProps=(v2.editorProps===n);
-}catch(e){}})();
-JS;
+}catch(e){}})();';
 
 		wp_add_inline_script('elementor-v2-editor-props', $js, 'after');
 	}
@@ -617,18 +615,17 @@ JS;
 			return;
 		}
 
-		$js = <<<'JS'
-(function(){
+		$js = '(function(){
 var tries=0;
 function alive(v){
 	if(!v||!v.model)return false;
 	if(v.isDestroyed===true)return false;
-	if(typeof v.isDestroyed==='function'&&v.isDestroyed())return false;
+	if(typeof v.isDestroyed===\'function\'&&v.isDestroyed())return false;
 	return true;
 }
 function install(utils){
 	var orig=utils.findViewById;
-	if(typeof orig!=='function')return false;
+	if(typeof orig!==\'function\')return false;
 	var index=null,verified=false,disabled=false;
 	function build(){
 		var root;
@@ -640,7 +637,7 @@ function install(utils){
 			for(var x in coll._views){
 				var v=coll._views[x];
 				if(!v||!v.model)continue;
-				var id=v.model.get('id');
+				var id=v.model.get(\'id\');
 				if(!map.has(id))map.set(id,v);
 				if(v.children)walk(v.children);
 			}
@@ -670,13 +667,12 @@ function install(utils){
 }
 (function attempt(){
 	var c=null;
-	try{c=window.$e&&window.$e.components&&window.$e.components.get&&window.$e.components.get('document');}catch(e){}
+	try{c=window.$e&&window.$e.components&&window.$e.components.get&&window.$e.components.get(\'document\');}catch(e){}
 	if(c&&c.utils&&install(c.utils))return;
 	if(++tries>4800)return;
 	setTimeout(attempt,25);
 })();
-})();
-JS;
+})();';
 
 		wp_add_inline_script('elementor-editor', $js, 'after');
 	}

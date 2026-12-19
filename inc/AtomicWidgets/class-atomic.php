@@ -3256,13 +3256,12 @@ final class Atomic
 			return;
 		}
 
-		$js = <<<'JS'
-(function(){
-var S='.aae-a-menu[data-breakpoint]';
+		$js = '(function(){
+var S=\'.aae-a-menu[data-breakpoint]\';
 function sync(el){
-	var bp=parseInt(el.getAttribute('data-breakpoint'),10);
+	var bp=parseInt(el.getAttribute(\'data-breakpoint\'),10);
 	if(!isFinite(bp)){bp=768;}
-	el.classList.toggle('aae-a-menu--mobile',window.innerWidth<=bp);
+	el.classList.toggle(\'aae-a-menu--mobile\',window.innerWidth<=bp);
 }
 function all(){
 	var n=document.querySelectorAll(S),i=0;
@@ -3273,7 +3272,7 @@ function schedule(){
 	if(f){return;}
 	f=requestAnimationFrame(function(){f=0;all();});
 }
-if(typeof MutationObserver!=='undefined'){
+if(typeof MutationObserver!==\'undefined\'){
 	new MutationObserver(function(recs){
 		for(var i=0;i<recs.length;i++){
 			var a=recs[i].addedNodes;
@@ -3289,12 +3288,11 @@ if(typeof MutationObserver!=='undefined'){
 		}
 	}).observe(document.documentElement,{childList:true,subtree:true});
 }
-window.addEventListener('resize',schedule);
-window.addEventListener('orientationchange',schedule);
-document.addEventListener('DOMContentLoaded',all);
-window.addEventListener('load',all);
-})();
-JS;
+window.addEventListener(\'resize\',schedule);
+window.addEventListener(\'orientationchange\',schedule);
+document.addEventListener(\'DOMContentLoaded\',all);
+window.addEventListener(\'load\',all);
+})();';
 
 		wp_print_inline_script_tag( $js, array( 'id' => 'aae-a-menu-breakpoint-bootstrap' ) );
 	}
@@ -4315,17 +4313,16 @@ JS;
 
 		wp_add_inline_script(
 			$handle,
-			<<<'JS'
-(function () {
+			'(function () {
 	var manager = window.elementor && window.elementor.elementsManager;
 	if (! manager || manager.__aaeCoreAtomicGuard) {
 		return;
 	}
 
-	var CORE = { 'e-div-block': true, 'e-flexbox': true };
+	var CORE = { \'e-div-block\': true, \'e-flexbox\': true };
 	var original = manager.registerElementType;
 	manager.registerElementType = function (element) {
-		var type = element && typeof element.getType === 'function' ? element.getType() : '';
+		var type = element && typeof element.getType === \'function\' ? element.getType() : \'\';
 
 		// Only intervene for the two Elementor-owned core atomic types when they
 		// are being registered a second time. Let the NEW element replace the old
@@ -4339,8 +4336,7 @@ JS;
 		return original.call(this, element);
 	};
 	manager.__aaeCoreAtomicGuard = true;
-}());
-JS,
+}());',
 			'before'
 		);
 	}

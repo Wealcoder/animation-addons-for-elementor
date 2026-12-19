@@ -1628,13 +1628,12 @@ class Animation_Settings {
 		 * and the locale pass all funnel through it), which means nothing can
 		 * read an un-hidden entry in between.
 		 */
-		$js = <<<'JS'
-( function () {
-	if ( ! window.elementor || 'function' !== typeof elementor.addWidgetsCache ) {
+		$js = '( function () {
+	if ( ! window.elementor || \'function\' !== typeof elementor.addWidgetsCache ) {
 		return;
 	}
 
-	var PREFIX = 'wcf--';
+	var PREFIX = \'wcf--\';
 
 	function hideLegacyWidgets() {
 		var cache = elementor.widgetsCache;
@@ -1659,8 +1658,7 @@ class Animation_Settings {
 
 	// Anything already cached before this ran.
 	hideLegacyWidgets();
-}() );
-JS;
+}() );';
 
 		wp_add_inline_script( 'elementor-editor', $js );
 	}
