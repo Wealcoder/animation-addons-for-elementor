@@ -136,8 +136,8 @@ function initializeEditor() {
     // Get the correct mode
     const initialMode = languageModes[detectedType] || languageModes.html;
 
-    // Initialize CodeMirror with proper configuration
-    editor = CodeMirror(editorContainer, {
+    // WordPress core's CodeMirror. Core keeps it on wp.CodeMirror, not on window.
+    editor = wp.CodeMirror(editorContainer, {
         value: initialContent,
         mode: initialMode,
         theme: 'default',
@@ -159,7 +159,6 @@ function initializeEditor() {
         foldGutter: true,
         gutters: [
             "CodeMirror-linenumbers",
-            "CodeMirror-lint-markers",
             "CodeMirror-foldgutter",
         ],
         extraKeys: {

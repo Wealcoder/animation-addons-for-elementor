@@ -37,8 +37,8 @@ node_modules/
 #      `npm run build` does NOT run (it only runs wp-scripts + the three
 #      atomic gulp tasks) — so a fresh clone never regenerates them.
 #   2. They also hold vendored third-party libraries with no source at
-#      all (select2, typed.js, chroma, progressbar.js, the CodeMirror
-#      modes under cs-js/, …). Those can never be rebuilt.
+#      all (select2, typed.js, chroma, progressbar.js, …). Those can
+#      never be rebuilt.
 # The old `assets/css/*` / `assets/js/*` lines ignored both kinds
 # indiscriminately while 258 of the 273 files there were tracked anyway,
 # so all the rule actually did was hide the newest 15.

@@ -388,7 +388,7 @@ https://github.com/Wealcoder/animation-addons-for-elementor
 
 Vendored libraries:
 
-* CodeMirror 5.65.16: https://github.com/codemirror/codemirror5
+* CodeMirror 5 "material" theme (CSS only; the editor itself is the one in WordPress): https://github.com/codemirror/codemirror5
 * Select2 4.1.0: https://github.com/select2/select2
 
 == Changelog ==

@@ -233,30 +233,30 @@ class CodeSnippet {
 			wp_enqueue_style( 'aae-code-snippet', AAEADDON_URL . 'assets/css/code-snippet.min.css', array( \Wealcoder\AnimationAddons\Aaeaddon_Fonts::ensure() ), AAEADDON_VERSION, 'all' );
 			wp_enqueue_style( 'aae-code-snippet-ajax', AAEADDON_URL . 'assets/css/code-snippet-ajax.css', null, AAEADDON_VERSION, 'all' );
 			wp_enqueue_style( 'select2', AAEADDON_URL . 'assets/css/select2.min.css', null, AAEADDON_VERSION, 'all' );
-			wp_enqueue_style( 'codemirror-core', AAEADDON_URL . 'assets/css/cs-css/codemirror.min.css', null, AAEADDON_VERSION, 'all' );
-			wp_enqueue_style( 'aaeaddon-codemirror-foldgutter', AAEADDON_URL . 'assets/css/cs-css/foldgutter.min.css', null, AAEADDON_VERSION, 'all' );
-			wp_enqueue_style( 'aaeaddon-codemirror-material', AAEADDON_URL . 'assets/css/cs-css/material.min.css', null, AAEADDON_VERSION, 'all' );
 
-			// code mirror.
-			wp_enqueue_script( 'codemirror-core', AAEADDON_URL . 'assets/js/cs-js/custom-code.min.js', array(), AAEADDON_VERSION, true );
-			wp_enqueue_script( 'codemirror-mode-htmlmixed', AAEADDON_URL . 'assets/js/cs-js/htmlmixed.min.js', array( 'codemirror-core' ), AAEADDON_VERSION, true );
-			wp_enqueue_script( 'codemirror-mode-js-css', AAEADDON_URL . 'assets/js/cs-js/css.min.js', array( 'codemirror-core' ), AAEADDON_VERSION, true );
-			wp_enqueue_script( 'codemirror-mode-javascript', AAEADDON_URL . 'assets/js/cs-js/javascript.min.js', array( 'codemirror-core' ), AAEADDON_VERSION, true );
-			wp_enqueue_script( 'codemirror-mode-php', AAEADDON_URL . 'assets/js/cs-js/php.min.js', array( 'codemirror-core' ), AAEADDON_VERSION, true );
-			wp_enqueue_script( 'codemirror-mode-xml', AAEADDON_URL . 'assets/js/cs-js/xml.min.js', array( 'codemirror-core' ), AAEADDON_VERSION, true );
-			wp_enqueue_script( 'codemirror-mode-clike', AAEADDON_URL . 'assets/js/cs-js/clike.min.js', array( 'codemirror-core' ), AAEADDON_VERSION, true );
-			wp_enqueue_script( 'codemirror-addon-closebrackets', AAEADDON_URL . 'assets/js/cs-js/closebrackets.min.js', array( 'codemirror-core' ), AAEADDON_VERSION, true );
-			wp_enqueue_script( 'codemirror-addon-closetag', AAEADDON_URL . 'assets/js/cs-js/closetag.min.js', array( 'codemirror-core' ), AAEADDON_VERSION, true );
-			wp_enqueue_script( 'codemirror-addon-foldcode', AAEADDON_URL . 'assets/js/cs-js/foldcode.min.js', array( 'codemirror-core' ), AAEADDON_VERSION, true );
-			wp_enqueue_script( 'codemirror-addon-foldgutter', AAEADDON_URL . 'assets/js/cs-js/foldgutter.min.js', array( 'codemirror-core' ), AAEADDON_VERSION, true );
-			wp_enqueue_script( 'codemirror-addon-brace-fold', AAEADDON_URL . 'assets/js/cs-js/brace-fold.min.js', array( 'codemirror-core' ), AAEADDON_VERSION, true );
-			wp_enqueue_script( 'codemirror-addon-xml-fold', AAEADDON_URL . 'assets/js/cs-js/xml-fold.min.js', array( 'codemirror-core' ), AAEADDON_VERSION, true );
+			/*
+			 * The editor is WordPress core's own CodeMirror, with every mode and
+			 * add-on this screen uses. Only the dark theme comes from this plugin:
+			 * core does not ship one. Linting stays off, as it always was here.
+			 *
+			 * wp_enqueue_code_editor() loads nothing for a user who switched syntax
+			 * highlighting off in their profile. This screen has no plain textarea
+			 * to fall back to, so the theme and the editor script below name
+			 * `wp-codemirror` as a dependency and it loads either way.
+			 */
+			wp_enqueue_code_editor(
+				array(
+					'type'       => 'text/html',
+					'codemirror' => array( 'lint' => false ),
+				)
+			);
+			wp_enqueue_style( 'aaeaddon-codemirror-material', AAEADDON_URL . 'assets/css/cs-css/material.min.css', array( 'wp-codemirror' ), AAEADDON_VERSION, 'all' );
 
 			// Custom Code Editor.
 			wp_enqueue_script(
 				'codemirror-editor',
 				AAEADDON_URL . 'assets/js/code-snippet.min.js',
-				array( 'jquery', 'select2', 'codemirror-core' ),
+				array( 'jquery', 'select2', 'wp-codemirror' ),
 				AAEADDON_VERSION,
 				true
 			);
