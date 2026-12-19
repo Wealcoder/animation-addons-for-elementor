@@ -20,6 +20,12 @@ if ( ! defined( 'ABSPATH' ) ) {
  * The preset list below is the PHP whitelist; the filter definitions
  * themselves live next to the runtime in effects/liquid-glass/index.js.
  * Keep the two key lists in sync.
+ *
+ * BLUR and RADIUS default to 0, which does NOT mean "no blur" / "square
+ * corners": the runtime reads 0 as "let the chosen preset decide", so
+ * switching the effect on alone already yields usable glass. Field-by-field
+ * instructions for the person live as `help` strings (a "?" tooltip per row)
+ * in src/modules/atomic/extensions/liquid-glass/config.js.
  */
 final class Schema {
 
