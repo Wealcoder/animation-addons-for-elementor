@@ -55,26 +55,6 @@ class Aaeaddon_Setup_Wizard_Init
 
 		add_action('admin_menu', [$this, 'add_menu'], 999);
 		add_action('admin_enqueue_scripts', [$this, 'enqueue_scripts']);
-
-		// Hook to check the admin screen after it's loaded
-		add_action('current_screen', [$this, 'maybe_remove_admin_footer']);
-	}
-
-	/**
-	 * Remove Admin Footer Text if on the correct page.
-	 */
-	public function maybe_remove_admin_footer($screen)
-	{
-
-		if (!is_object($screen) || empty($screen->id)) {
-			return;
-		}
-
-		//if ($screen->id === 'animation-addon_page_aaeaddon_setup_page') {
-		if ($screen && strpos($screen->id, '_page_aaeaddon_setup_page') !== false) {
-			add_filter('admin_footer_text', '__return_empty_string');
-			add_filter('update_footer', '__return_empty_string', 11);
-		}
 	}
 
 	/**
