@@ -3,9 +3,9 @@ Contributors: wealcoder, habib00, wcrayhan, ahsanriad
 Donate link: https://buy.stripe.com/3cs3dI7DQauI0py9AC
 Tags: elementor addons, elementor widgets, animation, elementor templates, elementor v4
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.2.16
+Stable tag: 4.2.17
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
  
@@ -393,11 +393,19 @@ Vendored libraries:
 
 == Changelog ==
 
+= 4.2.17 =
+* Changed: Setup wizard: rebuilt as seven short steps (Welcome, Widgets & Extensions, Templates, Elementor MCP, Go Pro, MotionKit, Finish; Go Pro is skipped when Pro is active). It opens once, right after activation, instead of taking over the plugin's settings page on every visit until it was finished. An unfinished wizard stays one click away under the "Setup" menu item.
+* Added: Setup wizard: an optional, opt-in question about sharing anonymous usage data (nothing is sent unless you say yes), and a one-click install of the free MotionKit plugin from WordPress.org.
+* Changed: Admin menu: reorganised into Dashboard, Templates Library, AI & MCP, CPT Builders and the rest, with the current page highlighted correctly.
+* Removed: Dashboard, Extensions: the "AI & Connections" card. With Pro active the AI & MCP connections are always available, so the switch did nothing useful.
+* Added: Atomic (V4): a child-items control, so widgets made of repeating cards (used by Pro's Morph Slider and Cylinder Gallery) can add, remove and reorder their items from the panel.
+* Changed: Tested with WordPress 7.2.
+
 = 4.2.16 =
 * Fixed: A critical error on PHP 7.4 right after activation (Advanced Heading, Atomic V4): public pages and the Elementor editor stopped with "Cannot make non static method ... sanitize_children() static". PHP 8 and newer were not affected.
 
 = 4.2.15 =
-* Added: Atomic (V4): Liquid Glass extension for Flexbox, Div Block and Grid. A frosted, light-bending glass surface with 8 presets (Frosted, Liquid Lens, Ripple, Crystal, Wave, Prism, Soft Blur, Jelly), glow, border and radius, set per device. One switch is the whole set-up: the chosen style brings its own blur and corner rounding, so the glass looks right before anything is adjusted. Every field explains itself on its "?" mark, including what the glass needs behind it to be visible. Outside Chrome-based browsers it falls back to a plain blur. Its script loads only on pages that use it.
+* Added: Atomic (V4): Liquid Glass extension for Flexbox, Div Block and Grid. A frosted, light-bending glass surface with 8 presets (Frosted, Liquid Lens, Ripple, Crystal, Wave, Prism, Soft Blur, Jelly), glow, border and radius, set per device. Outside Chrome-based browsers it falls back to a plain blur. Its script loads only on pages that use it.
 * Added: Dashboard, AI Configuration: a "Connected apps" list shows which AI apps (Claude, ChatGPT, Cursor and others) already use this site, whether each one is connected or idle, when it was last used, and when an unused token will be removed. Each connection has a Disconnect button. Administrators see every user's connections, other users see their own.
 
 = 4.2.14 =
@@ -429,12 +437,6 @@ Vendored libraries:
 Older versions: see the [full changelog](https://plugins.svn.wordpress.org/animation-addons-for-elementor/trunk/changelog.txt) (changelog.txt).
 
 == Upgrade Notice ==
-
-= 4.2.16 =
-Fixes a critical error on PHP 7.4 that stopped public pages and the Elementor editor right after activation. Update if your site runs PHP 7.4.
-
-= 4.2.15 =
-Adds the Liquid Glass extension for Flexbox, Div Block and Grid (8 glass styles, set per device), and a "Connected apps" list in AI Configuration showing which AI apps use this site, with a Disconnect button for each.
 
 = 4.2.14 =
 Fixes header/footer display choices, italic custom fonts and shop page snippets. A header or footer saved with a choice that did not work before shows after this update. Includes the 4.2.13 CPT Builder templates and Timeline border.

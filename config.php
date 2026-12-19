@@ -3089,21 +3089,6 @@ return array(
 						'doc_url'      => '',
 						'youtube_url'  => '',
 					),
-					'ai-connections'   => array(
-						'label'        => 'AI & Connections',
-						'is_pro'       => true,
-						'location'     => array(
-							'cTab' => 'general',
-						),
-						'icon'         => 'wcf-icon-Animation-Builder',
-						'is_active'    => false,
-						'is_extension' => true,
-						'is_upcoming'  => false,
-						'is_beta'      => true, // Display only -- see registry/extensions.php.
-						'demo_url'     => '',
-						'doc_url'      => '',
-						'youtube_url'  => '',
-					),
 				),
 			),
 			'gsap-extensions'    => array(

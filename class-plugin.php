@@ -1312,7 +1312,9 @@ class Plugin
 		require_once AAEADDON_PATH . 'inc/admin/class-fonts.php';
 
 		if (is_admin()) {
-			if (get_option('aaeaddon_setup_wizard') !== 'complete') {
+			// The wizard's AJAX handlers stay registered after it completes: a user
+			// can reach Finish (which completes it) and then go back a step.
+			if (get_option('aaeaddon_setup_wizard') !== 'complete' || wp_doing_ajax()) {
 				require_once AAEADDON_PATH . 'inc/admin/setup-wizard.php';
 			}
 			require_once AAEADDON_PATH . 'inc/admin/dashboard.php';

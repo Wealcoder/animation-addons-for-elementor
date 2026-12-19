@@ -30,6 +30,7 @@ import { HotspotsControl } from './HotspotsControl';
 import { MediaUrlControl } from './MediaUrlControl';
 import { InlineTextControl } from './InlineTextControl';
 import { StackCardsControl } from './StackCardsControl';
+import { ChildItemsControl } from './ChildItemsControl';
 import { StackPreviewControl } from './StackPreviewControl';
 import { BtnHoverStyleControl } from './BtnHoverStyleControl';
 import { ProNoticeControl } from './ProNoticeControl';
@@ -54,6 +55,7 @@ const ELEMENT_CONTROLS = [
 	{ type: 'aae-form-conditions', component: FormConditionsControl, layout: 'full' },
 	{ type: 'aae-draw-play', component: DrawPlayControl, layout: 'full' },
 	{ type: 'aae-stack-cards', component: StackCardsControl, layout: 'full' },
+	{ type: 'aae-child-items', component: ChildItemsControl, layout: 'full' },
 	{ type: 'aae-stack-preview', component: StackPreviewControl, layout: 'full' },
 	// Pinned to the top of a locked Pro form field's panel by
 	// inc/Forms/Pro_Gate.php — see that class on why the element stays editable.
