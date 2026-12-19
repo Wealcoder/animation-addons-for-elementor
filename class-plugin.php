@@ -1338,7 +1338,6 @@ class Plugin
 		}
 
 		require_once AAEADDON_PATH . 'inc/hook.php';
-		require_once AAEADDON_PATH . 'inc/class-blacklist.php';
 		require_once AAEADDON_PATH . 'inc/ajax-handler.php';
 
 		// Loaded unconditionally, not just in admin: the front end and the Pro
@@ -1348,6 +1347,7 @@ class Plugin
 		\Wealcoder\AnimationAddons\AnimationSettings\Animation_Settings::instance();
 
 		\Wealcoder\AnimationAddons\Remote_Consent::init();
+		\Wealcoder\AnimationAddons\Remote_Svg_Cache::init();
 		\Wealcoder\AnimationAddons\Atomic\Bootstrap::init();
 		\Wealcoder\AnimationAddons\Forms\Bootstrap::init();
 

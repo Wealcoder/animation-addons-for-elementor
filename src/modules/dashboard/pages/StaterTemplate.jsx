@@ -15,17 +15,22 @@ import {
 } from "@/components/ui/tooltip";
 import { cn } from "../lib/utils";
 import { Button } from "../components/ui/button";
+import { useActivate } from "@/hooks/app.hooks";
 import { Search } from "lucide-react";
 
 const StaterTemplate = () => {
   const viewportRef = useRef(null);
   const prevScrollTop = useRef(0);
   const [hasReachedBottom, setHasReachedBottom] = useState(false);
+  const { activated } = useActivate();
   const [metaData, setMetaData] = useState({
     searchKey: "",
     // No builder filter on first load: the template server lists every
     // template, V4 ones FIRST, then V3 in its sort order.
-    filterData: {},
+    // Without Pro the list opens on the free templates, the ones this site can
+    // import. "All" in the filter shows the Pro ones too.
+    filterData:
+      activated?.product_status?.item_id === 13 ? {} : { mode: "free" },
     pageNum: 1,
     tempSelectedCategory: [],
     selectedCategory: [],

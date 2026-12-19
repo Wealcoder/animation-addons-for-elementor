@@ -52,12 +52,17 @@ const TemplateShow = ({ allTemplate, metaData, setMetaData }) => {
     setTabKey(value);
   };
 
+  // A Pro template needs the separate Pro plugin, so its button says so instead
+  // of offering an import that cannot run here.
+  const needsPro = (template) =>
+    !!template?.is_pro && activated?.product_status?.item_id !== 13;
+
   const changeRoute = async (value, template) => {
-    const { slug, id, is_pro } = template || {};
+    const { slug, id } = template || {};
 
     // The licence gate comes first, exactly as before: a Pro template on an
     // unlicensed site opens the upgrade dialog and goes nowhere.
-    if (is_pro && activated?.product_status?.item_id !== 13) {
+    if (needsPro(template)) {
       setOpen(value);
       return;
     }
@@ -245,7 +250,9 @@ const TemplateShow = ({ allTemplate, metaData, setMetaData }) => {
                           stroke-linecap="square"
                         />
                       </svg>{" "}
-                      Import
+                      {needsPro(template)
+                        ? __("Get Pro", "animation-addons-for-elementor")
+                        : __("Import", "animation-addons-for-elementor")}
                     </Button>
                           </span>
                         </TooltipTrigger>

@@ -62,11 +62,15 @@ const TemplateShow = ({ allTemplate }) => {
     setTabKey(value);
   };
 
+  // See the dashboard's TemplateShow: a Pro page says "Get Pro", not "Import".
+  const needsPro = (template) =>
+    !!template?.is_pro && activated?.product_status?.item_id !== 13;
+
   const changeRoute = async (value, template) => {
-    const { slug, id, is_pro } = template || {};
+    const { slug, id } = template || {};
 
     // The licence gate comes first, exactly as before.
-    if (is_pro && activated?.product_status?.item_id !== 13) {
+    if (needsPro(template)) {
       setOpen(value);
       return;
     }
@@ -220,7 +224,7 @@ const TemplateShow = ({ allTemplate }) => {
                               }
                             >
                               <RiDownloadLine size={20} className="mr-2" />{" "}
-                              Import
+                              {needsPro(template) ? "Get Pro" : "Import"}
                             </Button>
                           </span>
                         </TooltipTrigger>

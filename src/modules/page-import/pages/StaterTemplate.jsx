@@ -3,6 +3,7 @@ import TemplateRightContent from "C/components/template/right/TemplateRightConte
 import { ScrollArea } from "C/components/ui/scroll-area";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { debounceFn } from "C/lib/utils";
+import { useActivate } from "C/hooks/app.hooks";
 import {
   Sheet,
   SheetContent,
@@ -21,7 +22,12 @@ const StaterTemplate = () => {
   const [pageNum, setPageNum] = useState(1);
   const [loading, setLoading] = useState(true);
   const [types, setTypes] = useState([]);
-  const [license, setLicense] = useState("");
+  const { activated } = useActivate();
+  // Without Pro the list opens on the free pages, the ones this site can
+  // import. Switching the filter off shows the Pro ones too.
+  const [license, setLicense] = useState(
+    activated?.product_status?.item_id === 13 ? "" : "free"
+  );
   // "" = every page; the template server lists V4 pages first.
   const [builder, setBuilder] = useState("");
   const [selectedCategory, setSelectedCategory] = useState([]);

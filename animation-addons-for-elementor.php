@@ -374,14 +374,16 @@ final class Aaeaddon_Plugin {
 		}
 
 		// Seasonal banner dismiss / snooze rows: an option or a transient named
-		// after the banner's notice id (aaeaddon_notice_promo_<campaign>).
+		// after the banner's notice id (aaeaddon_notice_promo_<campaign>). And the
+		// stored icon copies of imported templates (inc/Remote_Svg_Cache.php).
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-off cleanup on uninstall; the campaign ids are not known in advance.
 		$names = $wpdb->get_col(
 			$wpdb->prepare(
-				"SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
+				"SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s",
 				$wpdb->esc_like( 'aaeaddon_notice_promo_' ) . '%',
-				$wpdb->esc_like( '_transient_aaeaddon_notice_promo_' ) . '%'
+				$wpdb->esc_like( '_transient_aaeaddon_notice_promo_' ) . '%',
+				$wpdb->esc_like( '_transient_' . \Wealcoder\AnimationAddons\Remote_Svg_Cache::PREFIX ) . '%'
 			)
 		);
 		foreach ($names as $name) {

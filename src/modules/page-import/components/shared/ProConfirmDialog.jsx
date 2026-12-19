@@ -24,10 +24,10 @@ const ProConfirmDialog = ({ open, setOpen }) => {
             />
             <div className="p-6 pt-2">
               <h2 className="text-xl text-center font-medium">
-                Upgrade to premium plan and unlock every features!
+                This is part of Animation Addons Pro
               </h2>
               <p className="mt-2.5 text-sm text-text-secondary text-center">
-                Upgrade and get access to every feature.
+                It comes with the separate Pro plugin. Everything in the free plugin works without it.
               </p>
             </div>
           </div>

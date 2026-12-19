@@ -534,6 +534,20 @@ class Aaeaddon_Template_Importer {
 		'aaeaddon_atomic_extensions',
 	];
 
+	/** Options of the list above that are a map of switches: slug => on. */
+	const SWITCH_OPTIONS = [
+		'wcf_save_widgets',
+		'wcf_save_extensions',
+		'wcf_save_gsap_library',
+		'aae_atomic_widgets',
+		'aae_atomic_extensions',
+		'aaeaddon_save_widgets',
+		'aaeaddon_save_extensions',
+		'aaeaddon_save_gsap_library',
+		'aaeaddon_atomic_widgets',
+		'aaeaddon_atomic_extensions',
+	];
+
 	public function install_options( $settings ) {
 		// clean cache
 		\Wealcoder\AnimationAddons\Compat\Key_Bridge::delete_option( 'aaeaddon_cpts_cache' );
@@ -579,13 +593,39 @@ class Aaeaddon_Template_Importer {
 
 		$value = $this->clean_option_value( trim( $value ) );
 
+		$saved = \Wealcoder\AnimationAddons\Compat\Key_Bridge::raw_get( $name );
+
 		// An import changes settings this site has; it does not create them.
-		if ( null === $value || false === \Wealcoder\AnimationAddons\Compat\Key_Bridge::raw_get( $name ) ) {
+		if ( null === $value || false === $saved ) {
 			return;
+		}
+
+		if ( is_array( $value ) && is_array( $saved ) && in_array( $name, self::SWITCH_OPTIONS, true ) ) {
+			$value = self::keep_switched_on( $value, $saved );
 		}
 
 		\Wealcoder\AnimationAddons\Compat\Key_Bridge::raw_update( $name, $value );
 		do_action( 'aae/addons/options/import', $name, maybe_serialize( $value ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Established plugin hook using slash-namespaced form; kept for backward compatibility.
+	}
+
+	/**
+	 * A template may switch things on, never off.
+	 *
+	 * A widget that is off is not registered, and an unregistered widget renders
+	 * nothing: replacing the list would empty the pages this site already has.
+	 *
+	 * @param array $value Switches from the template.
+	 * @param array $saved Switches of this site.
+	 * @return array
+	 */
+	private static function keep_switched_on( array $value, array $saved ): array {
+		foreach ( $saved as $slug => $state ) {
+			if ( ! empty( $state ) && empty( $value[ $slug ] ) ) {
+				$value[ $slug ] = $state;
+			}
+		}
+
+		return $value;
 	}
 
 	/**
