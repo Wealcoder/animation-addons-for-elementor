@@ -579,22 +579,4 @@ return [
 				'doc_url'      => 'https://animation-addons.com/docs/v4-extentions/custom-fields/',
 			],
 
-			'ai-connections' => [
-				'label'        => 'AI & Connections',
-				'usage_prop'   => false,
-				'description'  => 'Let claude.ai, ChatGPT and Claude Desktop work on this site over MCP with OAuth sign-in, and use your own AI key inside the builders.',
-				'icon'         => 'wcf-icon-Animation-Builder',
-				'is_pro'       => true,
-				'is_extension' => true,
-				'is_upcoming'  => false,
-				// A BETA chip beside PRO. Display only: the switch works as on any
-				// card, and the screen is off the admin menu but reachable by URL.
-				'is_beta'      => true,
-				'default'      => true,
-				'keywords'     => ['ai', 'mcp', 'claude', 'chatgpt', 'oauth', 'connections', 'assistant', 'api key'],
-				'category'     => 'utility',
-				'order'        => 26,
-				'demo_url'     => '',
-				'doc_url'      => '',
-			],
 		];

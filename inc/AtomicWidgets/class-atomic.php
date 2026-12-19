@@ -142,10 +142,10 @@ final class Atomic
 		'custom-cpt',
 		'custom-icon',
 		'code-snippet',
-		// Pro-owned: the OR gate is Pro's (Fields\Bootstrap / Platform\Bootstrap
-		// ::enabled()); free only carries the two cards.
+		// Pro-owned: the OR gate is Pro's (Fields\Bootstrap::enabled()); free
+		// only carries the card. AI & Connections has no card: it is always on
+		// with Pro (Platform\Bootstrap::enabled()).
 		'custom-fields',
-		'ai-connections',
 	];
 
 	/**

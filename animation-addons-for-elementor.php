@@ -3,7 +3,7 @@
  * Plugin Name:                Animation Addons
  * Description:                Animation Addons for Elementor comes with GSAP Animation Builder, Customizable Widgets, Header Footer, Single Post, Archive Page Builder, and more.
  * Plugin URI:                 https://animation-addons.com/
- * Version:                    4.2.16
+ * Version:                    4.2.17
  * Author:                     Wealcoder
  * Author URI:                 https://animation-addons.com/
  * License:                    GPL v2 or later
@@ -97,7 +97,7 @@ aaeaddon_define( 'AAEADDON_DASHBOARD_V2', true, 'WCF_ADDONS_DASHBOARD_V2' );
 /**
  * Plugin Version.
  */
-aaeaddon_define( 'AAEADDON_VERSION', '4.2.16', 'WCF_ADDONS_VERSION' );
+aaeaddon_define( 'AAEADDON_VERSION', '4.2.17', 'WCF_ADDONS_VERSION' );
 
 /**
  * Plugin File Ref.
@@ -319,6 +319,11 @@ final class Aaeaddon_Plugin {
 			update_option('aaeaddon_setup_wizard', 'redirect', false);
 		}
 
+		// Read once by the admin_init redirect to open the wizard after activation.
+		if ( 'complete' !== get_option('aaeaddon_setup_wizard') ) {
+			set_transient('aaeaddon_wizard_redirect', 1, 60);
+		}
+
 		flush_rewrite_rules();
 	}
 	/**
@@ -356,6 +361,7 @@ final class Aaeaddon_Plugin {
 			'aaeaddon_setup_wizard',
 			'aaeaddon_version',
 			'aaeaddon_wizard_subscribed',
+			'aaeaddon_usage_optin',
 			'aaeaddon_migration_state',
 			'aaeaddon_migration_log',
 		];
@@ -475,17 +481,39 @@ final class Aaeaddon_Plugin {
 			
 		} );
 		
-		add_action( 'current_screen', function ( $screen ) {
-			// Check if user has required capabilities
-			
-			if ( current_user_can( 'manage_options' ) &&  strpos( $screen->id, '_page_aaeaddon_settings' ) !== false ) {
-				// Redirect if setup is incomplete
-				if ( 'complete' !== get_option( 'aaeaddon_setup_wizard' ) ) {
-					wp_safe_redirect( admin_url( 'admin.php?page=aaeaddon_setup_page' ) );
-					exit; // Always exit after redirection
-				}
+		/*
+		 * Open the setup wizard ONCE, on the first admin page load after
+		 * activation. activate_site() sets the transient.
+		 *
+		 * This replaces the old rule that redirected the plugin's settings page
+		 * to the wizard on every visit until the wizard was finished, which
+		 * hid the page the user asked for. An unfinished wizard is now reached
+		 * from the "Setup" menu item instead (registered by setup-wizard.php
+		 * for as long as the wizard is incomplete).
+		 *
+		 * Skipped for bulk and network activation, and left in place during an
+		 * AJAX activation (WordPress 6.5+ plugin-install screen) so the next
+		 * normal page load can still open it.
+		 */
+		add_action( 'admin_init', function () {
+			if ( ! get_transient( 'aaeaddon_wizard_redirect' ) || wp_doing_ajax() ) {
+				return;
 			}
-		});
+
+			delete_transient( 'aaeaddon_wizard_redirect' );
+
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only check of WordPress's own bulk-activation flag.
+			if ( is_network_admin() || isset( $_GET['activate-multi'] ) || ! current_user_can( 'manage_options' ) ) {
+				return;
+			}
+
+			if ( 'complete' === get_option( 'aaeaddon_setup_wizard' ) ) {
+				return;
+			}
+
+			wp_safe_redirect( admin_url( 'admin.php?page=aaeaddon_setup_page' ) );
+			exit;
+		} );
 		
 		// Once we get here, We have passed all validation checks so we can safely include our plugin
 		require_once __DIR__ . '/class-plugin.php';
