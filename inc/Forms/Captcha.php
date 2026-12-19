@@ -1,14 +1,12 @@
 <?php
 /**
- * AAE Forms — reCAPTCHA v3 key store + verification seam.
+ * AAE Forms — reCAPTCHA v3: key store and check.
  *
- * Mirrors the Integrations (Brevo/Mailchimp) free-shell / pro-capability
- * split: this FREE class owns the global site-key/secret-key store and a
- * verification seam other code calls; PRO backs the seam with a real call
- * to Google's siteverify endpoint via the `aae_form/recaptcha_verify`
- * filter. Free-only (no pro): verification is reported as unavailable
- * rather than silently "passing" — a form that requires reCAPTCHA but has
- * no working verifier should not quietly skip the check.
+ * Holds the site key and the secret key, and asks Google's siteverify endpoint
+ * about the token of a submission. The site owner uses their own Google keys.
+ * Nothing is sent unless a form has reCAPTCHA switched on and both keys are
+ * saved. A check that cannot run blocks the submission: a form that asks for
+ * reCAPTCHA must not quietly skip it.
  *
  * Unlike the Integrations providers, reCAPTCHA has ONE global config (one
  * Google reCAPTCHA v3 site), not one key per form — so this is a flat
@@ -31,6 +29,11 @@ final class Captcha {
 
 	/** Google's default "human" threshold for v3 scores (0.0–1.0). */
 	const DEFAULT_THRESHOLD = 0.5;
+
+	const VERIFY_URL = 'https://www.google.com/recaptcha/api/siteverify';
+
+	/** Seconds. The visitor waits for this answer. */
+	const VERIFY_TIMEOUT = 10;
 
 	/** @return array{site_key:string,secret_key:string} */
 	private static function keys(): array {
@@ -84,14 +87,13 @@ final class Captcha {
 	}
 
 	/**
-	 * Verify a v3 token against Google's siteverify endpoint via the pro
-	 * filter. Returns a uniform shape whether pro is present or not, so
-	 * Rest.php doesn't need to know which side answered.
+	 * Check a v3 token with Google.
 	 *
+	 * @param string $token     Token the visitor's browser received from Google.
+	 * @param string $remote_ip Optional visitor IP. Left out of the request when empty.
 	 * @return array{ok:bool,score:float,available:bool,message:string}
-	 *   `available=false` means no pro verifier is registered at all (the
-	 *   caller must decide the safe default: fail-closed if the form
-	 *   requires reCAPTCHA, fail-open only for lower Bot Shield tiers).
+	 *   `available` is false when no check could be made because the keys or the
+	 *   token are missing.
 	 */
 	public static function verify( string $token, string $remote_ip ): array {
 		if ( '' === $token || ! self::has_keys() ) {
@@ -104,30 +106,75 @@ final class Captcha {
 		}
 
 		/**
-		 * Pro registers a callable here: (string $token, string $secret_key,
-		 * string $remote_ip) => array{ok:bool,score:float,message:string}.
-		 * Free ships no verifier, so this stays null and `available` is
-		 * reported as false — the caller decides what "no verifier" means
-		 * for that form (fail-closed vs. skip).
+		 * Replace the built-in check with another callable: (string $token,
+		 * string $secret_key, string $remote_ip) =>
+		 * array{ok:bool,score:float,message:string}.
 		 */
 		$verifier = apply_filters( 'aaeaddon_form/recaptcha_verifier', null );
 
-		if ( ! is_callable( $verifier ) ) {
-			return [
-				'ok'        => false,
-				'score'     => 0.0,
-				'available' => false,
-				'message'   => 'reCAPTCHA verification requires Pro',
-			];
-		}
-
-		$result = (array) call_user_func( $verifier, $token, self::secret_key(), $remote_ip );
+		$result = is_callable( $verifier )
+			? (array) call_user_func( $verifier, $token, self::secret_key(), $remote_ip )
+			: self::siteverify( $token, self::secret_key(), $remote_ip );
 
 		return [
 			'ok'        => (bool) ( $result['ok'] ?? false ),
 			'score'     => (float) ( $result['score'] ?? 0.0 ),
 			'available' => true,
 			'message'   => (string) ( $result['message'] ?? '' ),
+		];
+	}
+
+	/**
+	 * One request to Google's siteverify endpoint.
+	 *
+	 * @param string $token      Token from the browser.
+	 * @param string $secret_key The site owner's secret key.
+	 * @param string $remote_ip  Optional visitor IP.
+	 * @return array{ok:bool,score:float,message:string}
+	 */
+	private static function siteverify( string $token, string $secret_key, string $remote_ip ): array {
+		$body = [
+			'secret'   => $secret_key,
+			'response' => $token,
+		];
+
+		if ( '' !== $remote_ip ) {
+			$body['remoteip'] = $remote_ip;
+		}
+
+		$response = wp_safe_remote_post(
+			self::VERIFY_URL,
+			[
+				'timeout' => self::VERIFY_TIMEOUT,
+				'body'    => $body,
+			]
+		);
+
+		if ( is_wp_error( $response ) ) {
+			return [
+				'ok'      => false,
+				'score'   => 0.0,
+				'message' => 'reCAPTCHA request failed: ' . $response->get_error_message(),
+			];
+		}
+
+		$code = (int) wp_remote_retrieve_response_code( $response );
+		$data = json_decode( wp_remote_retrieve_body( $response ), true );
+
+		if ( 200 !== $code || ! is_array( $data ) ) {
+			return [
+				'ok'      => false,
+				'score'   => 0.0,
+				'message' => sprintf( 'reCAPTCHA HTTP %d', $code ),
+			];
+		}
+
+		$ok = isset( $data['success'] ) && true === $data['success'];
+
+		return [
+			'ok'      => $ok,
+			'score'   => isset( $data['score'] ) && is_numeric( $data['score'] ) ? (float) $data['score'] : 0.0,
+			'message' => $ok ? 'ok' : 'reCAPTCHA rejected the token',
 		];
 	}
 

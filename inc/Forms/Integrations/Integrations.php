@@ -8,7 +8,7 @@
  *   1. A provider REGISTRY — pro adds concrete providers (Brevo, …) via the
  *      `aaeaddon_form/integrations` filter (mirrors Actions\Registry). Free ships
  *      NO providers, so on a free-only site the registry is empty and the
- *      Integrations UI shows every known provider as "Requires Pro".
+ *      dashboard only says which plugin brings the integration.
  *   2. The global API-KEY store — one key per provider id, in a single
  *      option. Keys live here (site-wide, run-time-read) and NEVER in a
  *      form's actions_json, so rotating a key takes effect on every form
@@ -16,8 +16,7 @@
  *   3. Key MASKING for display — the UI shows `••••abcd`, never the raw key.
  *
  * The list of provider ids the UI should surface (even when no pro provider
- * backs them yet) is the `aaeaddon_form/integration_catalog` filter — so the
- * free "Requires Pro" card can appear before pro is installed.
+ * backs them yet) is the `aaeaddon_form/integration_catalog` filter.
  *
  * @package AnimationAddonsForElementor
  * @since   4.0.0
@@ -63,8 +62,7 @@ final class Integrations {
 
 	/**
 	 * The provider ids the UI should show a card for — the union of the
-	 * pro-registered providers and a free "known but pro-gated" catalog, so
-	 * the upsell card exists before pro is installed.
+	 * pro-registered providers and a list of known names.
 	 *
 	 * @return array<string,string> [ id => label ]
 	 */
@@ -89,9 +87,8 @@ final class Integrations {
 
 	/**
 	 * "Where do I get this key?" text + link for the dashboard connect card.
-	 * Falls back to a known-provider hint when pro isn't installed yet (so
-	 * the upsell card still tells the admin where the key lives), and to a
-	 * generic message for anything outside that list.
+	 * Falls back to a hint for the known names, and to a generic message for
+	 * anything outside that list.
 	 *
 	 * @return array{text:string,url:string}
 	 */

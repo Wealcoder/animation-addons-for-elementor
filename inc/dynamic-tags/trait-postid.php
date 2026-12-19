@@ -167,7 +167,7 @@ trait CustomPostIdTrait {
 		$plugin       = \Elementor\Plugin::instance();
 		$is_edit      = $plugin->editor->is_edit_mode();
 		$is_preview   = isset( $plugin->preview ) && $plugin->preview->is_preview_mode();
-		$is_edit_ajax = wp_doing_ajax() && isset( $_REQUEST['action'] ) && 0 === strpos( (string) $_REQUEST['action'], 'elementor' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$is_edit_ajax = wp_doing_ajax() && isset( $_REQUEST['action'] ) && 0 === strpos( sanitize_key( wp_unslash( $_REQUEST['action'] ) ), 'elementor' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
 		if ( $is_edit || $is_preview || $is_edit_ajax ) {
 			$page_id = get_queried_object_id() ? get_queried_object_id() : $post_id;
