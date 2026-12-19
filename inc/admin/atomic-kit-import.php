@@ -1,6 +1,7 @@
 <?php
 namespace Wealcoder\AnimationAddons\Admin\Base;
 
+use Wealcoder\AnimationAddons\Safe_Zip;
 use WP_Error;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -525,7 +526,7 @@ class Atomic_Kit_Import {
 	}
 
 	private static function extract( string $zip ) {
-		if ( ! function_exists( 'unzip_file' ) ) {
+		if ( ! function_exists( 'WP_Filesystem' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/file.php';
 		}
 
@@ -534,26 +535,22 @@ class Atomic_Kit_Import {
 			WP_Filesystem();
 		}
 
-		// The kit zip can come from a remote URL, so it is extracted into a
-		// private temp directory (never under uploads, where a .php in the zip
-		// would be web-reachable while the import runs), and everything
-		// build_snapshots() does not read -- it only reads .json -- is deleted
-		// straight away. Elementor's own settings import works from the zip.
+		// The kit zip can come from a remote URL, so Safe_Zip extracts only what
+		// build_snapshots() reads, and into a private temp directory, never under
+		// uploads. Elementor's own settings import works from the zip itself.
 		$dir = trailingslashit( get_temp_dir() ) . 'aae-kit-' . wp_generate_password( 12, false );
 
 		if ( ! wp_mkdir_p( $dir ) ) {
 			return new WP_Error( 'aae_kit_mkdir', 'Cannot create temp directory: ' . $dir );
 		}
 
-		$unzipped = unzip_file( $zip, $dir );
+		$unzipped = Safe_Zip::extract( $zip, $dir, self::KIT_ALLOWED_EXT );
 
 		if ( is_wp_error( $unzipped ) ) {
 			self::remove_dir( $dir );
 
 			return $unzipped;
 		}
-
-		self::prune_extracted( $dir );
 
 		return $dir;
 	}
@@ -564,35 +561,6 @@ class Atomic_Kit_Import {
 	 * @var string[]
 	 */
 	const KIT_ALLOWED_EXT = [ 'json' ];
-
-	/**
-	 * Delete every extracted file whose extension is not in self::KIT_ALLOWED_EXT.
-	 *
-	 * @param string $dir Absolute path to the extracted kit.
-	 * @return void
-	 */
-	private static function prune_extracted( string $dir ): void {
-		if ( ! is_dir( $dir ) ) {
-			return;
-		}
-
-		$items = new \RecursiveIteratorIterator(
-			new \RecursiveDirectoryIterator( $dir, \FilesystemIterator::SKIP_DOTS ),
-			\RecursiveIteratorIterator::CHILD_FIRST
-		);
-
-		foreach ( $items as $item ) {
-			if ( $item->isDir() ) {
-				continue;
-			}
-
-			$ext = strtolower( pathinfo( $item->getFilename(), PATHINFO_EXTENSION ) );
-
-			if ( ! in_array( $ext, self::KIT_ALLOWED_EXT, true ) ) {
-				wp_delete_file( $item->getPathname() );
-			}
-		}
-	}
 
 	private static function remove_dir( string $dir ): void {
 		global $wp_filesystem;

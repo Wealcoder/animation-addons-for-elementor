@@ -3,7 +3,7 @@
 namespace Wealcoder\AnimationAddons\Extensions;
 
 use Wealcoder\AnimationAddons\Nonce;
-use ZipArchive;
+use Wealcoder\AnimationAddons\Safe_Zip;
 
 if (! defined('ABSPATH')) {
 	exit; // Exit if accessed directly
@@ -380,7 +380,7 @@ class CustomIcons_Icon_Admin
 
 		// 2) Init WP_Filesystem (this may ask for creds if not direct)
 		$url   = admin_url( 'admin-ajax.php' ); // or current admin page URL
-		$creds = request_filesystem_credentials( $url, '', false, ABSPATH, [] );
+		$creds = request_filesystem_credentials( $url, '', false, $target_dir, [] );
 
 		if ( false === $creds ) {			
 			wp_send_json_error( [
@@ -388,33 +388,23 @@ class CustomIcons_Icon_Admin
 			], 400 );
 		}
 
-		if ( ! WP_Filesystem( $creds ) ) {
+		if ( ! WP_Filesystem( $creds, $target_dir ) ) {
 			// Try again to prompt for correct creds
-			request_filesystem_credentials( $url, '', true, ABSPATH, [] );
+			request_filesystem_credentials( $url, '', true, $target_dir, [] );
 			wp_send_json_error( [
 				'message' => esc_html__( 'Could not initialize WordPress filesystem.', 'animation-addons-for-elementor' ),
 			], 400 );
 			
 		}
 		
-		// 5) Unzip safely with WP API.
-		//
-		// unzip_file() is supplied by file.php. It is NOT in
-		// class-wp-upgrader.php, which used to be loaded here for it and
-		// supplies nothing this method uses, so that require is gone.
-		if ( ! function_exists( 'unzip_file' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/file.php';
-		}
-		// 6) An icon pack is an ordinary zip and unzip_file() writes whatever
-		// is inside it, .php included. An admin uploading a pack they
-		// downloaded somewhere is not consenting to run its code, so it is
-		// extracted into a private temp directory (never under uploads),
-		// pruned there to what an IcoMoon export needs, and only the pruned
-		// tree is copied into the public uploads folder.
+		// 5) An icon pack is an ordinary zip and can hold anything, .php
+		// included. Safe_Zip extracts only what an IcoMoon export needs, into a
+		// private temp directory, and that is copied into the public uploads
+		// folder.
 		global $wp_filesystem;
 		$temp_dir = trailingslashit( get_temp_dir() ) . 'aaeaddon-icons-' . wp_generate_password( 12, false ) . '/';
 		$unzipped = wp_mkdir_p( $temp_dir )
-			? unzip_file( $zip_file_path, $temp_dir )
+			? Safe_Zip::extract( $zip_file_path, $temp_dir, self::ICON_ALLOWED_EXT )
 			: new \WP_Error( 'aaeaddon_icon_tmp', esc_html__( 'Failed to create a temporary directory.', 'animation-addons-for-elementor' ) );
 
 		// Always remove the uploaded zip after processing
@@ -423,7 +413,6 @@ class CustomIcons_Icon_Admin
 		}
 
 		if ( ! is_wp_error( $unzipped ) ) {
-			$this->prune_extracted( $temp_dir );
 			$unzipped = copy_dir( $temp_dir, $target_dir );
 		}
 
@@ -455,7 +444,7 @@ class CustomIcons_Icon_Admin
 	/**
 	 * File types an IcoMoon export actually needs: the manifest
 	 * (selection.json), the stylesheet, and the font faces it points at.
-	 * Everything else that arrives in the zip is deleted after extraction.
+	 * Nothing else in the zip is extracted.
 	 *
 	 * SVG is deliberately absent: the only SVG the stylesheet references is
 	 * the legacy SVG font, which no current browser loads, and an SVG served
@@ -465,40 +454,6 @@ class CustomIcons_Icon_Admin
 	 * @var string[]
 	 */
 	const ICON_ALLOWED_EXT = array( 'json', 'css', 'ttf', 'woff', 'woff2', 'eot', 'otf', 'txt' );
-
-	/**
-	 * Delete every extracted file whose extension is not in
-	 * self::ICON_ALLOWED_EXT, or whose name carries an executable extension
-	 * anywhere (`x.php.css` runs as PHP on some Apache setups). Runs on the
-	 * private temp copy, before anything is copied into uploads.
-	 *
-	 * @param string $dir Absolute path to the extracted pack.
-	 * @since 2.4.0
-	 * @return void
-	 */
-	private function prune_extracted( $dir ) {
-		if ( ! is_dir( $dir ) ) {
-			return;
-		}
-
-		$items = new \RecursiveIteratorIterator(
-			new \RecursiveDirectoryIterator( $dir, \FilesystemIterator::SKIP_DOTS ),
-			\RecursiveIteratorIterator::CHILD_FIRST
-		);
-
-		foreach ( $items as $item ) {
-			if ( $item->isDir() ) {
-				continue;
-			}
-
-			$ext = strtolower( pathinfo( $item->getFilename(), PATHINFO_EXTENSION ) );
-
-			if ( ! in_array( $ext, self::ICON_ALLOWED_EXT, true )
-				|| preg_match( '/\.(php\d*|phtml|pht|phar|shtml|cgi|pl|py|asp|aspx|jsp|htaccess)(\.|$)/i', $item->getFilename() ) ) {
-				wp_delete_file( $item->getPathname() );
-			}
-		}
-	}
 
 	/**
 	 * Processes icon files from the uploaded zip.
