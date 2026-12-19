@@ -51,7 +51,7 @@
     cursor: pointer;
 }
 
-// Rating (Pro): the real <input type="number"> stays submittable/focusable
+// Rating: the real <input type="number"> stays submittable/focusable
 // but visually hidden (not display:none — some browsers skip its value
 // then), same reasoning as the multi-select native <select>. rating.js
 // paints the star row on top; stars inherit the wrapper's own Style-panel
@@ -69,7 +69,7 @@
     appearance: none;
 }
 
-// Calculation (Pro): the wrapper carries the widget's base style; the visible
+// Calculation: the wrapper carries the widget's base style; the visible
 // total is a plain <span> inside it, and the real (readonly) input that
 // actually submits is hidden the same visually-hidden way Rating's is — never
 // display:none, so the value still posts.
@@ -94,7 +94,7 @@
     appearance: none;
 }
 
-// Password (Pro): the wrapper carries the widget's base style (border,
+// Password: the wrapper carries the widget's base style (border,
 // height, background), so the input inside must be chrome-less and fill it —
 // otherwise the visitor sees a box inside a box. The reveal button sits
 // INSIDE that same border, at the trailing edge.
@@ -193,7 +193,7 @@
     }
 }
 
-// Range (Pro): a plain full-width native slider — its actual colour comes
+// Range: a plain full-width native slider — its actual colour comes
 // from lib/range.js copying Style tab → Background Color onto accent-color
 // at runtime (see class-aae-a-form-range.php's docblock for why this needs
 // a JS bridge instead of a plain CSS rule: there's no accent-color key in

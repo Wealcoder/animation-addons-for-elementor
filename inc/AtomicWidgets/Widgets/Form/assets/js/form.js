@@ -762,8 +762,7 @@ const initForm = (form) => {
 		initMultiSelect(form);
 	}
 
-	// Star-rating UI over any [data-aae-rating] wrapper (Multi-Step Forms
-	// precedent — Pro-marketed, free-plugin code). Runs in the editor preview
+	// Star-rating UI over any [data-aae-rating] wrapper. Runs in the editor preview
 	// too (pure UI, no submit) and stays inert on forms without one.
 	const hasRating = !!form.querySelector('[data-aae-rating]');
 	if (hasRating) {

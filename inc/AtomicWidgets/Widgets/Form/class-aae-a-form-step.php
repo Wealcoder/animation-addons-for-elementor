@@ -13,15 +13,6 @@
  * unrestricted-children container — the user builds each step like any
  * other part of the form (fields, headings, paragraphs, div blocks).
  *
- * Registered in the FREE plugin (not pro) because Elementor's atomic
- * widget registry has no mechanism for a Pro plugin to add a brand-new
- * element type from outside — see class-atomic.php's widgets_registry.
- * "Multi-Step Forms (Pro)" here follows the same shape as AAE_A_Btn_Pro
- * (Widgets/BtnPro/class-aae-a-btn-pro.php): the widget class itself lives
- * in the free plugin and works unconditionally; `is_pro => true` in
- * class-atomic.php's dashboard metadata is what actually marks the
- * feature as a premium tier (upsell badge), not a functional gate here.
- *
  * @package AnimationAddonsForElementor
  * @since   4.0.0
  */
@@ -58,16 +49,8 @@ require_once __DIR__ . '/class-aae-a-form-prev.php';
 
 use Wealcoder\AnimationAddons\AtomicWidgets\Widgets\Form\Aaeaddon_A_Form_Next;
 use Wealcoder\AnimationAddons\AtomicWidgets\Widgets\Form\Aaeaddon_A_Form_Prev;
-use Wealcoder\AnimationAddons\Forms\Pro_Gated;
 
 class Aaeaddon_A_Form_Step extends Atomic_Element_Base {
-
-	/**
-	 * Locks this widget's PANEL CARD (not the element) without a Pro licence:
-	 * not draggable, lock badge, click opens the upgrade card. Instances already
-	 * on the canvas stay fully editable — see the trait.
-	 */
-	use Pro_Gated;
 
 	use Has_Element_Template;
 

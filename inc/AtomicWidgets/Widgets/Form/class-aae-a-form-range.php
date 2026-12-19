@@ -2,8 +2,7 @@
 /**
  * AAE Form Range — atomic leaf WIDGET. Renders a single <input type="range">.
  *
- * Split out of Aaeaddon_A_Form_Input (which originally gained `range` as a Pro
- * `type` value alongside date/time) into its own widget because a range
+ * Split out of Aaeaddon_A_Form_Input (where `range` was first a `type` value) into its own widget because a range
  * slider needs a property no other input type does: its own colour.
  * `accent-color` — the one CSS property that actually recolors a native
  * range's track/thumb consistently across browsers — has NO equivalent key
@@ -21,11 +20,6 @@
  * breakpoints/states without needing the schema to expose `accent-color`
  * directly, and a builder finds it exactly where every other field's colour
  * lives — Style tab → Background.
- *
- * Same free-plugin-vs-Pro reasoning as Rating (see class-aae-a-form-rating.php):
- * a genuinely new element type, so it lives in the FREE plugin
- * unconditionally, with `is_pro => true` in class-atomic.php's dashboard
- * metadata marking it premium-tier (upsell badge only).
  *
  * @package AnimationAddonsForElementor
  * @since   4.0.0
@@ -57,20 +51,12 @@ use Elementor\Modules\AtomicWidgets\Styles\Style_Variant;
 use Elementor\Modules\AtomicWidgets\Styles\Style_States;
 use Elementor\Modules\AtomicWidgets\PropTypes\Size_Prop_Type;
 use Elementor\Modules\Components\PropTypes\Overridable_Prop_Type;
-use Wealcoder\AnimationAddons\Forms\Pro_Gated;
 
 class Aaeaddon_A_Form_Range extends Atomic_Widget_Base {
 
-	/**
-	 * Locks this widget's PANEL CARD (not the element) without a Pro licence:
-	 * not draggable, lock badge, click opens the upgrade card. Instances already
-	 * on the canvas stay fully editable — see the trait.
-	 */
-	use Pro_Gated;
-
 	use Has_Template;
 
-	public static $widget_description = 'Range slider field (Pro) — min/max/step, accent color, per-field error message.';
+	public static $widget_description = 'Range slider field — min/max/step, accent color, per-field error message.';
 
 	public static function get_element_type(): string {
 		return 'e-aae-a-form-range';

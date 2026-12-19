@@ -3,12 +3,6 @@
  * AAE Form Calculation — atomic leaf WIDGET. A read-only field whose value is
  * computed from OTHER fields by a builder-authored formula ("{qty} * {price}").
  *
- * Same free-plugin/is_pro-badge arrangement as Rating/Range/Country: the class
- * lives in the free plugin unconditionally (Elementor's atomic widget registry
- * has no mechanism for a Pro plugin to add a brand-new element type from
- * outside — see class-atomic.php's widgets_registry) while `is_pro => true` in
- * the dashboard metadata marks it premium-tier (upsell badge, not a gate).
- *
  * Shape mirrors Rating: a real (hidden) `<input>` carries the computed value
  * so it submits/stores/reaches emails exactly like any other field, and a
  * visible display box shows the formatted result. lib/calculation.js does the
@@ -47,16 +41,8 @@ use Elementor\Modules\AtomicWidgets\PropTypes\Color_Prop_Type;
 use Elementor\Modules\AtomicWidgets\Styles\Style_Definition;
 use Elementor\Modules\AtomicWidgets\Styles\Style_Variant;
 use Elementor\Modules\Components\PropTypes\Overridable_Prop_Type;
-use Wealcoder\AnimationAddons\Forms\Pro_Gated;
 
 class Aaeaddon_A_Form_Calculation extends Atomic_Widget_Base {
-
-	/**
-	 * Locks this widget's PANEL CARD (not the element) without a Pro licence:
-	 * not draggable, lock badge, click opens the upgrade card. Instances already
-	 * on the canvas stay fully editable — see the trait.
-	 */
-	use Pro_Gated;
 
 	use Has_Template;
 

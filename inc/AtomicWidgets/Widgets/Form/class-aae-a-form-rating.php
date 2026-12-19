@@ -2,13 +2,6 @@
 /**
  * AAE Form Rating — atomic leaf WIDGET. Renders a star-rating field.
  *
- * Multi-Step Forms (Pro) precedent: the widget class lives in the FREE
- * plugin unconditionally (Elementor's atomic widget registry has no
- * mechanism for a Pro plugin to add a brand-new element type from outside —
- * see class-atomic.php's widgets_registry) while `is_pro => true` in
- * class-atomic.php's dashboard metadata marks it as a premium-tier feature
- * (upsell badge only, not a functional gate).
- *
  * Progressive enhancement, same shape as lib/multi-select.js: the real
  * control is a plain `<input type="number">` (min 1, max = star count, step
  * 1) so submit/validation/sanitize are completely unchanged — Validator.php
@@ -47,20 +40,12 @@ use Elementor\Modules\AtomicWidgets\PropTypes\Color_Prop_Type;
 use Elementor\Modules\AtomicWidgets\Styles\Style_Definition;
 use Elementor\Modules\AtomicWidgets\Styles\Style_Variant;
 use Elementor\Modules\Components\PropTypes\Overridable_Prop_Type;
-use Wealcoder\AnimationAddons\Forms\Pro_Gated;
 
 class Aaeaddon_A_Form_Rating extends Atomic_Widget_Base {
 
-	/**
-	 * Locks this widget's PANEL CARD (not the element) without a Pro licence:
-	 * not draggable, lock badge, click opens the upgrade card. Instances already
-	 * on the canvas stay fully editable — see the trait.
-	 */
-	use Pro_Gated;
-
 	use Has_Template;
 
-	public static $widget_description = 'Star-rating field (Pro) — required, custom star count, per-field error message.';
+	public static $widget_description = 'Star-rating field — required, custom star count, per-field error message.';
 
 	const DEFAULT_MAX = 5;
 

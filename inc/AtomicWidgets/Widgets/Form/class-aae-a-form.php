@@ -267,8 +267,6 @@ class Aaeaddon_A_Form extends Atomic_Element_Base {
 						Number_Control::bind_to( 'spam_min_seconds' )
 							->set_label( __( 'Minimum Submit Time (seconds)', 'animation-addons-for-elementor' ) )
 							->set_min( 0 ),
-						// Providers stay listed (schema enum already ships them) but
-						// are honestly labeled until the integration lands (Pro).
 						Select_Control::bind_to( 'captcha_provider' )
 							->set_label( __( 'CAPTCHA Provider (set up keys in Form Submissions → Integrations)', 'animation-addons-for-elementor' ) )
 							->set_options(

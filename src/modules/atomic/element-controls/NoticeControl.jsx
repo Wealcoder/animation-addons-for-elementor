@@ -1,7 +1,7 @@
 /* eslint-env browser */
 
 /**
- * An instruction card in the panel — the generic sibling of ProNoticeControl.
+ * An instruction card in the panel.
  *
  * PHP: inc/AtomicWidgets/Controls/class-aae-notice-control.php. Static copy
  * arrives in props (title / text / link). A `source` names a dynamic resolver
@@ -11,7 +11,7 @@
  * to say must take no space.
  */
 
-// Classic JSX transform — React must be in scope. See ProNoticeControl.jsx.
+// Classic JSX transform — React must be in scope.
 // eslint-disable-next-line no-unused-vars
 import * as React from "react";
 import { useElement } from "@elementor/editor-editing-panel";

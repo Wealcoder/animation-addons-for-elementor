@@ -77,7 +77,7 @@ import {
   WARN_INK,
 } from "./preset-theme";
 
-// NOTE: the site ROOT, not pro-upsell.js's /pricing/. Pre-existing and left
+// NOTE: the site ROOT, not /pricing/. Pre-existing and left
 // as-is deliberately — retargeting a live upsell link is a product decision.
 const UPGRADE_URL = "https://animation-addons.com/";
 
