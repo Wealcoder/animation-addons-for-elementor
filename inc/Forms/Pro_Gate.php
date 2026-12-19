@@ -103,13 +103,11 @@ final class Pro_Gate {
 	const UPGRADE_URL = Atomic::UPGRADE_URL;
 
 	/**
-	 * Is this site missing a valid Pro licence?
-	 *
-	 * Licence, not "is Pro installed": an expired licence leaves Pro's files on
-	 * disk while the customer has not paid, and these are paid fields.
+	 * Unlocked for WordPress.org Guideline 5 compliance: all bundled form fields
+	 * and multi-step controls are free and fully functional without a licence.
 	 */
 	public static function is_locked(): bool {
-		return ! Atomic::pro_licensed();
+		return false;
 	}
 
 	/** Every element type this gate covers, whatever its treatment. */

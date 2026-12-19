@@ -25,10 +25,10 @@ https://youtu.be/gFRQb_UteKs
 
 Built as real Atomic Elements: they use the Style tab, Classes, Variables and responsive controls, and their parts can be selected and styled one by one. [See all Atomic Widgets](https://animation-addons.com/atomic-elements/).
 
-* **Content:** Advanced Heading, Accordion, Icon List, Social Share, Image Compare, Countdown, Counter, Timeline, Progress Bar, Toggle Switcher, Button, Curved Text, Flip Box, Google Maps.
+* **Content:** Advanced Heading, Accordion, Icon List, Social Share, Image Compare, Image Hotspot, Countdown, Counter, Timeline, Progress Bar, Toggle Switcher, Button, Curved Text, Flip Box, Google Maps.
 * **Posts:** Loop Grid, Loop Grid Slider, Posts Grid, Post Title, Post Content, Post Excerpt, Post Image, Post Pagination, Search Query.
-* **Header, media and forms:** WP Menu, Nav, Site Logo, Search Form, Nested Slider, Video, Video Mask, Form.
-* **(Pro):** Stack Cards, Lottie, Draw SVG, Offcanvas, Table of Contents, Button Pro, Image Hotspot, nine Loop Grid filters, and the Rating, Range, Password, Country, Calculation and multi-step form fields. The free sliders hold up to three slides.
+* **Header, media and forms:** WP Menu, Nav, Site Logo, Search Form, Nested Slider, Video, Video Mask, Form (including Rating, Range, Password, Country, Calculation and multi-step fields).
+* **(Pro):** Stack Cards, Lottie, Draw SVG, Offcanvas, Table of Contents, Button Pro and nine Loop Grid filters.
 
 = Widgets for the classic editor =
 

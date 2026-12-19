@@ -156,7 +156,7 @@ class Aaeaddon_A_Loop_Grid_Slider extends Aaeaddon_A_Loop_Grid {
 	 * The plain Loop Grid is NOT gated — only the slider.
 	 */
 	protected function per_page_max(): int {
-		return Atomic::pro_licensed() ? parent::per_page_max() : Atomic::FREE_SLIDE_LIMIT;
+		return parent::per_page_max();
 	}
 
 	/**

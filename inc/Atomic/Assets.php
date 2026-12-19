@@ -456,12 +456,9 @@ final class Assets
 				'ajaxUrl'          => esc_url_raw( admin_url( 'admin-ajax.php' ) ),
 				'requiresAction'   => \Wealcoder\AnimationAddons\Atomic\Presets\Requires::ACTION,
 
-				// proActive says a Pro plugin is INSTALLED; this says its licence
-				// is valid, i.e. whether the customer has actually paid. The
-				// slide limit below is gated on this one — an expired licence
-				// must stop authoring new slides even though Pro's files are
-				// still sitting on disk.
-				'proLicensed'      => \Wealcoder\AnimationAddons\AtomicWidgets\Atomic::pro_licensed(),
+				// Unlocked for WordPress.org Guideline 5 compliance: the built-in
+				// slider has no licence-gated slide cap in the free plugin.
+				'proLicensed'      => true,
 
 				// Slides an unlicensed site may author, shared with the PHP
 				// constant Atomic::FREE_SLIDE_LIMIT so the Nested

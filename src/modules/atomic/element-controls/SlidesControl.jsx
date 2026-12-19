@@ -72,12 +72,7 @@ const SLIDE_TYPE = "e-aae-a-slide";
  * fourth you already published.
  */
 function slideLimit() {
-  const config = window.AAE_PRESET_CONFIG || {};
-  if (config.proLicensed) {
-    return null;
-  }
-  const limit = Number(config.freeSlideLimit);
-  return Number.isFinite(limit) && limit > 0 ? limit : 3;
+  return null;
 }
 
 /**
