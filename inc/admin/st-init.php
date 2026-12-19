@@ -303,6 +303,10 @@ class OneClickImport
 
 	public function import_demo_data_ajax_callback()
 	{
+		// Verify if the AJAX call is valid (checks nonce and current_user_can).
+		// First, so a refused request never gets the raised limits below.
+		Helpers::verify_ajax_call();
+
 		// Try to update PHP memory limit (so that it does not run out of it).
 		// phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
 		ini_set('memory_limit', Helpers::apply_filters('aaeaddon/st/import_memory_limit', '1024M'));
@@ -316,9 +320,6 @@ class OneClickImport
 		if ( function_exists( 'set_time_limit' ) ) {
 			@set_time_limit( 0 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- disabled_functions on some hosts.
 		}
-
-		// Verify if the AJAX call is valid (checks nonce and current_user_can).
-		Helpers::verify_ajax_call();
 
 		// Is this a new AJAX call to continue the previous import?
 		$use_existing_importer_data = $this->use_existing_importer_data();
