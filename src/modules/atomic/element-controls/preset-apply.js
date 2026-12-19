@@ -20,6 +20,7 @@ import {
 } from '@elementor/editor-elements';
 
 import { applySettingsToDoms } from '../editor-bridge/settings-bridge';
+import { postRemoteConsent } from '../../shared/remote-consent';
 
 // Container element types whose wrapper is unwrapped on apply.
 export const CONTAINER_TYPES = ['e-flexbox', 'e-div-block', 'e-grid', 'container'];
@@ -164,6 +165,28 @@ export function invalidatePresetsForType(type) {
   const key = presetCacheKey(type);
   delete _fetchedPresetsByType[key];
   delete _pendingFetchesByType[key];
+}
+
+/**
+ * May this site load designs from crowdytheme.com? The answer is enforced in
+ * PHP (Presets\Cache); this copy only decides what the panel shows.
+ */
+export function remotePresetsAllowed() {
+  return !!window.AAE_PRESET_CONFIG?.remote?.allowed;
+}
+
+/**
+ * Save the administrator's answer, then forget every cached list, because each
+ * one was built for the old answer. Rejects when it could not be saved.
+ */
+export function saveRemoteConsent(allowed) {
+  return postRemoteConsent(window.AAE_PRESET_CONFIG?.remote, allowed)
+    .then((now) => {
+      [_fetchedPresetsByType, _pendingFetchesByType].forEach((cache) => {
+        Object.keys(cache).forEach((key) => delete cache[key]);
+      });
+      return now;
+    });
 }
 
 /**

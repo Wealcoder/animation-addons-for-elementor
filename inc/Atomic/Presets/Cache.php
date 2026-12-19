@@ -1,6 +1,8 @@
 <?php
 namespace Wealcoder\AnimationAddons\Atomic\Presets;
 
+use Wealcoder\AnimationAddons\Remote_Consent;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -67,6 +69,14 @@ final class Cache {
 	public function get_presets_for_type( string $type, string $category, bool $is_dev ): array {
 		$local = $this->local->get_presets_for_type( $type );
 
+		// No request, and no cached answer of an earlier one, without consent.
+		if ( ! Remote_Consent::given( Remote_Consent::PRESETS ) ) {
+			return [
+				'presets'       => $local,
+				'remote_failed' => false,
+			];
+		}
+
 		$remote = $is_dev
 			? $this->fetch_remote_fresh( $type, $category )
 			: $this->get_remote_cached_or_fetch( $type, $category );
@@ -92,7 +102,7 @@ final class Cache {
 		$remote_entries = $this->tag_remote( $this->resolve_asset_urls( $entries ) );
 
 		return [
-			'presets'       => array_merge( $this->drop_shadowed_remote( $remote_entries, $local ), $local ),
+			'presets'       => array_merge( $this->drop_shadowed_remote( $remote_entries, $local ), $this->with_remote_thumbnails( $local, $remote_entries ) ),
 			'remote_failed' => $failed,
 		];
 	}
@@ -209,6 +219,30 @@ final class Cache {
 				}
 			)
 		);
+	}
+
+	/**
+	 * A bundled design has no preview image. When the server has the same design,
+	 * show the server's image for it.
+	 *
+	 * @param array<int, array> $local
+	 * @param array<int, array> $remote
+	 * @return array<int, array>
+	 */
+	private function with_remote_thumbnails( array $local, array $remote ): array {
+		$thumbnails = [];
+
+		foreach ( $remote as $entry ) {
+			$thumbnails[ self::slug( (string) ( $entry['name'] ?? '' ) ) ] = $entry['thumbnail_url'] ?? '';
+		}
+
+		foreach ( $local as $index => $entry ) {
+			if ( empty( $entry['thumbnail_url'] ) ) {
+				$local[ $index ]['thumbnail_url'] = $thumbnails[ self::slug( (string) ( $entry['name'] ?? '' ) ) ] ?? '';
+			}
+		}
+
+		return $local;
 	}
 
 	/**

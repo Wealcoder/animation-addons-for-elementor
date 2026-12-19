@@ -19,8 +19,9 @@
  *
  * Presets are fetched on demand (per element type, on mount) from this
  * plugin's own REST proxy — window.AAE_PRESET_CONFIG.restUrl (aae/v1/presets,
- * see inc/Atomic/Presets/Rest.php) — which merges remote (themecrowdy.com)
- * presets with any bundled local JSON server-side.
+ * see inc/Atomic/Presets/Rest.php) — which merges remote (crowdytheme.com)
+ * presets with any bundled local JSON server-side. The remote half is off until
+ * an administrator allows it in this dialog (RemoteConsent below).
  *
  * Dialog/DialogTitle/DialogContent are the same @elementor/ui components
  * FormActionsControl.jsx already uses for its own element-control popup —
@@ -31,6 +32,7 @@
  */
 
 import * as React from "react";
+import { __ } from "@wordpress/i18n";
 import { useElement } from "@elementor/editor-editing-panel";
 import {
   __privateUseListenTo as useListenTo,
@@ -56,7 +58,9 @@ import {
   invalidatePresetsForType,
   loadPresetsForType,
   presetCacheKey,
+  remotePresetsAllowed,
   resetElementToOriginal,
+  saveRemoteConsent,
 } from "./preset-apply";
 import {
   PresetRequiresDialog,
@@ -270,6 +274,96 @@ function PresetCard({ preset, placeholderSrc, locked, onSelect }) {
     </Box>
   );
 }
+
+const TD = "animation-addons-for-elementor";
+
+/**
+ * Asks once before this site contacts crowdytheme.com, and is the way to stop
+ * it again. Only an administrator can answer; everyone else is told so.
+ */
+function RemoteConsent({ allowed, canChange, onChange }) {
+  const [busy, setBusy] = React.useState(false);
+  const [error, setError] = React.useState(false);
+
+  const answer = (next) => {
+    setBusy(true);
+    setError(false);
+    saveRemoteConsent(next)
+      .then(onChange)
+      .catch(() => setError(true))
+      .finally(() => setBusy(false));
+  };
+
+  if (allowed && !canChange) {
+    return null;
+  }
+
+  return (
+    <Stack
+      direction={{ xs: "column", sm: "row" }}
+      alignItems={{ xs: "flex-start", sm: "center" }}
+      justifyContent="space-between"
+      gap={2}
+      data-aae-preset-consent={allowed ? "on" : "off"}
+      sx={
+        allowed
+          ? { mt: 1 }
+          : { mb: 3, p: 2, borderRadius: 1.5, border: `1px solid ${SHEET_BORDER}`, bgcolor: THUMB_BG }
+      }
+    >
+      <Box sx={{ maxWidth: 640 }}>
+        {allowed ? null : (
+          <Typography sx={{ fontSize: "14px", fontWeight: 600, color: INK }}>
+            {__("Load more designs from crowdytheme.com?", TD)}
+          </Typography>
+        )}
+        <Typography sx={{ fontSize: "13px", lineHeight: 1.5, color: INK_MUTED }}>
+          {allowed
+            ? __("This site loads designs from crowdytheme.com.", TD)
+            : __(
+                "Your server sends its address and the widget type to crowdytheme.com, and your browser loads the preview images from there. Nothing is sent until you allow it.",
+                TD
+              )}{" "}
+          <a
+            href="https://crowdytheme.com/privacy-policy/"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ color: "inherit" }}
+          >
+            {__("Privacy policy", TD)}
+          </a>
+        </Typography>
+        {!allowed && !canChange ? (
+          <Typography sx={{ mt: 0.5, fontSize: "13px", color: INK }}>
+            {__("Ask an administrator of this site to allow it.", TD)}
+          </Typography>
+        ) : null}
+        {error ? (
+          <Typography role="alert" sx={{ mt: 0.5, fontSize: "13px", color: WARN_INK }}>
+            {__("Could not save your choice. Reload the editor and try again.", TD)}
+          </Typography>
+        ) : null}
+      </Box>
+      {canChange ? (
+        <Button
+          size="small"
+          disabled={busy}
+          onClick={() => answer(!allowed)}
+          sx={{
+            flexShrink: 0,
+            textTransform: "none",
+            fontWeight: 600,
+            color: allowed ? INK_MUTED : "#fff",
+            background: allowed ? "transparent" : BRAND_DARK,
+            "&:hover": { background: allowed ? THUMB_BG : BRAND },
+          }}
+        >
+          {allowed ? __("Stop loading", TD) : __("Allow and load designs", TD)}
+        </Button>
+      ) : null}
+    </Stack>
+  );
+}
 /* eslint-enable react/prop-types */
 
 /**
@@ -398,7 +492,16 @@ export function PresetPickerControl({ label }) {
   // disappears" bug — one blip removed the control and, since the failure was
   // also cached, nothing re-fetched it for the rest of the session. Now the
   // trigger stays put and the dialog offers a retry.
-  const showApplyButton = !(presets !== null && !presets.length && !failed);
+  //
+  // Without consent the list holds the bundled designs only, so an empty one
+  // says nothing about the type either: the dialog is where to allow the rest.
+  const remoteAllowed = remotePresetsAllowed();
+  const showApplyButton = !(
+    presets !== null &&
+    !presets.length &&
+    !failed &&
+    remoteAllowed
+  );
 
   // Nothing at all to offer — no presets to apply AND nothing to reset back
   // to — hide the whole control, same as the original behaviour.
@@ -653,6 +756,13 @@ export function PresetPickerControl({ label }) {
             </>
           ) : (
             <>
+              {remoteAllowed ? null : (
+                <RemoteConsent
+                  allowed={false}
+                  canChange={!!config.remote?.canChange}
+                  onChange={() => setReloadToken((n) => n + 1)}
+                />
+              )}
               {/*
                 * The read failed, so this list is incomplete (it may still hold
                 * the locally bundled presets). Say so and offer a retry rather
@@ -731,6 +841,13 @@ export function PresetPickerControl({ label }) {
                   </Box>
                 </Box>
               ))}
+              {remoteAllowed ? (
+                <RemoteConsent
+                  allowed
+                  canChange={!!config.remote?.canChange}
+                  onChange={() => setReloadToken((n) => n + 1)}
+                />
+              ) : null}
             </>
           )}
         </DialogContent>

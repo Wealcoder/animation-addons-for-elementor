@@ -22,6 +22,7 @@ import {
   ensurePresetsLoaded,
   getCachedPresetsForType,
   isAutoPresetSuppressed,
+  remotePresetsAllowed,
 } from '../element-controls/preset-apply';
 
 /**
@@ -358,6 +359,12 @@ function maybeAutoApply() {
           (rule.presetName ? null : presets[0]);
 
         if (!preset || !preset.model) {
+          // The design is on crowdytheme.com and the site has not allowed that.
+          // Stop watching this widget, or it would be replaced under the user's
+          // hands the moment they allow it.
+          if (!remotePresetsAllowed()) {
+            handled.add(container.id);
+          }
           return;
         }
 
