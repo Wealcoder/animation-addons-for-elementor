@@ -129,37 +129,39 @@ final class Admin_Rest {
 		);
 	}
 
-	public static function register_routes(): void {
-		$admin = [
-			'permission_callback' => static function () {
-				return current_user_can( self::CAP );
-			},
-		];
+	/** Every route below is for administrators only. */
+	public static function can_manage(): bool {
+		return current_user_can( self::CAP );
+	}
 
+	public static function register_routes(): void {
 		register_rest_route(
 			Rest::REST_NAMESPACE,
 			'/admin/submissions',
-			$admin + [
-				'methods'  => WP_REST_Server::READABLE,
-				'callback' => [ self::class, 'list_submissions' ],
+			[
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => [ self::class, 'list_submissions' ],
+				'permission_callback' => [ self::class, 'can_manage' ],
 			]
 		);
 
 		register_rest_route(
 			Rest::REST_NAMESPACE,
 			'/admin/submissions/(?P<id>\d+)',
-			$admin + [
-				'methods'  => WP_REST_Server::READABLE,
-				'callback' => [ self::class, 'get_submission' ],
+			[
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => [ self::class, 'get_submission' ],
+				'permission_callback' => [ self::class, 'can_manage' ],
 			]
 		);
 
 		register_rest_route(
 			Rest::REST_NAMESPACE,
 			'/admin/submissions/delete',
-			$admin + [
-				'methods'  => WP_REST_Server::CREATABLE,
-				'callback' => [ self::class, 'delete_submissions' ],
+			[
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => [ self::class, 'delete_submissions' ],
+				'permission_callback' => [ self::class, 'can_manage' ],
 			]
 		);
 
@@ -168,45 +170,50 @@ final class Admin_Rest {
 		register_rest_route(
 			Rest::REST_NAMESPACE,
 			'/admin/form-fields',
-			$admin + [
-				'methods'  => WP_REST_Server::READABLE,
-				'callback' => [ self::class, 'form_fields' ],
+			[
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => [ self::class, 'form_fields' ],
+				'permission_callback' => [ self::class, 'can_manage' ],
 			]
 		);
 
 		register_rest_route(
 			Rest::REST_NAMESPACE,
 			'/admin/spam-log',
-			$admin + [
-				'methods'  => WP_REST_Server::READABLE,
-				'callback' => [ self::class, 'list_spam' ],
+			[
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => [ self::class, 'list_spam' ],
+				'permission_callback' => [ self::class, 'can_manage' ],
 			]
 		);
 
 		register_rest_route(
 			Rest::REST_NAMESPACE,
 			'/admin/jobs',
-			$admin + [
-				'methods'  => WP_REST_Server::READABLE,
-				'callback' => [ self::class, 'list_jobs' ],
+			[
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => [ self::class, 'list_jobs' ],
+				'permission_callback' => [ self::class, 'can_manage' ],
 			]
 		);
 
 		register_rest_route(
 			Rest::REST_NAMESPACE,
 			'/admin/jobs/(?P<id>\d+)/retry',
-			$admin + [
-				'methods'  => WP_REST_Server::CREATABLE,
-				'callback' => [ self::class, 'retry_job' ],
+			[
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => [ self::class, 'retry_job' ],
+				'permission_callback' => [ self::class, 'can_manage' ],
 			]
 		);
 
 		register_rest_route(
 			Rest::REST_NAMESPACE,
 			'/admin/health',
-			$admin + [
-				'methods'  => WP_REST_Server::READABLE,
-				'callback' => [ self::class, 'form_health' ],
+			[
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => [ self::class, 'form_health' ],
+				'permission_callback' => [ self::class, 'can_manage' ],
 			]
 		);
 
@@ -217,27 +224,30 @@ final class Admin_Rest {
 		register_rest_route(
 			Rest::REST_NAMESPACE,
 			'/admin/integrations',
-			$admin + [
-				'methods'  => WP_REST_Server::READABLE,
-				'callback' => [ self::class, 'list_integrations' ],
+			[
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => [ self::class, 'list_integrations' ],
+				'permission_callback' => [ self::class, 'can_manage' ],
 			]
 		);
 
 		register_rest_route(
 			Rest::REST_NAMESPACE,
 			'/admin/integrations/(?P<id>[a-z0-9_-]+)/key',
-			$admin + [
-				'methods'  => WP_REST_Server::CREATABLE,
-				'callback' => [ self::class, 'save_integration_key' ],
+			[
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => [ self::class, 'save_integration_key' ],
+				'permission_callback' => [ self::class, 'can_manage' ],
 			]
 		);
 
 		register_rest_route(
 			Rest::REST_NAMESPACE,
 			'/admin/integrations/(?P<id>[a-z0-9_-]+)/lists',
-			$admin + [
-				'methods'  => WP_REST_Server::READABLE,
-				'callback' => [ self::class, 'integration_lists' ],
+			[
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => [ self::class, 'integration_lists' ],
+				'permission_callback' => [ self::class, 'can_manage' ],
 			]
 		);
 
@@ -247,18 +257,20 @@ final class Admin_Rest {
 		register_rest_route(
 			Rest::REST_NAMESPACE,
 			'/admin/recaptcha',
-			$admin + [
-				'methods'  => WP_REST_Server::READABLE,
-				'callback' => [ self::class, 'get_recaptcha' ],
+			[
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => [ self::class, 'get_recaptcha' ],
+				'permission_callback' => [ self::class, 'can_manage' ],
 			]
 		);
 
 		register_rest_route(
 			Rest::REST_NAMESPACE,
 			'/admin/recaptcha/keys',
-			$admin + [
-				'methods'  => WP_REST_Server::CREATABLE,
-				'callback' => [ self::class, 'save_recaptcha_keys' ],
+			[
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => [ self::class, 'save_recaptcha_keys' ],
+				'permission_callback' => [ self::class, 'can_manage' ],
 			]
 		);
 	}
