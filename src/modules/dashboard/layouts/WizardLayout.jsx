@@ -117,7 +117,7 @@ const WizardLayout = () => {
 
   const [mode, setMode] = useState(atomicAvailable ? "v4" : "v3");
   const [usageOptIn, setUsageOptIn] = useState(false);
-  const [installMotionKit, setInstallMotionKit] = useState(true);
+  const [installMotionKit, setInstallMotionKit] = useState(false);
   const [busy, setBusy] = useState(false);
   const [mkError, setMkError] = useState("");
 
