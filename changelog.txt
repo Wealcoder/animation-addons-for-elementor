@@ -20,6 +20,7 @@
   - **Fixed:** Pages imported from an Elementor 4 template loaded slowly, because every icon was downloaded again on each view. Each icon is now downloaded once and kept on your site.
   - **Fixed:** Importing a starter template could switch off widgets and extensions that were already on. An import now only switches things on.
   - **Fixed:** Custom Icons: two upload errors showed a wrong message.
+  - **Fixed:** WPML: the texts of the Loop Grid, Video Posts Tab, Weather and Image Accordion button can be translated.
 
 = 🌀 Animation Addons for Elementor v4.2.17 – 14th December 2026
 

@@ -502,7 +502,13 @@ class WPML_Manager
 			--------------------------------------------------------------*/
 			'wcf--image-accordion' => [
 				'conditions' => ['widgetType' => 'wcf--image-accordion'],
-				'fields'     => [],
+				'fields'     => [
+					[
+						'field'       => 'btn_text',
+						'type'        => __('Image Accordion: Button Text', 'animation-addons-for-elementor'),
+						'editor_type' => 'LINE',
+					],
+				],
 
 				'integration-class' => ['Wealcoder\AnimationAddons\INC\WPML\WIDGET\Image_Accordion',]
 
@@ -1117,7 +1123,33 @@ class WPML_Manager
 			/**
 			 * Video Posts Tab Widget (no fields)
 			 */
-			'aae--video-posts-tab' => [],
+			'aae--video-posts-tab' => [
+				'fields' => [
+					[
+						'field'       => 'read_more_text',
+						'type'        => __('Video Posts Tab: Read More Text', 'animation-addons-for-elementor'),
+						'editor_type' => 'LINE',
+					],
+					[
+						'field'       => 'show_view_more_text',
+						'type'        => __('Video Posts Tab: View Text', 'animation-addons-for-elementor'),
+						'editor_type' => 'LINE',
+					],
+				],
+			],
+
+			/**
+			 * Weather Widget
+			 */
+			'aae--weather' => [
+				'fields' => [
+					[
+						'field'       => 'feel_like_text',
+						'type'        => __('Weather: Feels Like Text', 'animation-addons-for-elementor'),
+						'editor_type' => 'LINE',
+					],
+				],
+			],
 
 			/**
 			 * Contact Form 7 Widget (no fields)
@@ -1252,7 +1284,20 @@ class WPML_Manager
 			 */
 			'wcf--floating-elements' => [],
 
-			'aae--loop-grid' => [],
+			'aae--loop-grid' => [
+				'fields' => [
+					[
+						'field'       => 'nothing_found_text',
+						'type'        => __('Loop Grid: Nothing Found Text', 'animation-addons-for-elementor'),
+						'editor_type' => 'AREA',
+					],
+					[
+						'field'       => 'load_more_btn_text',
+						'type'        => __('Loop Grid: Load More Text', 'animation-addons-for-elementor'),
+						'editor_type' => 'LINE',
+					],
+				],
+			],
 
 			/**
 			 * Advanced Pricing Table Widget

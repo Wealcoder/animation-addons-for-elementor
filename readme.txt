@@ -239,6 +239,7 @@ Vendored libraries:
 * Fixed: Pages imported from an Elementor 4 template loaded slowly, because every icon was downloaded again on each view. Each icon is now downloaded once and kept on your site.
 * Fixed: Importing a starter template could switch off widgets and extensions that were already on. An import now only switches things on.
 * Fixed: Custom Icons: two upload errors showed a wrong message.
+* Fixed: WPML: the texts of the Loop Grid, Video Posts Tab, Weather and Image Accordion button can be translated.
 
 = 4.2.17 =
 * Changed: Setup wizard: rebuilt as seven short steps (Welcome, Widgets & Extensions, Templates, Elementor MCP, Go Pro, MotionKit, Finish; Go Pro is skipped when Pro is active). It opens once, right after activation, instead of taking over the plugin's settings page on every visit until it was finished. An unfinished wizard stays one click away under the "Setup" menu item.
