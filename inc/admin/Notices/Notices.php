@@ -38,15 +38,6 @@ class Notices {
 	protected $promo_notice_id = '';
 
 	/**
-	 * Times each user sees a seasonal banner on the WordPress Dashboard
-	 * screen, the seconds between two of those views, and the user
-	 * meta that counts them (removed on uninstall by Aaeaddon_Plugin::plugin_unregister_hook()).
-	 */
-	const PROMO_MAX_VIEWS  = 2;
-	const PROMO_VIEW_GAP   = 600;
-	const PROMO_VIEWS_META = 'aaeaddon_notice_views';
-
-	/**
 	 * The plugin prefix.
 	 *
 	 * @var array|string|string[]
@@ -135,8 +126,7 @@ class Notices {
 					'message'     => $this->get_campaign_message( $campaign ),
 					'notice_id'   => $this->promo_notice_id,
 					'class'       => 'aae-promo-notice',
-					'dismissible' => false,
-					'campaign'    => $campaign,
+					'dismissible' => true,
 				)
 			);
 			break;
@@ -161,88 +151,10 @@ class Notices {
 	}
 
 	/**
-	 * Where and how often the seasonal banner shows:
-	 * - on this plugin's own screens (the dashboard included) and on the
-	 *   Plugins screen on every visit while the campaign runs;
-	 * - on the WordPress Dashboard screen at most twice per user, at least 10
-	 *   minutes apart.
-	 * Its X (and "Don't show again") ends it for good, on every screen.
-	 *
-	 * @param array $notice The promo notice.
-	 *
-	 * @since 4.2.11
-	 * @return bool
-	 */
-	protected function should_display_promo( $notice ) {
-		if ( $notice['capability'] && ! current_user_can( $notice['capability'] ) ) {
-			return false;
-		}
-
-		$plugin_screen = $this->is_plugin_screen();
-		$screen        = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		if ( ! $plugin_screen && ( ! $screen || ! in_array( $screen->id, array( 'dashboard', 'plugins' ), true ) ) ) {
-			return false;
-		}
-		if ( $this->is_campaign_forced() ) {
-			return true;
-		}
-		if ( $this->is_dismissed( $notice['notice_id'] ) ) {
-			return false;
-		}
-		if ( $plugin_screen || 'plugins' === $screen->id ) {
-			return true;
-		}
-
-		$views = $this->get_promo_views( $notice['notice_id'] );
-		if ( $views['total'] >= self::PROMO_MAX_VIEWS ) {
-			return false;
-		}
-		return ! $views['last'] || time() - $views['last'] >= self::PROMO_VIEW_GAP;
-	}
-
-	/**
-	 * Times the current user saw a banner on the Dashboard screen,
-	 * and when they last did.
-	 *
-	 * @param string $id The notice id.
-	 *
-	 * @since 4.2.11
-	 * @return array{total:int,last:int}
-	 */
-	protected function get_promo_views( $id ) {
-		$views = get_user_meta( get_current_user_id(), self::PROMO_VIEWS_META, true );
-		$entry = is_array( $views ) && isset( $views[ $id ] ) ? (array) $views[ $id ] : array();
-		return array(
-			'total' => isset( $entry['total'] ) ? absint( $entry['total'] ) : 0,
-			'last'  => isset( $entry['last'] ) ? absint( $entry['last'] ) : 0,
-		);
-	}
-
-	/**
-	 * Count one view of a banner on the Dashboard screen.
-	 *
-	 * @param string $id The notice id.
-	 *
-	 * @since 4.2.11
-	 * @return void
-	 */
-	protected function count_promo_view( $id ) {
-		$user_id = get_current_user_id();
-		$views   = get_user_meta( $user_id, self::PROMO_VIEWS_META, true );
-		$views   = is_array( $views ) ? $views : array();
-		$current = $this->get_promo_views( $id );
-
-		$views[ $id ] = array(
-			'total' => $current['total'] + 1,
-			'last'  => time(),
-		);
-		update_user_meta( $user_id, self::PROMO_VIEWS_META, $views );
-	}
-
-	/**
 	 * Testing switch: `define( 'AAEADDON_CAMPAIGN_SHOW', true )` shows the first
-	 * campaign whose artwork exists whatever the date, whether Pro is installed
-	 * or not, and even after it was dismissed. Never define it in a release.
+	 * campaign whose artwork exists whatever the date and whether Pro is
+	 * installed or not. A dismissed banner stays dismissed. Never define it in
+	 * a release.
 	 *
 	 * @since 4.2.8
 	 * @return bool
@@ -325,39 +237,22 @@ class Notices {
 	}
 
 	/**
-	 * Markup of a campaign banner: the artwork, a click-through over the whole
-	 * image and an invisible close button over the one drawn into it.
+	 * Markup of a campaign banner: the artwork and a click-through over the
+	 * whole image. The close button drawn into the artwork is covered by the
+	 * notice's own dismiss button (see promo-banner.css).
 	 *
-	 * @param array $campaign       A get_campaigns() entry.
-	 * @param bool  $plugin_screen  On this plugin's own screens there is no
-	 *                              "Don't show again" row: the X does the same.
+	 * @param array $campaign A get_campaigns() entry.
 	 *
 	 * @since 4.2.8
 	 * @return string
 	 */
-	protected function get_campaign_message( $campaign, $plugin_screen = false ) {
-		$image = sprintf(
-			'<div class="aae-promo-banner"><img src="%1$s" alt="%2$s" width="1100" height="150" /><a class="aae-promo-link" href="%3$s" target="_blank" rel="noopener noreferrer"><span class="screen-reader-text">%4$s</span></a><button type="button" class="aae-promo-close" data-dismiss="1"><span class="screen-reader-text">%5$s</span></button></div>',
+	protected function get_campaign_message( $campaign ) {
+		return sprintf(
+			'<div class="aae-promo-banner"><img src="%1$s" alt="%2$s" width="1100" height="150" /><a class="aae-promo-link" href="%3$s" target="_blank" rel="noopener noreferrer"><span class="screen-reader-text">%4$s</span></a></div>',
 			esc_url( AAEADDON_URL . 'assets/images/notice/' . $campaign['image'] ),
 			esc_attr( $campaign['alt'] ),
 			esc_url( $campaign['url'] ),
-			esc_html( $campaign['label'] ),
-			esc_html__( 'Close', 'animation-addons-for-elementor' )
-		);
-		if ( $plugin_screen ) {
-			return $image;
-		}
-
-		// The end date is a plain calendar day, so format it in UTC: going through
-		// the site's timezone could land on the neighbouring day.
-		$ends = wp_date( 'M j', strtotime( $campaign['end'] . ' 00:00:00 UTC' ), new \DateTimeZone( 'UTC' ) );
-
-		// The artwork's own X and the link in this row both dismiss for good.
-		return $image . sprintf(
-			'<div class="aae-promo-actions"><a href="#" data-dismiss="1">%1$s</a><span class="aae-promo-ends">%2$s</span></div>',
-			esc_html__( "Don't show again", 'animation-addons-for-elementor' ),
-			/* translators: %s: last day of the offer, e.g. "Nov 5". */
-			esc_html( sprintf( __( 'Offer ends %s', 'animation-addons-for-elementor' ), $ends ) )
+			esc_html( $campaign['label'] )
 		);
 	}
 
@@ -424,16 +319,6 @@ class Notices {
 				$style   = ! empty( $notice['style'] ) ? $notice['style'] : '';
 				$message = $notice['message'];
 
-				// The seasonal banner: built for the screen it is on, and counted
-				// on the WordPress Dashboard (see should_display_promo()).
-				if ( $this->promo_notice_id && $notice['notice_id'] === $this->promo_notice_id && ! empty( $notice['campaign'] ) ) {
-					$plugin_screen = $this->is_plugin_screen();
-					$message       = $this->get_campaign_message( $notice['campaign'], $plugin_screen );
-					$screen        = get_current_screen();
-					if ( $screen && 'dashboard' === $screen->id ) {
-						$this->count_promo_view( $notice['notice_id'] );
-					}
-				}
 				if ( str_ends_with( $message, '.php' ) ) {
 					wp_enqueue_style( 'aae-notice' );
 					$path = wp_normalize_path( $message );
@@ -579,26 +464,17 @@ class Notices {
 	 * @return bool
 	 */
 	public function should_display( $notice ) {
-		if ( $this->promo_notice_id && $notice['notice_id'] === $this->promo_notice_id ) {
-			return $this->should_display_promo( $notice );
+		// WordPress.org Guideline 11: notices show only on this plugin's own
+		// screens unless they report an error. Offer banners get no exception.
+		if ( ! $this->is_plugin_screen() && ( empty( $notice['type'] ) || 'error' !== $notice['type'] ) ) {
+			return false;
 		}
 
-		// WordPress.org Guideline 11: Display notices only on plugin-related screens unless it is an error.
-		if ( function_exists( 'get_current_screen' ) ) {
-			$screen = get_current_screen();
-			if ( $screen ) {
-				// 'aaeaddon' covers the dashboard, whose screen id is
-				// animation-addon_page_aaeaddon_settings.
-				$is_plugin_screen = ( false !== strpos( $screen->id, 'animation-addons' ) || false !== strpos( $screen->id, 'aaeaddon' ) || false !== strpos( $screen->id, 'wcf' ) );
-				if ( ! $is_plugin_screen && ( empty( $notice['type'] ) || 'error' !== $notice['type'] ) ) {
-					return false;
-				}
-			}
+		if ( $notice['notice_id'] && $this->is_dismissed( $notice['notice_id'] ) ) {
+			return false;
 		}
 
-		$dismissed = $notice['notice_id'] && $this->is_dismissed( $notice['notice_id'] ) && ! ( $this->is_campaign_forced() && $notice['notice_id'] === $this->promo_notice_id );
-
-		if ( $dismissed || ( $notice['capability'] && ! current_user_can( $notice['capability'] ) ) ) {
+		if ( $notice['capability'] && ! current_user_can( $notice['capability'] ) ) {
 			return false;
 		}
 
