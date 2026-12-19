@@ -1002,23 +1002,24 @@ than the original:
    `V3_IN_USE` was false, the era rules hid the V3 tab, and the `legacy_v3`
    ratchet never fired.
 
-**`v3_widget_name_sql()` is now the single source for 2 and 3.** There is no
-prefix that covers every name, so the SQL is built from the map's own names
-(`REGEXP`, ~2 KB alternation) rather than from a pattern — which is precisely
-what stops the three drifting apart again. It falls back to the historic
-`wcf--` LIKE if the map is unavailable: failing to the OLD answer is the only
-safe direction, since an empty alternation matches everything or nothing.
+**`scan_v3_widget_names()` is the single source for 2 and 3.** It reads every
+`widgetType` from the saved content and looks it up in the map, so no prefix is
+assumed and the readers cannot drift apart. Without a map it falls back to
+`wcf--`.
+
+**DANGER — do not move this matching back into SQL.** Until 2026-12-19 it was
+one `REGEXP` over ~100 names. MySQL 8 stops a regular expression after a small
+amount of work (`regexp_time_limit`), and one 1.8 MB page reached it: "Timeout
+exceeded in regular expression match" on every admin screen with WP_DEBUG on,
+and "no v3 here" cached for an hour. `LIKE` has no limit but took 6-7 s on the
+same 56 MB of content. A failed query is never cached as a "no".
 
 `maybe_enable_used_v3_widgets()` now extracts EVERY `widgetType` and keeps what
 the map knows, rather than pattern-matching the name. A third party's widget is
 simply not a key in the map. Narrowing the pattern is what caused this bug.
 
-Costs a full scan, like the LIKE it replaces — measured 40 ms vs 26 ms on this
-site's small row set. `has_v3_usage()` caches for an hour and only busts a
-negative, so that is paid about once an hour. If it ever needs to be cheaper,
-note both callers tolerate a FALSE POSITIVE (the ratchet only turns V3 on; the
-import guard intersects with the map in PHP), but any cheaper test must still
-be DERIVED from the map or it re-creates this bug.
+Costs a full scan of the non-revision rows, five at a time. `has_v3_usage()`
+caches for an hour and only busts a negative.
 
 Test: `E:\Local Testing\verify-v3-widget-name-map.php` (29 checks). Half of it
 is the no-regression half — `wcf--title → animated-title`, `wcf--site-logo →
@@ -1086,7 +1087,7 @@ reads as though we had not looked:
   `"(elType|widgetType)":"e-` covers both shapes an atomic element saves as
   (`"elType":"e-flexbox"` for a container, `"widgetType":"e-heading"` for a
   leaf) and keeps covering types Elementor adds later — its v3 twin
-  (`v3_widget_name_sql()`) has to enumerate names only because v3 names share
+  (`scan_v3_widget_names()`) has to enumerate names only because v3 names share
   no prefix. Cached an hour in `aae_atomic_usage`, negative-only bust on
   `save_post`, exactly like `aae_v3_usage` — read that DANGER box, it applies
   here word for word.

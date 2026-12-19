@@ -72,6 +72,9 @@ class Animation_Settings {
 	 */
 	const CONDITIONS_KEY = 'conditions';
 
+	/** Elementor documents read per query by scan_v3_widget_names(). One can be several MB. */
+	private const V3_SCAN_BATCH = 5;
+
 	/** @var array|null Request-level cache of the sanitized option. */
 	private static ?array $cache = null;
 
@@ -364,43 +367,8 @@ class Animation_Settings {
 	 * @return array<string,true>
 	 */
 	public static function used_v3_widget_slugs(): array {
-		global $wpdb;
-
-		// The pattern is built from widget_name_to_slug_map(), i.e. from the
-		// get_name() values read out of this plugin's own widget files -- no
-		// request data reaches it. It is still BOUND rather than pasted into the
-		// query, so the SQL here is entirely literal.
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- "which saved pages contain a v3 widget" has no WP API; runs once per import behind has_v3_usage(), and a cache would need the postmeta write hooks that fire many times per save.
-		$rows = $wpdb->get_col(
-			$wpdb->prepare(
-				"SELECT meta_value FROM {$wpdb->postmeta}
-				  WHERE meta_key = '_elementor_data'
-				    AND meta_value REGEXP %s",
-				self::v3_widget_name_regexp()
-			)
-		);
-
 		$map  = self::widget_name_to_slug_map();
-		$used = [];
-
-		/*
-		 * Extract EVERY widget name, then keep the ones the map knows.
-		 *
-		 * Broad on purpose: a third party's widget name simply is not a key in
-		 * the map, so it is dropped a line later. Narrowing the pattern instead
-		 * is what produced the `wcf--` bug — it silently excluded 26 of our own
-		 * widgets, and an excluded widget here is not "not enabled", it is a
-		 * page that renders nothing after an import.
-		 */
-		foreach ( (array) $rows as $row ) {
-			if ( preg_match_all( '/"widgetType":"([a-zA-Z0-9_-]+)"/', (string) $row, $matches ) ) {
-				foreach ( $matches[1] as $name ) {
-					if ( isset( $map[ $name ] ) ) {
-						$used[ $name ] = true;
-					}
-				}
-			}
-		}
+		$used = array_intersect_key( (array) self::scan_v3_widget_names(), $map );
 
 		if ( empty( $used ) ) {
 			return [];
@@ -499,63 +467,86 @@ class Animation_Settings {
 	}
 
 	/**
-	 * A prepared `WHERE` fragment matching any row that holds an AAE v3 widget.
+	 * Names of the AAE v3 widgets found in saved Elementor content.
 	 *
-	 * There is no prefix that covers them all — `grid-hover-posts` and
-	 * `category-showcase` have none at all — so the test is built from the
-	 * MAP's own names rather than from a pattern. That also means the two
-	 * callers below cannot drift apart from each other or from the map, which
-	 * is exactly how the `wcf--` assumption survived: it was written out three
-	 * times and widening one would have left the others blind.
+	 * The single source for has_v3_usage() and used_v3_widget_slugs(), so the two
+	 * cannot drift apart. Every widget name is read and then looked up in the
+	 * MAP; nothing is matched by prefix, because some names have none
+	 * (`grid-hover-posts`, `category-showcase`). Without a map
+	 * (`aaeaddon_get_config()` missing this early) it falls back to `wcf--`.
 	 *
-	 * Falls back to the historic `wcf--` test when the map is unavailable
-	 * (`aaeaddon_get_config()` missing this early). That is no worse than the
-	 * behaviour this replaced, and failing to the OLD answer is the only safe
-	 * direction — an empty alternation would match every row or none, and both
-	 * are silently wrong.
+	 * WHY THE MATCHING IS DONE IN PHP. It used to be one REGEXP over ~100 names.
+	 * MySQL 8 stops a regular expression after a small amount of work
+	 * (`regexp_time_limit`), and one long page is enough to reach it: "Timeout
+	 * exceeded in regular expression match". The query then returned nothing,
+	 * which was read as "no v3 here". LIKE has no such limit but took 6-7 s for
+	 * the same 56 MB of content, against under 1 s for this.
 	 *
-	 * COST: a ~2 KB alternation over ~100 names, and a full scan — like the
-	 * `LIKE '%…%'` it replaces, which cannot use an index either. Measured on
-	 * this dev site at roughly 40 ms against 26 ms for the old one-prefix LIKE,
-	 * on a small row set. `has_v3_usage()` caches for an hour and only busts a
-	 * NEGATIVE, so that is paid about once an hour, and `maybe_enable_used_v3_widgets()`
-	 * runs only while the option has never been written.
+	 * Rows are read a few at a time to keep memory low. Revisions are skipped:
+	 * they are not rendered, and restoring one fires save_post, which makes
+	 * has_v3_usage() ask again.
 	 *
-	 * If it ever needs to be cheaper, note that BOTH callers tolerate a false
-	 * positive: the ratchet only ever turns V3 back ON, and the import guard
-	 * intersects with the map in PHP anyway. A broader, cheaper prefix test
-	 * would therefore be safe — but it must still be DERIVED from the map, or
-	 * it re-creates exactly the `wcf--` assumption this replaced.
-	 *
-	 * Returned as a PATTERN, not as SQL: the callers bind it with %s, so no
-	 * part of the query text is ever assembled from a value.
-	 *
-	 * @return string REGEXP pattern to test `meta_value` against.
+	 * @param bool $first_only Stop at the first widget found.
+	 * @return array<string,true>|null Widget name => true. Null when the database
+	 *                                 did not answer, which is not the same as none.
 	 */
-	private static function v3_widget_name_regexp(): string {
-		// A real Elementor widget name is `[a-zA-Z0-9_-]`. Anything else could
-		// not have come from get_name(), and must not reach a regex.
-		$names = array_filter(
-			array_keys( self::widget_name_to_slug_map() ),
-			static function ( $name ) {
-				return (bool) preg_match( '/^[a-zA-Z0-9_-]+$/', (string) $name );
+	private static function scan_v3_widget_names( bool $first_only = false ): ?array {
+		global $wpdb;
+
+		$map   = self::widget_name_to_slug_map();
+		$found = [];
+		$last  = 0;
+
+		do {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- "which saved pages contain a v3 widget" has no WP API; has_v3_usage() caches the answer.
+			$rows = $wpdb->get_results(
+				$wpdb->prepare(
+					"SELECT pm.meta_id, pm.meta_value
+					   FROM {$wpdb->postmeta} pm
+					  INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id
+					  WHERE pm.meta_key = '_elementor_data'
+					    AND pm.meta_id > %d
+					    AND p.post_type != 'revision'
+					  ORDER BY pm.meta_id
+					  LIMIT %d",
+					$last,
+					self::V3_SCAN_BATCH
+				)
+			);
+
+			if ( '' !== $wpdb->last_error ) {
+				return null;
 			}
-		);
 
-		// The same substring the old LIKE tested for, written as a pattern so
-		// there is still exactly one query shape to reason about.
-		if ( empty( $names ) ) {
-			return '"widgetType":"wcf--';
-		}
+			foreach ( $rows as $row ) {
+				$last = (int) $row->meta_id;
 
-		return '"widgetType":"(' . implode( '|', $names ) . ')"';
+				if ( ! preg_match_all( '/"widgetType":"([a-zA-Z0-9_-]+)"/', (string) $row->meta_value, $matches ) ) {
+					continue;
+				}
+
+				foreach ( array_unique( $matches[1] ) as $name ) {
+					if ( $map ? ! isset( $map[ $name ] ) : 0 !== strpos( $name, 'wcf--' ) ) {
+						continue;
+					}
+
+					$found[ $name ] = true;
+
+					if ( $first_only ) {
+						return $found;
+					}
+				}
+			}
+		} while ( self::V3_SCAN_BATCH === count( $rows ) );
+
+		return $found;
 	}
 
 	/**
 	 * Is any v3 widget actually used anywhere on this site?
 	 *
 	 * The honest signal, as opposed to the post-count heuristic: v3 widgets save
-	 * as `"widgetType":"wcf--<slug>"` inside `_elementor_data`, so one LIKE finds
+	 * as `"widgetType":"wcf--<slug>"` inside `_elementor_data`, so one scan finds
 	 * them wherever they are. An imported demo or a migrated database looks
 	 * "fresh" by post count but lights this up immediately.
 	 *
@@ -569,24 +560,17 @@ class Animation_Settings {
 			return '1' === $cached;
 		}
 
-		global $wpdb;
-
-		// Same fixed pattern as above, built from this plugin's own widget names
-		// and bound as a value.
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- a content scan no WP API answers; cached in the aaeaddon_v3_usage transient above, busted (negative only) on save_post.
-		$found = (bool) $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT 1 FROM {$wpdb->postmeta}
-				 WHERE meta_key = '_elementor_data'
-				   AND meta_value REGEXP %s
-				 LIMIT 1",
-				self::v3_widget_name_regexp()
-			)
-		);
+		$names = self::scan_v3_widget_names( true );
+		$found = ! empty( $names );
 
 		// The Kit counts as usage too — someone configured v3 chrome by hand.
 		if ( ! $found && did_action( 'elementor/loaded' ) && class_exists( '\Elementor\Plugin' ) ) {
 			$found = self::kit_has_legacy_chrome();
+		}
+
+		// A failed query is not a "no". Do not store it for an hour.
+		if ( null === $names && ! $found ) {
+			return false;
 		}
 
 		set_transient( 'aaeaddon_v3_usage', $found ? '1' : '0', HOUR_IN_SECONDS );
