@@ -99,8 +99,6 @@ class Aaeaddon_Setup_Wizard_Init
 			wp_send_json_error( array( 'message' => esc_html__( 'You do not have permission to install plugins.', 'animation-addons-for-elementor' ) ) );
 		}
 
-		require_once ABSPATH . 'wp-admin/includes/plugin.php';
-
 		$file = $this->find_plugin_file( 'motionkit' );
 
 		if ( '' === $file ) {
@@ -108,8 +106,7 @@ class Aaeaddon_Setup_Wizard_Init
 				wp_send_json_error( array( 'message' => esc_html__( 'This site does not allow installing plugins. You can install MotionKit from WordPress.org yourself.', 'animation-addons-for-elementor' ) ) );
 			}
 
-			require_once ABSPATH . 'wp-admin/includes/file.php';
-			require_once ABSPATH . 'wp-admin/includes/misc.php';
+			// admin-ajax.php loads the rest of the admin API. These two it does not.
 			require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
 			require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
 
