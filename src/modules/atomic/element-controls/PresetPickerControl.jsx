@@ -277,6 +277,32 @@ function PresetCard({ preset, placeholderSrc, locked, onSelect }) {
 
 const TD = "animation-addons-for-elementor";
 
+// The consent button, dark enough for white text (4.5:1) unlike BRAND.
+const CONSENT_BG = "#D4401C";
+const CONSENT_HOVER = "#B93313";
+
+/** Three small design cards, drawn: a real preview would be a request. */
+function PresetStack() {
+  return (
+    <svg aria-hidden="true" width="84" height="64" viewBox="0 0 84 64" fill="none" style={{ flexShrink: 0 }}>
+      <g transform="rotate(-10 22 36)">
+        <rect x="4" y="14" width="36" height="42" rx="7" fill="#15151C" />
+        <rect x="9" y="19" width="26" height="20" rx="4" fill="#8B7CF6" />
+        <rect x="9" y="44" width="18" height="4" rx="2" fill="#5C5C68" />
+      </g>
+      <g transform="rotate(10 62 36)">
+        <rect x="44" y="14" width="36" height="42" rx="7" fill="#fff" stroke="#EBDDD8" />
+        <rect x="49" y="19" width="26" height="20" rx="4" fill="#2BB673" />
+        <rect x="49" y="44" width="18" height="4" rx="2" fill="#D5D5DC" />
+      </g>
+      <rect x="22" y="6" width="40" height="48" rx="8" fill="#fff" stroke="#EBDDD8" />
+      <rect x="28" y="12" width="28" height="23" rx="5" fill="#F99F34" />
+      <rect x="28" y="40" width="22" height="4" rx="2" fill="#15151C" />
+      <rect x="28" y="47" width="14" height="3" rx="1.5" fill="#D5D5DC" />
+    </svg>
+  );
+}
+
 /**
  * Asks once before this site contacts crowdytheme.com, and is the way to stop
  * it again. Only an administrator can answer; everyone else is told so.
@@ -308,16 +334,23 @@ function RemoteConsent({ allowed, canChange, onChange }) {
       sx={
         allowed
           ? { mt: 1 }
-          : { mb: 3, p: 2, borderRadius: 1.5, border: `1px solid ${SHEET_BORDER}`, bgcolor: THUMB_BG }
+          : {
+              mb: 3,
+              p: 2.5,
+              borderRadius: "16px",
+              border: "1px solid #F3E1DA",
+              background: "linear-gradient(90deg, #FFF1EA 0%, #F5F1FF 100%)",
+            }
       }
     >
-      <Box sx={{ maxWidth: 640 }}>
+      {allowed ? null : <PresetStack />}
+      <Box sx={{ minWidth: 0, maxWidth: allowed ? 640 : 720, marginInlineEnd: "auto" }}>
         {allowed ? null : (
-          <Typography sx={{ fontSize: "14px", fontWeight: 600, color: INK }}>
+          <Typography sx={{ mb: 0.5, fontSize: "17px", fontWeight: 700, lineHeight: 1.3, letterSpacing: "-0.01em", color: INK }}>
             {__("Load more designs from crowdytheme.com?", TD)}
           </Typography>
         )}
-        <Typography sx={{ fontSize: "13px", lineHeight: 1.5, color: INK_MUTED }}>
+        <Typography sx={{ fontSize: "13px", lineHeight: 1.55, color: allowed ? INK_MUTED : "#4A4A55" }}>
           {allowed
             ? __("This site loads designs from crowdytheme.com.", TD)
             : __(
@@ -328,7 +361,7 @@ function RemoteConsent({ allowed, canChange, onChange }) {
             href="https://crowdytheme.com/privacy-policy/"
             target="_blank"
             rel="noopener noreferrer"
-            style={{ color: "inherit" }}
+            style={{ color: "inherit", textDecoration: "underline" }}
           >
             {__("Privacy policy", TD)}
           </a>
@@ -353,9 +386,19 @@ function RemoteConsent({ allowed, canChange, onChange }) {
             flexShrink: 0,
             textTransform: "none",
             fontWeight: 600,
-            color: allowed ? INK_MUTED : "#fff",
-            background: allowed ? "transparent" : BRAND_DARK,
-            "&:hover": { background: allowed ? THUMB_BG : BRAND },
+            borderRadius: "10px",
+            ...(allowed
+              ? { color: INK_MUTED, "&:hover": { background: THUMB_BG } }
+              : {
+                  px: 2.25,
+                  py: 1.25,
+                  fontSize: "14px",
+                  color: "#fff",
+                  background: CONSENT_BG,
+                  boxShadow: "inset 0 1px 0 rgba(255,255,255,.22), 0 10px 20px -10px rgba(212,64,28,.75)",
+                  "&:hover": { background: CONSENT_HOVER },
+                  "&.Mui-disabled": { color: "#fff", opacity: 0.6 },
+                }),
           }}
         >
           {allowed ? __("Stop loading", TD) : __("Allow and load designs", TD)}

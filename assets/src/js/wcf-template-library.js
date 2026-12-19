@@ -526,15 +526,44 @@
   /** Ask for the connection instead of showing a list. */
   const renderConsent = ($content) => {
     const consent = CFG.consent || {};
-    const $panel = $("<div>", { class: "aae-tl-consent", "data-aae-template-consent": "off" }).append(
-      $("<h3>").text(text("consent_title", "Load sections and pages from our servers?")),
-      $("<p>").text(text("consent_body", "The library is on block.animation-addons.com.")),
-      $("<p>").append(
-        document.createTextNode(text("consent_note", "Nothing is sent until you allow it.") + " "),
+    const icon = (d) =>
+      `<span class="aae-tl-consent__icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg></span>`;
+    const point = (d, title, body) =>
+      $("<li>").append(icon(d), $("<div>").append($("<strong>").text(title), $("<p>").text(body)));
+    const $points = $("<ul>").append(
+      point(
+        "M12 3a9 9 0 100 18 9 9 0 000-18zM3.5 12h17M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3z",
+        text("consent_browse", "When you browse"),
+        text("consent_body", "The library is on block.animation-addons.com.")
+      ),
+      point(
+        "M4 5h7v6H4zM13 5h7v14h-7zM4 13h7v6H4z",
+        text("consent_both", "One answer for both"),
+        text("consent_also", "This also allows the starter templates on themecrowdy.com.")
+      ),
+      point(
+        "M12 3l7 3v5.5c0 4.3-2.9 7.9-7 9.5-4.1-1.6-7-5.2-7-9.5V6l7-3zM9 11.8l2.2 2.2L15.2 10",
+        text("consent_choice", "You decide"),
+        text("consent_note", "Nothing is sent until you allow it.")
+      )
+    );
+    $points
+      .find("p")
+      .last()
+      .append(
+        " ",
         $("<a>", { href: "https://animation-addons.com/privacy-policy/", target: "_blank", rel: "noopener noreferrer" }).text(
           text("consent_privacy", "Privacy policy")
         )
-      )
+      );
+    const $panel = $("<div>", { class: "aae-tl-consent__main" }).append(
+      $("<span>", { class: "aae-tl-consent__pill" }).text(text("consent_label", "Template library")),
+      $("<h3>").text(text("consent_title", "Load sections and pages from our servers?")),
+      $points
+    );
+    // Drawn with CSS: a real preview image would be a request before consent.
+    const $art = $("<div>", { class: "aae-tl-consent__art", "aria-hidden": "true" }).append(
+      $("<div>").append(Array.from({ length: 6 }, () => $("<span>").append("<i></i><i></i><i></i><i></i>")))
     );
 
     if (consent.canChange) {
@@ -562,10 +591,16 @@
         });
       $panel.append($allow, $error);
     } else {
-      $panel.append($("<p>").append($("<strong>").text(text("consent_admin", "Ask an administrator of this site to allow it."))));
+      $panel.append(
+        $("<p>", { class: "aae-tl-consent__ask" }).text(text("consent_admin", "Ask an administrator of this site to allow it."))
+      );
     }
 
-    $content.append($("<div>", { class: "dialog-message dialog-lightbox-message" }).append($panel));
+    $content.append(
+      $("<div>", { class: "dialog-message dialog-lightbox-message" }).append(
+        $("<div>", { class: "aae-tl-consent", "data-aae-template-consent": "off" }).append($panel, $art)
+      )
+    );
     $(window).trigger("resize");
   };
 

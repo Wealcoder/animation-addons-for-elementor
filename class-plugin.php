@@ -436,7 +436,12 @@ class Plugin
 					'widgets_link'     => admin_url( 'admin.php?page=aaeaddon_settings&tab=widgets' ),
 					'i18n'           => array(
 						'consent_title'   => esc_html__( 'Load sections and pages from our servers?', 'animation-addons-for-elementor' ),
-						'consent_body'    => esc_html__( 'The library is on block.animation-addons.com. To show it, your browser sends its IP address and your search or filter there, and images come from there. This also allows the starter templates on themecrowdy.com.', 'animation-addons-for-elementor' ),
+						'consent_label'   => esc_html__( 'Template library', 'animation-addons-for-elementor' ),
+						'consent_browse'  => esc_html__( 'When you browse', 'animation-addons-for-elementor' ),
+						'consent_body'    => esc_html__( 'Your browser sends its IP address and your search or filter to block.animation-addons.com, and images come from there.', 'animation-addons-for-elementor' ),
+						'consent_both'    => esc_html__( 'One answer for both', 'animation-addons-for-elementor' ),
+						'consent_also'    => esc_html__( 'This also allows the starter templates on themecrowdy.com. An import there sends your site address and downloads the files of the template you chose.', 'animation-addons-for-elementor' ),
+						'consent_choice'  => esc_html__( 'You decide', 'animation-addons-for-elementor' ),
 						'consent_note'    => esc_html__( 'Nothing is sent until you allow it. You can stop it on the Starter Templates screen.', 'animation-addons-for-elementor' ),
 						'consent_privacy' => esc_html__( 'Privacy policy', 'animation-addons-for-elementor' ),
 						'consent_allow'   => esc_html__( 'Allow and show the library', 'animation-addons-for-elementor' ),
