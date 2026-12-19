@@ -130,25 +130,24 @@ The plugin contacts the services below. A request made by your server also carri
 = 1. animation-addons.com =
 
 * **Feature requests:** when an administrator submits the "Request New Feature" form, the name, email address and request text are sent.
-* **Blog posts:** when an administrator opens the plugin's dashboard, the browser loads the latest blog posts. Nothing else is sent.
 
 [Terms](https://animation-addons.com/terms-and-conditions/) | [Privacy](https://animation-addons.com/privacy-policy/)
 
 = 2. block.animation-addons.com (template library) =
 
-Used when you open the template library in the editor or insert a template. Sends the category or template ID, API version and site language.
+Off until an administrator allows it. Used when you open the template library in the editor or insert a template. Sends the category, search term or template ID, API version and site language. The preview images come from there too. You can stop it on the Starter Templates screen.
 
 [Terms](https://animation-addons.com/terms-and-conditions/) | [Privacy](https://animation-addons.com/privacy-policy/)
 
 = 3. themecrowdy.com (starter templates) =
 
-Used when you browse, search, mark as favourite or import a starter template. Sends the search term, category or template ID. An import also downloads the template's files and images from the template's demo site.
+Off until an administrator allows it; one answer covers this service and the template library. Used when you browse, search, mark as favourite or import a starter template. Sends the search term, category or template ID. An import also downloads the template's files and images from the template's demo site.
 
 [Terms](https://animation-addons.com/terms-and-conditions/) | [Privacy](https://animation-addons.com/privacy-policy/)
 
 = 4. crowdytheme.com (preset server) =
 
-Provides the ready-made designs ("presets") for Atomic Widgets. Used when a logged-in user who can edit posts selects a widget with presets in the editor. Your server sends the widget type, and the category or preset ID when there is one. The answer is cached on your site. The browser then loads the preset preview images from crowdytheme.com. Site visitors never trigger this.
+Provides more ready-made designs ("presets") for Atomic Widgets. Off until an administrator allows it in the preset window, where it can also be stopped. After that it is used when a logged-in user who can edit posts selects a widget with presets in the editor. Your server sends the widget type, and the category or preset ID when there is one. The answer is cached on your site. The browser then loads the preset preview images from crowdytheme.com. Site visitors never trigger this.
 
 [Terms](https://crowdytheme.com/terms-and-conditions/) | [Privacy](https://crowdytheme.com/privacy-policy/)
 
@@ -216,6 +215,7 @@ Vendored libraries:
 
 * CodeMirror 5 "material" theme (CSS only; the editor itself is the one in WordPress): https://github.com/codemirror/codemirror5
 * Select2 4.1.0: https://github.com/select2/select2
+* ProgressBar.js 1.1.1 (MIT): https://kimmobrunfeldt.github.io/progressbar.js
 
 == Changelog ==
 
