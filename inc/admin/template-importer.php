@@ -496,8 +496,31 @@ class Aaeaddon_Template_Importer {
 		}
 	}
 
+	/**
+	 * The only options a starter template may set: this plugin's own widget,
+	 * extension and animation switches, under their old and new names.
+	 *
+	 * The names come from a remote file, so anything not listed here is ignored.
+	 * API keys are left out on purpose: a demo must not replace the site's own.
+	 */
+	const IMPORTABLE_OPTIONS = [
+		'wcf_save_widgets',
+		'wcf_save_extensions',
+		'wcf_save_gsap_library',
+		'wcf_smooth_scroller',
+		'aae_animation_settings',
+		'aae_atomic_widgets',
+		'aae_atomic_extensions',
+		'aaeaddon_save_widgets',
+		'aaeaddon_save_extensions',
+		'aaeaddon_save_gsap_library',
+		'aaeaddon_smooth_scroller',
+		'aaeaddon_animation_settings',
+		'aaeaddon_atomic_widgets',
+		'aaeaddon_atomic_extensions',
+	];
+
 	public function install_options( $settings ) {
-		global $wpdb;
 		// clean cache
 		\Wealcoder\AnimationAddons\Compat\Key_Bridge::delete_option( 'aaeaddon_cpts_cache' );
 		\Wealcoder\AnimationAddons\Compat\Key_Bridge::delete_option( 'aaeaddon_taxs_cache' );
@@ -510,45 +533,91 @@ class Aaeaddon_Template_Importer {
 				continue;
 			}
 			$response = wp_safe_remote_get( $xml_file_url, [ 'timeout' => 60 ] );
-	
-			if ( is_array( $response ) && ! is_wp_error( $response ) ) {
-				$xml_data = wp_remote_retrieve_body( $response );
-				$xml      = simplexml_load_string( $xml_data );
-				if ( ! $xml ) {
-					continue; // Skip if XML parsing fails.
-				}
-	
-				if ( isset( $xml->option ) ) {
-					foreach ( $xml->option as $opt ) {
-						$option_name     = sanitize_text_field( (string) $opt->name );
-						$serialized_data = sanitize_text_field( (string) $opt->value );
-						// One-time import write to the options table; object caching does not apply.
-						// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
-						$wpdb->update(
-							$wpdb->options,
-							array( 'option_value' => $serialized_data ),
-							array( 'option_name'  => $option_name )
-						);
-						do_action('aae/addons/options/import',$option_name, $serialized_data); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Established plugin hook using slash-namespaced form; kept for backward compatibility.
-					}
-				} else {
-					$option_name     = sanitize_text_field( (string) $xml->name );
-					$serialized_data = sanitize_text_field( (string) $xml->value );
 
-					// One-time import write to the options table; object caching does not apply.
-					// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
-					$wpdb->update(
-						$wpdb->options,
-						array( 'option_value' => $serialized_data ),
-						array( 'option_name'  => $option_name )
-					);
-					do_action('aae/addons/options/import',$option_name, $serialized_data); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Established plugin hook using slash-namespaced form; kept for backward compatibility.
-				}
+			if ( is_wp_error( $response ) ) {
+				continue;
+			}
+
+			$xml = simplexml_load_string( wp_remote_retrieve_body( $response ) );
+			if ( ! $xml ) {
+				continue; // Skip if XML parsing fails.
+			}
+
+			// One option is the root element itself; several are its children.
+			foreach ( isset( $xml->option ) ? $xml->option : [ $xml ] as $opt ) {
+				$this->install_option( (string) $opt->name, (string) $opt->value );
 			}
 		}
 	}
-	
-	
+
+	/**
+	 * Store one imported option, if it is on the list and already exists here.
+	 *
+	 * @param string $name  Option name from the template's file.
+	 * @param string $value Serialized array, or JSON for the smooth scroller.
+	 */
+	private function install_option( $name, $value ) {
+		$name = trim( $name );
+
+		if ( ! in_array( $name, self::IMPORTABLE_OPTIONS, true ) ) {
+			return;
+		}
+
+		$value = $this->clean_option_value( trim( $value ) );
+
+		// An import changes settings this site has; it does not create them.
+		if ( null === $value || false === \Wealcoder\AnimationAddons\Compat\Key_Bridge::raw_get( $name ) ) {
+			return;
+		}
+
+		\Wealcoder\AnimationAddons\Compat\Key_Bridge::raw_update( $name, $value );
+		do_action( 'aae/addons/options/import', $name, maybe_serialize( $value ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Established plugin hook using slash-namespaced form; kept for backward compatibility.
+	}
+
+	/**
+	 * Decode and sanitize one remote option value.
+	 *
+	 * @param string $value Raw text from the template's file.
+	 * @return array|string|null Null when it is neither of the two known formats.
+	 */
+	private function clean_option_value( $value ) {
+		$sanitize = static function ( $item ) {
+			if ( is_string( $item ) ) {
+				return sanitize_text_field( $item );
+			}
+
+			return is_scalar( $item ) ? $item : null;
+		};
+
+		if ( is_serialized( $value ) ) {
+			// Plain data only: an object in the file is never created.
+			$data = @unserialize( $value, [ 'allowed_classes' => false ] ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize, WordPress.PHP.NoSilencedErrors.Discouraged -- maybe_unserialize() cannot refuse objects, and a broken value is simply skipped.
+
+			return is_array( $data ) ? $this->clean_option_array( $data, $sanitize ) : null;
+		}
+
+		$data = json_decode( $value, true );
+
+		return is_array( $data ) ? wp_json_encode( $this->clean_option_array( $data, $sanitize ) ) : null;
+	}
+
+	/**
+	 * @param array    $data     Decoded value.
+	 * @param callable $sanitize Cleans one leaf.
+	 * @return array
+	 */
+	private function clean_option_array( array $data, callable $sanitize ) {
+		$clean = [];
+
+		foreach ( $data as $key => $item ) {
+			$key           = is_string( $key ) ? sanitize_text_field( $key ) : $key;
+			$clean[ $key ] = is_array( $item ) ? $this->clean_option_array( $item, $sanitize ) : $sanitize( $item );
+		}
+
+		return $clean;
+	}
+
+
 	public function installElementorKit($elementor){
 		$activeKitId = get_option( 'elementor_active_kit' );
 		$kit_data    = json_decode( $elementor, true );
