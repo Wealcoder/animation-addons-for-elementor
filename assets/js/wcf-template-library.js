@@ -64,6 +64,9 @@
   };
   const text = (key, fallback) => (typeof I18N[key] === "string" && I18N[key] ? decode(I18N[key]) : fallback);
   const atomicAvailable = () => !!CFG.atomic_available;
+  // May this site read the block server? Off until an administrator allows it
+  // (Remote_Consent in PHP); every request below asks this first.
+  const allowed = () => !!(CFG.consent && CFG.consent.allowed);
 
   /**
    * Which eras this site actually USES — an era is "on" when at least one of
@@ -139,7 +142,7 @@
    */
   let categoriesRequest = null;
   const loadCategories = () => {
-    if (state.categories.length) {
+    if (state.categories.length || !allowed()) {
       return Promise.resolve(state.categories);
     }
     if (!categoriesRequest) {
@@ -520,6 +523,52 @@
     );
   };
 
+  /** Ask for the connection instead of showing a list. */
+  const renderConsent = ($content) => {
+    const consent = CFG.consent || {};
+    const $panel = $("<div>", { class: "aae-tl-consent", "data-aae-template-consent": "off" }).append(
+      $("<h3>").text(text("consent_title", "Load sections and pages from our servers?")),
+      $("<p>").text(text("consent_body", "The library is on block.animation-addons.com.")),
+      $("<p>").append(
+        document.createTextNode(text("consent_note", "Nothing is sent until you allow it.") + " "),
+        $("<a>", { href: "https://animation-addons.com/privacy-policy/", target: "_blank", rel: "noopener noreferrer" }).text(
+          text("consent_privacy", "Privacy policy")
+        )
+      )
+    );
+
+    if (consent.canChange) {
+      const $error = $("<p>", { role: "alert", class: "aae-tl-consent__error" });
+      const $allow = $("<button>", { type: "button", class: "aae-tl-consent__allow" })
+        .text(text("consent_allow", "Allow and show the library"))
+        .on("click", () => {
+          $allow.prop("disabled", true);
+          $error.text("");
+          fetch(consent.url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "X-WP-Nonce": consent.nonce },
+            body: JSON.stringify({ service: consent.service, allowed: true }),
+          })
+            .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
+            .then((res) => {
+              consent.allowed = !!res.allowed;
+              renderList();
+              loadCategories().then(fillCategories);
+            })
+            .catch(() => {
+              $allow.prop("disabled", false);
+              $error.text(text("consent_failed", "Could not save your choice. Reload the editor and try again."));
+            });
+        });
+      $panel.append($allow, $error);
+    } else {
+      $panel.append($("<p>").append($("<strong>").text(text("consent_admin", "Ask an administrator of this site to allow it."))));
+    }
+
+    $content.append($("<div>", { class: "dialog-message dialog-lightbox-message" }).append($panel));
+    $(window).trigger("resize");
+  };
+
   const renderList = async () => {
     const $content = state.content;
     if (!$content) {
@@ -527,6 +576,10 @@
     }
 
     $content.find(".dialog-message").remove();
+    if (!allowed()) {
+      renderConsent($content);
+      return;
+    }
     $content.append(wp.template("wcf-templates")({ templates: [], categories: state.categories }));
     loading(true);
     syncSelects();
@@ -634,6 +687,10 @@
 
   const fetchJson = (jurl) =>
     new Promise((resolve, reject) => {
+      if (!allowed()) {
+        reject(new Error(text("consent_admin", "Ask an administrator of this site to allow it.")));
+        return;
+      }
       $.get({ url: JSON_API + jurl, crossDomain: true })
         .done((data) => resolve(data))
         .fail(() => reject(new Error(text("failed", "The block could not be inserted."))));
@@ -1337,5 +1394,3 @@
   // through insertV4 / resolveDependencies with `tpl` (and no jurl).
   window.aaeaddonTemplateLibrary = { state, insertV4, insertV3, renderList, resolveDependencies, eras, PENDING_KEY };
 })(jQuery, window, document);
-
-//# sourceMappingURL=wcf-template-library.js.map

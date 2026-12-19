@@ -355,6 +355,55 @@
   }
 }
 
+// Shown instead of the list until an administrator allows the connection.
+.aae-tl-consent {
+  max-width: 520px;
+  margin: 72px auto;
+  padding: 32px;
+  border: 1px solid var(--e-a-border-color, #d5d8dc);
+  border-radius: 12px;
+  background: var(--e-a-bg-default, #fff);
+  color: var(--e-a-color-txt, #515962);
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: start;
+  h3 {
+    margin: 0 0 12px;
+    color: var(--e-a-color-txt-accent, #0c0d0e);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  p {
+    margin: 0 0 12px;
+  }
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
+  &__allow {
+    margin-top: 8px;
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: #524cff;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    &:hover {
+      background: #3f39f0;
+    }
+    &:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+  }
+  .aae-tl-consent__error {
+    margin: 12px 0 0;
+  }
+}
+
 .wcf-template-library--loading {
   position: absolute;
   top: 50px;

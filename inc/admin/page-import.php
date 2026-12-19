@@ -283,6 +283,7 @@ final class Aaeaddon_Admin_Page_Importer
 
                 'version'            => AAEADDON_VERSION,
                 'st_template_domain' => AAEADDON_TEMPLATE_STARTER_BASE_URL,
+                'template_consent'   => \Wealcoder\AnimationAddons\Remote_Consent::for_js( \Wealcoder\AnimationAddons\Remote_Consent::TEMPLATES ),
                 'home_url'           => home_url('/'),
             );
 

@@ -507,6 +507,7 @@ class Aaeaddon_Admin_Init
 
 			'version'            => AAEADDON_VERSION,
 			'st_template_domain' => AAEADDON_TEMPLATE_STARTER_BASE_URL,
+			'template_consent'   => \Wealcoder\AnimationAddons\Remote_Consent::for_js( \Wealcoder\AnimationAddons\Remote_Consent::TEMPLATES ),
 
 			'home_url' => add_query_arg(['aae-cache' => 1], home_url('/')),
 

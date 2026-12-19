@@ -427,12 +427,21 @@ class Plugin
 					// The block library host (AAEADDON_BLOCK_LIBRARY_URL; a staging
 					// site overrides it in wp-config.php to a local copy).
 					'block_host'       => self::block_library_host(),
+					// Nothing is read from that host before an administrator allows it.
+					'consent'          => \Wealcoder\AnimationAddons\Remote_Consent::for_js( \Wealcoder\AnimationAddons\Remote_Consent::TEMPLATES ),
 					// Which eras this site USES. Decides which version the filter
 					// opens on and one hint line — never what is listed or
 					// offered. See template_library_eras().
 					'eras'             => self::template_library_eras(),
 					'widgets_link'     => admin_url( 'admin.php?page=aaeaddon_settings&tab=widgets' ),
 					'i18n'           => array(
+						'consent_title'   => esc_html__( 'Load sections and pages from our servers?', 'animation-addons-for-elementor' ),
+						'consent_body'    => esc_html__( 'The library is on block.animation-addons.com. To show it, your browser sends its IP address and your search or filter there, and images come from there. This also allows the starter templates on themecrowdy.com.', 'animation-addons-for-elementor' ),
+						'consent_note'    => esc_html__( 'Nothing is sent until you allow it. You can stop it on the Starter Templates screen.', 'animation-addons-for-elementor' ),
+						'consent_privacy' => esc_html__( 'Privacy policy', 'animation-addons-for-elementor' ),
+						'consent_allow'   => esc_html__( 'Allow and show the library', 'animation-addons-for-elementor' ),
+						'consent_admin'   => esc_html__( 'Ask an administrator of this site to allow it.', 'animation-addons-for-elementor' ),
+						'consent_failed'  => esc_html__( 'Could not save your choice. Reload the editor and try again.', 'animation-addons-for-elementor' ),
 						'needs_v4'        => esc_html__( 'Needs Elementor V4 (atomic elements) to insert', 'animation-addons-for-elementor' ),
 						'v4'              => esc_html__( 'V4', 'animation-addons-for-elementor' ),
 						'animated'        => esc_html__( 'Animated', 'animation-addons-for-elementor' ),
@@ -1331,6 +1340,7 @@ class Plugin
 		require_once AAEADDON_PATH . 'inc/AnimationSettings/class-animation-settings.php';
 		\Wealcoder\AnimationAddons\AnimationSettings\Animation_Settings::instance();
 
+		\Wealcoder\AnimationAddons\Remote_Consent::init();
 		\Wealcoder\AnimationAddons\Atomic\Bootstrap::init();
 		\Wealcoder\AnimationAddons\Forms\Bootstrap::init();
 

@@ -2,6 +2,7 @@
 namespace Wealcoder\AnimationAddons\Admin\Base;
 
 use Wealcoder\AnimationAddons\Nonce;
+use Wealcoder\AnimationAddons\Remote_Consent;
 if ( ! defined( 'ABSPATH' ) ) {
 	exit();
 } // Exit if accessed directly
@@ -100,6 +101,19 @@ class Aaeaddon_Template_Importer {
 		if ( ! current_user_can( 'install_plugins' ) ) {
 			wp_send_json_error( __( 'you are not allowed to do this action', 'animation-addons-for-elementor' ) );
 		}
+
+		// Every step below reads from the template server or finishes work that
+		// came from it.
+		if ( ! Remote_Consent::given( Remote_Consent::TEMPLATES ) ) {
+			wp_send_json(
+				[
+					'template' => [ 'next_step' => 'fail' ],
+					'msg'      => Remote_Consent::refused_message(),
+					'progress' => '0',
+				]
+			);
+		}
+
 		$progress = '25';	
 		$msg = '';			
 		$template_data = [];

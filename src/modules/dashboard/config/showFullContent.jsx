@@ -1,3 +1,4 @@
+import TemplateConsentGate from "../../shared/TemplateConsentGate";
 import MainLayout from "@/layouts/MainLayout";
 import AiConfiguration from "@/pages/AiConfiguration";
 import AnimationSettings from "@/pages/AnimationSettings";
@@ -102,19 +103,25 @@ export const ShowContent = (item) => {
     case "stater-template":
       return (
         <MainLayout.SecondLayout>
-          <StaterTemplate />
+          <TemplateConsentGate showStop>
+            <StaterTemplate />
+          </TemplateConsentGate>
         </MainLayout.SecondLayout>
       );
     case "required-features":
       return (
         <MainLayout.ThirdLayout>
-          <RequiredFeatures />
+          <TemplateConsentGate>
+            <RequiredFeatures />
+          </TemplateConsentGate>
         </MainLayout.ThirdLayout>
       );
     case "demo-importing":
       return (
         <MainLayout.ThirdLayout>
-          <DemoImporting />
+          <TemplateConsentGate>
+            <DemoImporting />
+          </TemplateConsentGate>
         </MainLayout.ThirdLayout>
       );
     case "complete-import":

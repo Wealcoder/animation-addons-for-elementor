@@ -2,6 +2,7 @@
 namespace Wealcoder\AnimationAddons\Admin\Base;
 
 use Wealcoder\AnimationAddons\Nonce;
+use Wealcoder\AnimationAddons\Remote_Consent;
 use WP_Error;
 
 if (! defined('ABSPATH')) {
@@ -306,6 +307,17 @@ class OneClickImport
 		// Verify if the AJAX call is valid (checks nonce and current_user_can).
 		// First, so a refused request never gets the raised limits below.
 		Helpers::verify_ajax_call();
+
+		// The content file and its images come from the template server.
+		if ( ! Remote_Consent::given( Remote_Consent::TEMPLATES ) ) {
+			wp_send_json(
+				[
+					'template' => [ 'next_step' => 'fail' ],
+					'msg'      => Remote_Consent::refused_message(),
+					'progress' => '0',
+				]
+			);
+		}
 
 		// Try to update PHP memory limit (so that it does not run out of it).
 		// phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged

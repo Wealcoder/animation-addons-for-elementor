@@ -50,6 +50,10 @@ class Library_Source extends Source_Base {
 			return;
 		}
 
+		if ( ! Remote_Consent::given( Remote_Consent::TEMPLATES ) ) {
+			throw new \Exception( esc_html( Remote_Consent::refused_message() ) );
+		}
+
 		// The id becomes a path segment of the vendor API URL — never let a
 		// client-supplied value add segments, a query string or `..`.
 		$template_id = is_numeric( $template_id ) ? absint( $template_id ) : rawurlencode( (string) $template_id );
