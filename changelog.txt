@@ -1,6 +1,18 @@
 
 == Changelog ==
 
+= 🌀 Animation Addons for Elementor v4.2.18 – Unreleased
+
+  - **Changed:** Starter templates, page import, the template library in the editor and the widget presets now ask an administrator before they contact our servers. You can stop the connection at any time. After the update, press Allow once to load them again.
+  - **Changed:** The permission screens have a new design.
+  - **Changed:** The dashboard no longer loads blog posts from our website by itself.
+  - **Changed:** The offer banner shows only on the plugin's own screens, and the WordPress admin footer is visible again.
+  - **Changed:** Code Snippet uses the code editor that comes with WordPress.
+  - **Changed:** Setup wizard: the box that installs MotionKit is no longer ticked by default.
+  - **Security:** A demo import can only change the plugin's own settings, ZIP files are checked before they are unpacked, and answers from other services are cleaned before they are saved.
+  - **Fixed:** Atomic (V4): the Liquid Glass help texts and the corner rounding of its presets, which were missing in 4.2.17.
+  - **Fixed:** Custom Icons: two upload errors showed a wrong message.
+
 = 🌀 Animation Addons for Elementor v4.2.17 – 14th December 2026
 
   - **Changed:** Setup wizard: rebuilt as seven short steps (Welcome, Widgets & Extensions, Templates, Elementor MCP, Go Pro, MotionKit, Finish; Go Pro is skipped when Pro is active). It opens once, right after activation, instead of taking over the plugin's settings page on every visit until it was finished. An unfinished wizard stays one click away under the "Setup" menu item.

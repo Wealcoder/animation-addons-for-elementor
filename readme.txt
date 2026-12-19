@@ -5,7 +5,7 @@ Tags: elementor addons, elementor widgets, animation, elementor templates, eleme
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.2.17
+Stable tag: 4.2.18
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
  
@@ -219,6 +219,17 @@ Vendored libraries:
 
 == Changelog ==
 
+= 4.2.18 =
+* Changed: Starter templates, page import, the template library in the editor and the widget presets now ask an administrator before they contact our servers. You can stop the connection at any time. After the update, press Allow once to load them again.
+* Changed: The permission screens have a new design.
+* Changed: The dashboard no longer loads blog posts from our website by itself.
+* Changed: The offer banner shows only on the plugin's own screens, and the WordPress admin footer is visible again.
+* Changed: Code Snippet uses the code editor that comes with WordPress.
+* Changed: Setup wizard: the box that installs MotionKit is no longer ticked by default.
+* Security: A demo import can only change the plugin's own settings, ZIP files are checked before they are unpacked, and answers from other services are cleaned before they are saved.
+* Fixed: Atomic (V4): the Liquid Glass help texts and the corner rounding of its presets, which were missing in 4.2.17.
+* Fixed: Custom Icons: two upload errors showed a wrong message.
+
 = 4.2.17 =
 * Changed: Setup wizard: rebuilt as seven short steps (Welcome, Widgets & Extensions, Templates, Elementor MCP, Go Pro, MotionKit, Finish; Go Pro is skipped when Pro is active). It opens once, right after activation, instead of taking over the plugin's settings page on every visit until it was finished. An unfinished wizard stays one click away under the "Setup" menu item.
 * Added: Setup wizard: an optional, opt-in question about sharing anonymous usage data (nothing is sent unless you say yes), and a one-click install of the free MotionKit plugin from WordPress.org.
@@ -237,6 +248,9 @@ Vendored libraries:
 Older versions: [changelog.txt](https://plugins.svn.wordpress.org/animation-addons-for-elementor/trunk/changelog.txt)
 
 == Upgrade Notice ==
+
+= 4.2.18 =
+Templates and presets now ask for permission before they contact our servers. After the update, an administrator has to press Allow once to load them again.
 
 = 4.2.16 =
 Fixes a critical error on PHP 7.4 that stopped public pages and the Elementor editor right after activation. Update if your site runs PHP 7.4.
