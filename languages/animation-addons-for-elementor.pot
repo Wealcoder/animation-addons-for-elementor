@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-19T12:14:14+00:00\n"
+"POT-Creation-Date: 2026-12-19T12:19:34+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: animation-addons-for-elementor\n"
@@ -12681,316 +12681,340 @@ msgstr ""
 msgid "Services Tab: Text"
 msgstr ""
 
-#: inc/wpml-manager.php:518
+#: inc/wpml-manager.php:508
+msgid "Image Accordion: Button Text"
+msgstr ""
+
+#: inc/wpml-manager.php:524
 msgid "Countdown: Label Days"
 msgstr ""
 
-#: inc/wpml-manager.php:523
+#: inc/wpml-manager.php:529
 msgid "Countdown: Label Hours"
 msgstr ""
 
-#: inc/wpml-manager.php:528
+#: inc/wpml-manager.php:534
 msgid "Countdown: Label Minutes"
 msgstr ""
 
-#: inc/wpml-manager.php:533
+#: inc/wpml-manager.php:539
 msgid "Countdown: Label Seconds"
 msgstr ""
 
-#: inc/wpml-manager.php:539
+#: inc/wpml-manager.php:545
 msgid "Countdown: Title"
 msgstr ""
 
-#: inc/wpml-manager.php:544
+#: inc/wpml-manager.php:550
 msgid "Countdown: Description"
 msgstr ""
 
-#: inc/wpml-manager.php:557
+#: inc/wpml-manager.php:563
 msgid "Post: Read More Text"
 msgstr ""
 
-#: inc/wpml-manager.php:562
+#: inc/wpml-manager.php:568
 msgid "Content: Load More Text"
 msgstr ""
 
-#: inc/wpml-manager.php:616
+#: inc/wpml-manager.php:622
 msgid "Post Meta: Title"
 msgstr ""
 
-#: inc/wpml-manager.php:621
+#: inc/wpml-manager.php:627
 msgid "Post Meta: Separator"
 msgstr ""
 
-#: inc/wpml-manager.php:645
+#: inc/wpml-manager.php:651
 msgid "Post Paginate: Previous Text"
 msgstr ""
 
-#: inc/wpml-manager.php:650
+#: inc/wpml-manager.php:656
 msgid "Post Paginate: Next Text"
 msgstr ""
 
-#: inc/wpml-manager.php:664
+#: inc/wpml-manager.php:670
 msgid "Content: Share Text"
 msgstr ""
 
-#: inc/wpml-manager.php:673
+#: inc/wpml-manager.php:679
 msgid "Post Social Share: Title"
 msgstr ""
 
-#: inc/wpml-manager.php:695
+#: inc/wpml-manager.php:701
 msgid "Post Rating Form: Submit Button Text"
 msgstr ""
 
-#: inc/wpml-manager.php:700
+#: inc/wpml-manager.php:706
 msgid "Post Rating Form: Title"
 msgstr ""
 
-#: inc/wpml-manager.php:705
+#: inc/wpml-manager.php:711
 msgid "Post Rating Form: Text"
 msgstr ""
 
-#: inc/wpml-manager.php:710
+#: inc/wpml-manager.php:716
 msgid "Post Rating Form: Name Placeholder Text"
 msgstr ""
 
-#: inc/wpml-manager.php:715
+#: inc/wpml-manager.php:721
 msgid "Post Rating Form: Email Placeholder Text"
 msgstr ""
 
-#: inc/wpml-manager.php:720
+#: inc/wpml-manager.php:726
 msgid "Post Rating Form: Review Placeholder Text"
 msgstr ""
 
-#: inc/wpml-manager.php:725
+#: inc/wpml-manager.php:731
 msgid "Post Rating Form: Button Text"
 msgstr ""
 
-#: inc/wpml-manager.php:743
+#: inc/wpml-manager.php:749
 msgid "Post Timeline: Separator Between"
 msgstr ""
 
-#: inc/wpml-manager.php:748
+#: inc/wpml-manager.php:754
 msgid "Post Timeline: Author By"
 msgstr ""
 
-#: inc/wpml-manager.php:753
+#: inc/wpml-manager.php:759
 msgid "Post Timeline: Read More Button Text"
 msgstr ""
 
-#: inc/wpml-manager.php:758
+#: inc/wpml-manager.php:764
 msgid "Post Timeline: Load More Button Text"
 msgstr ""
 
-#: inc/wpml-manager.php:772
+#: inc/wpml-manager.php:778
 msgid "Archive Title: Title"
 msgstr ""
 
-#: inc/wpml-manager.php:777
+#: inc/wpml-manager.php:783
 msgid "Archive Title: Content"
 msgstr ""
 
-#: inc/wpml-manager.php:792
+#: inc/wpml-manager.php:798
 msgid "Search Form: Placeholder"
 msgstr ""
 
-#: inc/wpml-manager.php:797
+#: inc/wpml-manager.php:803
 msgid "Search Form: Button Text"
 msgstr ""
 
-#: inc/wpml-manager.php:810
+#: inc/wpml-manager.php:816
 msgid "Search Query: Text"
 msgstr ""
 
-#: inc/wpml-manager.php:823
+#: inc/wpml-manager.php:829
 msgid "Search No Result: No Results Message"
 msgstr ""
 
-#: inc/wpml-manager.php:828
+#: inc/wpml-manager.php:834
 msgid "Search No Result: Description"
 msgstr ""
 
-#: inc/wpml-manager.php:841
+#: inc/wpml-manager.php:847
 msgid "Author Box: Author Name"
 msgstr ""
 
-#: inc/wpml-manager.php:846
+#: inc/wpml-manager.php:852
 msgid "Author Box: Author Biography"
 msgstr ""
 
-#: inc/wpml-manager.php:851
+#: inc/wpml-manager.php:857
 msgid "Author Box: Archive Button Text"
 msgstr ""
 
-#: inc/wpml-manager.php:856
+#: inc/wpml-manager.php:862
 msgid "Author Box: Contact Title"
 msgstr ""
 
-#: inc/wpml-manager.php:861
+#: inc/wpml-manager.php:867
 msgid "Author Box: Email Label"
 msgstr ""
 
-#: inc/wpml-manager.php:866
+#: inc/wpml-manager.php:872
 msgid "Author Box: Phone Label"
 msgstr ""
 
-#: inc/wpml-manager.php:871
+#: inc/wpml-manager.php:877
 msgid "Author Box: Social Title"
 msgstr ""
 
-#: inc/wpml-manager.php:883
+#: inc/wpml-manager.php:889
 msgid "Breadcrumbs: Separator Text"
 msgstr ""
 
-#: inc/wpml-manager.php:916
+#: inc/wpml-manager.php:922
 msgid "Current Date: Date Separator"
 msgstr ""
 
-#: inc/wpml-manager.php:941
+#: inc/wpml-manager.php:947
 #: inc/wpml/one-page-nav.php:36
 msgid "One Page Nav: Text"
 msgstr ""
 
-#: inc/wpml-manager.php:994
+#: inc/wpml-manager.php:1000
 #: inc/wpml/image-hotspot.php:37
 msgid "Image Hotspot: Title"
 msgstr ""
 
-#: inc/wpml-manager.php:999
+#: inc/wpml-manager.php:1005
 #: inc/wpml/image-hotspot.php:40
 msgid "Image Hotspot: Content"
 msgstr ""
 
-#: inc/wpml-manager.php:1013
+#: inc/wpml-manager.php:1019
 msgid "Image Compare: Before Caption"
 msgstr ""
 
-#: inc/wpml-manager.php:1018
+#: inc/wpml-manager.php:1024
 msgid "Image Compare: After Caption"
 msgstr ""
 
-#: inc/wpml-manager.php:1032
+#: inc/wpml-manager.php:1038
 #: inc/wpml/brand-slider.php:36
 msgid "Brand Slider: Text"
 msgstr ""
 
-#: inc/wpml-manager.php:1048
+#: inc/wpml-manager.php:1054
 #: widgets/category-slider.php:648
 msgid "Article Text"
 msgstr ""
 
-#: inc/wpml-manager.php:1072
+#: inc/wpml-manager.php:1078
 msgid "Nested Slider: Carousel Name"
 msgstr ""
 
-#: inc/wpml-manager.php:1088
+#: inc/wpml-manager.php:1094
 msgid "Filterable Slider: Filter All Text"
 msgstr ""
 
-#: inc/wpml-manager.php:1107
+#: inc/wpml-manager.php:1113
 msgid "Event Slider: Button Text"
 msgstr ""
 
+#: inc/wpml-manager.php:1130
+msgid "Video Posts Tab: Read More Text"
+msgstr ""
+
 #: inc/wpml-manager.php:1135
+msgid "Video Posts Tab: View Text"
+msgstr ""
+
+#: inc/wpml-manager.php:1148
+msgid "Weather: Feels Like Text"
+msgstr ""
+
+#: inc/wpml-manager.php:1167
 msgid "Mailchimp: Confirmation Message"
 msgstr ""
 
-#: inc/wpml-manager.php:1140
+#: inc/wpml-manager.php:1172
 msgid "Mailchimp: Success Message"
 msgstr ""
 
-#: inc/wpml-manager.php:1145
+#: inc/wpml-manager.php:1177
 msgid "Mailchimp: First Name"
 msgstr ""
 
-#: inc/wpml-manager.php:1150
+#: inc/wpml-manager.php:1182
 msgid "Mailchimp: First Name Placeholder"
 msgstr ""
 
-#: inc/wpml-manager.php:1155
+#: inc/wpml-manager.php:1187
 msgid "Mailchimp: Last Name Label"
 msgstr ""
 
-#: inc/wpml-manager.php:1160
+#: inc/wpml-manager.php:1192
 msgid "Mailchimp: Last Name Placeholder"
 msgstr ""
 
-#: inc/wpml-manager.php:1165
+#: inc/wpml-manager.php:1197
 msgid "Mailchimp: Phone Name Label"
 msgstr ""
 
-#: inc/wpml-manager.php:1170
+#: inc/wpml-manager.php:1202
 msgid "Mailchimp: Phone Name Placeholder"
 msgstr ""
 
-#: inc/wpml-manager.php:1175
+#: inc/wpml-manager.php:1207
 msgid "Mailchimp: Email Label"
 msgstr ""
 
-#: inc/wpml-manager.php:1180
+#: inc/wpml-manager.php:1212
 msgid "Mailchimp: Email Placeholder"
 msgstr ""
 
-#: inc/wpml-manager.php:1185
+#: inc/wpml-manager.php:1217
 msgid "Mailchimp: Button Text"
 msgstr ""
 
-#: inc/wpml-manager.php:1211
+#: inc/wpml-manager.php:1243
 msgid "Toggle Switcher: Title"
 msgstr ""
 
-#: inc/wpml-manager.php:1216
+#: inc/wpml-manager.php:1248
 msgid "Toggle Switcher: Content"
 msgstr ""
 
-#: inc/wpml-manager.php:1230
+#: inc/wpml-manager.php:1262
 msgid "Click Drop: Login label"
 msgstr ""
 
-#: inc/wpml-manager.php:1235
+#: inc/wpml-manager.php:1267
 msgid "Click Drop: Logged label"
 msgstr ""
 
-#: inc/wpml-manager.php:1243
+#: inc/wpml-manager.php:1275
 msgid "Click Drop: Menu title"
 msgstr ""
 
-#: inc/wpml-manager.php:1267
-msgid "Advanced Pricing Table: Title"
-msgstr ""
-
-#: inc/wpml-manager.php:1272
-msgid "Advanced Pricing Table: Sub Title"
-msgstr ""
-
-#: inc/wpml-manager.php:1278
-msgid "Advanced Pricing Table: Currency Symbol"
-msgstr ""
-
-#: inc/wpml-manager.php:1284
-msgid "Advanced Pricing Table: Price"
-msgstr ""
-
-#: inc/wpml-manager.php:1290
-msgid "Advanced Pricing Table: Original Price"
+#: inc/wpml-manager.php:1291
+msgid "Loop Grid: Nothing Found Text"
 msgstr ""
 
 #: inc/wpml-manager.php:1296
-msgid "Advanced Pricing Table: Period"
+msgid "Loop Grid: Load More Text"
 msgstr ""
 
-#: inc/wpml-manager.php:1303
-msgid "Advanced Pricing Table: Features Title"
-msgstr ""
-
-#: inc/wpml-manager.php:1310
-msgid "Advanced Pricing Table: Button Text"
+#: inc/wpml-manager.php:1312
+msgid "Advanced Pricing Table: Title"
 msgstr ""
 
 #: inc/wpml-manager.php:1317
+msgid "Advanced Pricing Table: Sub Title"
+msgstr ""
+
+#: inc/wpml-manager.php:1323
+msgid "Advanced Pricing Table: Currency Symbol"
+msgstr ""
+
+#: inc/wpml-manager.php:1329
+msgid "Advanced Pricing Table: Price"
+msgstr ""
+
+#: inc/wpml-manager.php:1335
+msgid "Advanced Pricing Table: Original Price"
+msgstr ""
+
+#: inc/wpml-manager.php:1341
+msgid "Advanced Pricing Table: Period"
+msgstr ""
+
+#: inc/wpml-manager.php:1348
+msgid "Advanced Pricing Table: Features Title"
+msgstr ""
+
+#: inc/wpml-manager.php:1355
+msgid "Advanced Pricing Table: Button Text"
+msgstr ""
+
+#: inc/wpml-manager.php:1362
 msgid "Advanced Pricing Table: Button Link"
 msgstr ""
 
-#: inc/wpml-manager.php:1324
+#: inc/wpml-manager.php:1369
 msgid "Advanced Pricing Table: Ribbon Title"
 msgstr ""
 
