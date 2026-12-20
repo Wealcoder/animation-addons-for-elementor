@@ -412,6 +412,8 @@ final class Assets
 				'mask_shapes' => class_exists( '\Wealcoder\AnimationAddons\Atomic\Mask\Shapes' )
 					? \Wealcoder\AnimationAddons\Atomic\Mask\Shapes::all()
 					: [],
+				// "Read the guide" line in the panel: element type => address.
+				'doc_urls'    => array_map( 'esc_url_raw', $atomic->get_doc_urls() ),
 			]
 		);
 

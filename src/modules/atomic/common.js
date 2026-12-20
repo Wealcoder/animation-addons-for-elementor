@@ -589,7 +589,9 @@ function resetEl(el, playGroup = "") {
 	el = resolveElement(el);
 	if (!el) return;
 
-	if (!playGroup) {
+	// GSAP ships with Pro, so a Free-only site has none and nothing to undo.
+	const gsap = getGsap();
+	if (!playGroup && gsap) {
 		// Kill all tweens
 		gsap.killTweensOf(el);
 

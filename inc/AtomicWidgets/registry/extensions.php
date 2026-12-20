@@ -298,7 +298,7 @@ return [
 				'keywords'     => ['liquid glass', 'glass', 'glassmorphism', 'frosted', 'blur', 'backdrop'],
 				'category'     => 'utility',
 				'order'        => 17,
-				'doc_url'      => 'https://animation-addons.com/docs/v4-extentions/liquid-glass/',
+				'doc_url'      => '',
 			],
 
 			/*

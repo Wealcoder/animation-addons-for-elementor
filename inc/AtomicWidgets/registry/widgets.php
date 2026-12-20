@@ -1926,7 +1926,7 @@ return [
 				'category'     => 'general',
 				'order'        => 18,
 				'demo_url'     => '',
-				'doc_url'      => '',
+				'doc_url'      => 'https://animation-addons.com/docs/v4-elements/calculation/',
 			],
 
 			'aae-a-form-country' => [

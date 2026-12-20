@@ -740,6 +740,39 @@ final class Atomic
 		return $cache;
 	}
 
+	/**
+	 * Documentation page per Elementor element type, for the editor panel.
+	 *
+	 * A structural child (a form field, a slide) has no page of its own and
+	 * shows its parent's, unless its registry entry names one. Types without any
+	 * page are left out.
+	 *
+	 * @return array<string,string> element type (`e-aae-…`) => URL
+	 */
+	public function get_doc_urls(): array
+	{
+		$registry = $this->get_widgets_registry();
+		$parents  = $this->widget_parent_map();
+		$urls     = [];
+
+		foreach (array_keys($registry + $parents) as $slug) {
+			$url   = '';
+			$owner = $slug;
+
+			// A part can sit inside another part; three steps reach every widget.
+			for ($step = 0; ! $url && null !== $owner && $step < 3; $step++) {
+				$url   = $registry[$owner]['doc_url'] ?? '';
+				$owner = $parents[$owner] ?? null;
+			}
+
+			if ($url) {
+				$urls['e-' . $slug] = $url;
+			}
+		}
+
+		return $urls;
+	}
+
 	public function is_widget_active(string $slug): bool
 	{
 		// Asked for every slug of every registration and asset loop, and it

@@ -29,6 +29,7 @@ use Elementor\Modules\AtomicWidgets\Elements\Base\Atomic_Widget_Base;
 use Elementor\Modules\AtomicWidgets\Elements\Base\Has_Template;
 use Elementor\Modules\AtomicWidgets\Controls\Section;
 use Elementor\Modules\AtomicWidgets\Controls\Types\Switch_Control;
+use Elementor\Modules\AtomicWidgets\Controls\Types\Number_Control;
 use Elementor\Modules\AtomicWidgets\Controls\Types\Text_Control;
 use Elementor\Modules\AtomicWidgets\PropTypes\Classes_Prop_Type;
 use Elementor\Modules\AtomicWidgets\PropTypes\Attributes_Prop_Type;
@@ -110,8 +111,11 @@ class Aaeaddon_A_Form_Rating extends Atomic_Widget_Base {
 						Text_Control::bind_to( 'name' )
 							->set_label( __( 'Name', 'animation-addons-for-elementor' ) )
 							->set_placeholder( __( 'Enter field name', 'animation-addons-for-elementor' ) ),
-						Text_Control::bind_to( 'max' )
+						Number_Control::bind_to( 'max' )
 							->set_label( __( 'Number of stars', 'animation-addons-for-elementor' ) )
+							->set_min( 1 )
+							->set_max( 20 )
+							->set_should_force_int( true )
 							->set_description(
 								__( 'How many stars to show (e.g. 5 or 10).', 'animation-addons-for-elementor' )
 							),

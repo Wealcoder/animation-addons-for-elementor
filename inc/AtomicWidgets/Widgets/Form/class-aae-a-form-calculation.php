@@ -30,6 +30,7 @@ if ( ! class_exists( '\Elementor\Modules\AtomicWidgets\Elements\Base\Atomic_Widg
 use Elementor\Modules\AtomicWidgets\Elements\Base\Atomic_Widget_Base;
 use Elementor\Modules\AtomicWidgets\Elements\Base\Has_Template;
 use Elementor\Modules\AtomicWidgets\Controls\Section;
+use Elementor\Modules\AtomicWidgets\Controls\Types\Number_Control;
 use Elementor\Modules\AtomicWidgets\Controls\Types\Text_Control;
 use Elementor\Modules\AtomicWidgets\Controls\Types\Textarea_Control;
 use Elementor\Modules\AtomicWidgets\PropTypes\Classes_Prop_Type;
@@ -121,10 +122,15 @@ class Aaeaddon_A_Form_Calculation extends Atomic_Widget_Base {
 							->set_label( __( 'Formula', 'animation-addons-for-elementor' ) )
 							->set_placeholder( '{quantity} * {price}' )
 							->set_description(
-								__( 'Reference other fields by their Name in curly braces. Supports + - * / % and round(), floor(), ceil(), abs(), min(), max() — e.g. round({quantity} * {price} * 1.15, 2). Empty fields count as 0. For dates use days_between({check_in}, {check_out}) — subtracting dates with "−" does not work.', 'animation-addons-for-elementor' )
+								__( "Write the sum with other fields in curly braces, e.g. {quantity} * {price}.\n\nInside the braces goes the field’s Name. Input and Textarea fields have no Name, so use their ID (under Settings).\n\nYou can use + - * / % and round(), floor(), ceil(), abs(), min(), max(), e.g. round({quantity} * {price} * 1.15, 2).\n\nEmpty fields count as 0. For the days between two dates use days_between({check_in}, {check_out}).", 'animation-addons-for-elementor' )
 							),
-						Text_Control::bind_to( 'decimals' )
+						// A number prop needs the number control: Elementor draws
+						// no input at all for a text control bound to one.
+						Number_Control::bind_to( 'decimals' )
 							->set_label( __( 'Decimal places', 'animation-addons-for-elementor' ) )
+							->set_min( 0 )
+							->set_max( 6 )
+							->set_should_force_int( true )
 							->set_description(
 								__( 'How many digits after the decimal point (0–6).', 'animation-addons-for-elementor' )
 							),

@@ -4,6 +4,8 @@ import { disposeAll } from './editor-bridge/disposables';
 import { FEATURES } from './editor-bridge/features';
 import { registerResponsiveSection } from './responsive-section';
 import { registerAaeElementControls } from './element-controls';
+import { registerFieldHelp } from './element-controls/field-help';
+import { registerDocLink } from './element-controls/doc-link';
 import { startNavMenuAutoSync } from './element-controls/NavItemsControl';
 import { registerMaskStyleSection } from './style-sections/mask';
 import { startCardBranding } from './widget-panel/card-branding';
@@ -135,6 +137,10 @@ try {
 // register into Elementor's shared controlsRegistry, separate from the
 // ResponsiveSection mechanism above.
 registerAaeElementControls();
+
+// Help tooltip beside a setting's label, from the control's set_description().
+registerFieldHelp();
+registerDocLink();
 
 // AAE Mask — a Style-tab section backed by real atomic style props
 // (inc/Atomic/Mask/). Registers its canvas transformer at the same time.
