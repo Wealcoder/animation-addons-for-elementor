@@ -5,7 +5,7 @@ Tags: elementor addons, elementor widgets, animation, elementor templates, eleme
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.2.18
+Stable tag: 4.2.19
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
  
@@ -221,6 +221,13 @@ Vendored libraries:
 
 == Changelog ==
 
+= 4.2.19 =
+* Added: Atomic (V4): settings that have a help text show a help icon next to their name. Hover over it, or reach it with the keyboard, to read the text.
+* Added: Atomic (V4): a "Read the guide" link at the bottom of the panel opens the guide of the selected widget in a new tab.
+* Fixed: Atomic (V4) forms: "Decimal places" of the Calculation field and "Number of stars" of the Rating field had no input box.
+* Fixed: Atomic (V4): removing an element in the editor could cause a JavaScript error when Animation Addons Pro was not active.
+* Fixed: Dashboard: the documentation link of Liquid Glass opened a page that does not exist.
+
 = 4.2.18 =
 * Changed: Starter templates, page import, the template library in the editor and the widget presets now ask an administrator before they contact our servers. You can stop the connection at any time. After the update, press Allow once to load them again.
 * Changed: The permission screens have a new design.
@@ -259,6 +266,9 @@ Vendored libraries:
 Older versions: [changelog.txt](https://plugins.svn.wordpress.org/animation-addons-for-elementor/trunk/changelog.txt)
 
 == Upgrade Notice ==
+
+= 4.2.19 =
+Templates and presets now ask for permission before they contact our servers. After the update, an administrator has to press Allow once to load them again.
 
 = 4.2.18 =
 Templates and presets now ask for permission before they contact our servers. After the update, an administrator has to press Allow once to load them again.

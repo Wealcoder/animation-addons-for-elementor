@@ -1,6 +1,14 @@
 
 == Changelog ==
 
+= 🌀 Animation Addons for Elementor v4.2.19 – 20th December 2026
+
+  - **Added:** Atomic (V4): settings that have a help text show a help icon next to their name. Hover over it, or reach it with the keyboard, to read the text.
+  - **Added:** Atomic (V4): a "Read the guide" link at the bottom of the panel opens the guide of the selected widget in a new tab.
+  - **Fixed:** Atomic (V4) forms: "Decimal places" of the Calculation field and "Number of stars" of the Rating field had no input box.
+  - **Fixed:** Atomic (V4): removing an element in the editor could cause a JavaScript error when Animation Addons Pro was not active.
+  - **Fixed:** Dashboard: the documentation link of Liquid Glass opened a page that does not exist.
+
 = 🌀 Animation Addons for Elementor v4.2.18 – 19th December 2026
 
   - **Changed:** Starter templates, page import, the template library in the editor and the widget presets now ask an administrator before they contact our servers. You can stop the connection at any time. After the update, press Allow once to load them again.

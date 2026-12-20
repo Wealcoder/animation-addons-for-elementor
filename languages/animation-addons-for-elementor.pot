@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Animation Addons 4.2.18\n"
+"Project-Id-Version: Animation Addons 4.2.19\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/animation-addons-for-elementor\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-19T12:19:34+00:00\n"
+"POT-Creation-Date: 2026-12-20T05:42:33+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: animation-addons-for-elementor\n"
@@ -4355,7 +4355,7 @@ msgstr ""
 #: inc/AtomicWidgets/Widgets/FlipBox/Parts/class-aae-a-flip-box-front.php:92
 #: inc/AtomicWidgets/Widgets/FlipBox/Parts/class-aae-a-flip-box-text.php:84
 #: inc/AtomicWidgets/Widgets/FlipBox/Parts/class-aae-a-flip-box-title.php:95
-#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:154
+#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:160
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-checkbox.php:123
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-country.php:139
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-field-error.php:114
@@ -4370,7 +4370,7 @@ msgstr ""
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-range-group.php:132
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-range-value.php:134
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-range.php:143
-#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-rating.php:131
+#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-rating.php:135
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-select.php:139
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-step.php:241
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-submit.php:170
@@ -5627,19 +5627,19 @@ msgstr ""
 msgid "Invalid filters payload."
 msgstr ""
 
-#: inc/AtomicWidgets/class-atomic.php:2781
+#: inc/AtomicWidgets/class-atomic.php:2814
 msgid "AAE General"
 msgstr ""
 
-#: inc/AtomicWidgets/class-atomic.php:2786
+#: inc/AtomicWidgets/class-atomic.php:2819
 msgid "AAE Form"
 msgstr ""
 
-#: inc/AtomicWidgets/class-atomic.php:2791
+#: inc/AtomicWidgets/class-atomic.php:2824
 msgid "AAE Post"
 msgstr ""
 
-#: inc/AtomicWidgets/class-atomic.php:2802
+#: inc/AtomicWidgets/class-atomic.php:2835
 msgid "AAE WooCommerce"
 msgstr ""
 
@@ -5692,7 +5692,7 @@ msgstr ""
 #: inc/AtomicWidgets/Widgets/CurvedText/class-aae-a-curved-text.php:140
 #: inc/AtomicWidgets/Widgets/FlipBox/Parts/class-aae-a-flip-box-text.php:78
 #: inc/AtomicWidgets/Widgets/FlipBox/Parts/class-aae-a-flip-box-title.php:89
-#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:111
+#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:112
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-checkbox.php:99
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-country.php:109
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-field-error.php:101
@@ -5705,7 +5705,7 @@ msgstr ""
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-radio.php:99
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-range-value.php:109
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-range.php:115
-#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-rating.php:107
+#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-rating.php:108
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-select.php:107
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-step.php:191
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-submit.php:143
@@ -5944,7 +5944,7 @@ msgstr ""
 #: inc/AtomicWidgets/Widgets/FlipBox/Parts/class-aae-a-flip-box-front.php:95
 #: inc/AtomicWidgets/Widgets/FlipBox/Parts/class-aae-a-flip-box-text.php:88
 #: inc/AtomicWidgets/Widgets/FlipBox/Parts/class-aae-a-flip-box-title.php:109
-#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:158
+#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:164
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-checkbox.php:127
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-country.php:143
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-field-error.php:118
@@ -5959,7 +5959,7 @@ msgstr ""
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-range-group.php:136
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-range-value.php:138
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-range.php:147
-#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-rating.php:135
+#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-rating.php:139
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-select.php:143
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-step.php:245
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-submit.php:174
@@ -6457,14 +6457,14 @@ msgstr ""
 msgid "Tag"
 msgstr ""
 
-#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:56
+#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:57
 msgid "Calculation (AAE)"
 msgstr ""
 
-#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:115
+#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:116
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-country.php:113
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-range.php:119
-#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-rating.php:111
+#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-rating.php:112
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-select.php:111
 #: inc/theme-builder/theme-builder-admin.php:881
 #: widgets/advanced-testimonial.php:795
@@ -6491,54 +6491,61 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:116
+#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:117
 msgid "e.g. order_total"
 msgstr ""
 
-#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:118
+#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:119
 msgid "The key this total is saved and emailed under."
 msgstr ""
 
-#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:121
+#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:122
 msgid "Formula"
 msgstr ""
 
-#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:124
-msgid "Reference other fields by their Name in curly braces. Supports + - * / % and round(), floor(), ceil(), abs(), min(), max() — e.g. round({quantity} * {price} * 1.15, 2). Empty fields count as 0. For dates use days_between({check_in}, {check_out}) — subtracting dates with \"−\" does not work."
+#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:125
+msgid ""
+"Write the sum with other fields in curly braces, e.g. {quantity} * {price}.\n"
+"\n"
+"Inside the braces goes the field’s Name. Input and Textarea fields have no Name, so use their ID (under Settings).\n"
+"\n"
+"You can use + - * / % and round(), floor(), ceil(), abs(), min(), max(), e.g. round({quantity} * {price} * 1.15, 2).\n"
+"\n"
+"Empty fields count as 0. For the days between two dates use days_between({check_in}, {check_out})."
 msgstr ""
 
-#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:127
+#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:130
 msgid "Decimal places"
 msgstr ""
 
-#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:129
+#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:135
 msgid "How many digits after the decimal point (0–6)."
 msgstr ""
 
-#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:132
+#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:138
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-range-value.php:113
 #: widgets/animated-title.php:374
 msgid "Prefix"
 msgstr ""
 
-#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:135
+#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:141
 msgid "Shown before the number. Display only — not part of the saved value."
 msgstr ""
 
-#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:138
+#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:144
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-range-value.php:119
 msgid "Suffix"
 msgstr ""
 
-#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:139
+#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:145
 msgid "/month"
 msgstr ""
 
-#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:141
+#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:147
 msgid "Shown after the number. Display only — not part of the saved value."
 msgstr ""
 
-#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:144
+#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:150
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-country.php:121
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-input.php:296
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-password.php:137
@@ -6554,7 +6561,7 @@ msgstr ""
 msgid "Placeholder"
 msgstr ""
 
-#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:147
+#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-calculation.php:153
 msgid "Shown before the formula can be calculated. Nothing is submitted in that state."
 msgstr ""
 
@@ -6588,7 +6595,7 @@ msgstr ""
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-password.php:139
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-radio.php:115
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-range.php:131
-#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-rating.php:119
+#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-rating.php:123
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-select.php:125
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-textarea.php:108
 msgid "Required"
@@ -6607,7 +6614,7 @@ msgstr ""
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-password.php:175
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-radio.php:119
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-range.php:133
-#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-rating.php:121
+#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-rating.php:125
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-select.php:129
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-textarea.php:112
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form.php:373
@@ -6621,7 +6628,7 @@ msgstr ""
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-input.php:323
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-password.php:176
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-radio.php:120
-#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-rating.php:122
+#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-rating.php:126
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-select.php:130
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-textarea.php:113
 #: inc/Forms/Assets.php:109
@@ -7056,7 +7063,7 @@ msgid "Range (AAE)"
 msgstr ""
 
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-range.php:120
-#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-rating.php:112
+#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-rating.php:113
 msgid "Enter field name"
 msgstr ""
 
@@ -7075,19 +7082,19 @@ msgstr ""
 msgid "Please enter a valid value."
 msgstr ""
 
-#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-rating.php:57
+#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-rating.php:58
 msgid "Rating (AAE)"
 msgstr ""
 
-#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-rating.php:114
+#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-rating.php:115
 msgid "Number of stars"
 msgstr ""
 
-#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-rating.php:116
+#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-rating.php:120
 msgid "How many stars to show (e.g. 5 or 10)."
 msgstr ""
 
-#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-rating.php:124
+#: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-rating.php:128
 msgid "Shown when this field is required but no star is picked. Leave blank to use the form-wide message."
 msgstr ""
 
@@ -18477,6 +18484,18 @@ msgstr ""
 
 #: src/modules/atomic/editor-bridge/form-guards.js:110
 msgid "An AAE Form is nested inside another AAE Form — the inner form will be ignored. Move it outside."
+msgstr ""
+
+#: src/modules/atomic/element-controls/doc-link.jsx:46
+msgid "Need help?"
+msgstr ""
+
+#: src/modules/atomic/element-controls/doc-link.jsx:56
+msgid "Read the guide"
+msgstr ""
+
+#: src/modules/atomic/element-controls/field-help.jsx:92
+msgid "Help"
 msgstr ""
 
 #: src/modules/atomic/element-controls/FormActionsControl.jsx:526
