@@ -160,6 +160,9 @@ class Layout_Import_Api {
 			throw new \Exception( esc_html__( 'Template does not have any content', 'animation-addons-for-elementor' ) );
 		}
 
+		// The block came from the template server.
+		$content = Remote_Html::clean( $content );
+
 		// A single root arrives as an object; the walkers want a list.
 		if ( isset( $content['elType'] ) ) {
 			$content = [ $content ];
@@ -465,6 +468,11 @@ class Layout_Import_Api {
 	}
 
 	private function get_template_data( array $args ) {
+		// The browser hands over the file it got from the template server.
+		if ( isset( $args['json_data'] ) ) {
+			$args['json_data'] = Remote_Html::clean( $args['json_data'] );
+		}
+
 		$source = new Library_Source();
 		$data   = $source->get_data( $args );       
 		return $data;

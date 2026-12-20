@@ -13,7 +13,7 @@
         mediaUploader.on('select', function() {
             var attachment = mediaUploader.state().get('selection').first().toJSON();
             $(inputField).val(attachment.url);
-            $(previewContainer).html('<img src="' + attachment.url + '" style="max-width: 100px;">');
+            $(previewContainer).empty().append($('<img>').attr('src', attachment.url).css('max-width', '100px'));
         });
 
         mediaUploader.open();

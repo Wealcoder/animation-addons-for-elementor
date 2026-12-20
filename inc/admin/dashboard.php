@@ -646,6 +646,8 @@ class Aaeaddon_Admin_Init
 			'template_consent'   => \Wealcoder\AnimationAddons\Remote_Consent::for_js( \Wealcoder\AnimationAddons\Remote_Consent::TEMPLATES ),
 
 			'home_url' => add_query_arg(['aae-cache' => 1], home_url('/')),
+			'rest_root'  => esc_url_raw(rest_url()),
+			'rest_nonce' => wp_create_nonce('wp_rest'),
 
 
 			'hero'       => file_exists($this->plugin_file)
@@ -857,7 +859,7 @@ class Aaeaddon_Admin_Init
 		}
 
 		$sanitize_data = sanitize_text_field(wp_unslash($_POST['fields']));
-		$settings      = json_decode($sanitize_data, true);
+		$settings      = (array) aaeaddon_clean_decoded(json_decode($sanitize_data, true));
 		aaeaddon_get_nested_active_config_keys($settings, $found, $actives);
 		aaeaddon_get_nested_config_keys($settings, $foundkeys, $updatedSettings);
 
@@ -971,7 +973,7 @@ class Aaeaddon_Admin_Init
 			return;
 		}
 
-		$form_data    = sanitize_text_field(wp_unslash($_POST['form_fields']));
+		$form_data    = aaeaddon_clean_json_text(sanitize_text_field(wp_unslash($_POST['form_fields'])));
 		$setting_name = sanitize_text_field(wp_unslash($_POST['setting_name']));
 
 		// Only ever write one of the plugin's own options.
@@ -1055,7 +1057,7 @@ class Aaeaddon_Admin_Init
 			return;
 		}
 
-		$sanitize_data = sanitize_text_field(wp_unslash($_POST['notice']));
+		$sanitize_data = aaeaddon_clean_json_text(sanitize_text_field(wp_unslash($_POST['notice'])));
 		update_option('aaeaddon_notice_data', $sanitize_data);
 
 		$return_message = array(
@@ -1278,7 +1280,7 @@ class Aaeaddon_Admin_Init
 		}
 
 		$sanitize_data = sanitize_text_field(wp_unslash($_POST['fields']));
-		$settings      = json_decode($sanitize_data, true);
+		$settings      = (array) aaeaddon_clean_decoded(json_decode($sanitize_data, true));
 		$actives       = get_option('aaeaddon_save_widgets');
 
 		if (is_array($actives)) {
@@ -1335,7 +1337,7 @@ class Aaeaddon_Admin_Init
 
 		$settings = sanitize_text_field(wp_unslash($_POST['smooth']));
 	
-		$decode = json_decode($settings);
+		$decode = aaeaddon_clean_decoded(json_decode($settings));
 		$option = wp_json_encode($decode);
 
 		// update new settings

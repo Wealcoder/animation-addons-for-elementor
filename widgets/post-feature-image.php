@@ -570,7 +570,7 @@ class Post_Feature_Image extends Widget_Base {
 					'wrapper',
 					array(
 						'class'         => array( 'wcf__t_slider-wrapper aae-post-gallery-wrapper' ),
-                        'data-settings' => json_encode($slider_settings), //phpcs:ignore
+                        'data-settings' => wp_json_encode($slider_settings),
 					)
 				);
 

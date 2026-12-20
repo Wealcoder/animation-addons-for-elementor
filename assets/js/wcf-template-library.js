@@ -53,6 +53,7 @@
   const JSON_API = API + "/json-content?url=";
   const PENDING_KEY = "aaeaddon_pending_block";
   const PER_PAGE = 100;
+  const PRIVACY_URL = "https://animation-addons.com/privacy-policy/";
 
   // PHP ships these through esc_html__(), and every caller escapes again
   // before writing markup — decode first, or "&" reaches the screen as
@@ -523,6 +524,40 @@
     );
   };
 
+  /** Save the administrator's answer; resolves once the server has it. */
+  const saveConsent = (answer) => {
+    const consent = CFG.consent;
+    return fetch(consent.url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-WP-Nonce": consent.nonce },
+      body: JSON.stringify({ service: consent.service, allowed: answer }),
+    })
+      .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
+      .then((res) => {
+        consent.allowed = !!res.allowed;
+      });
+  };
+
+  /**
+   * The way to stop the connection again, above the list. Its button is
+   * handled on the document: "Back" from a preview restores the list as HTML.
+   */
+  const stopBar = () => {
+    if (!CFG.consent || !CFG.consent.canChange) {
+      return;
+    }
+    state.content.find("#elementor-template-library-toolbar").before(
+      $("<div>", { class: "aae-tl-on", "data-aae-template-consent": "on" }).append(
+        $("<span>").text(text("consent_on", "This site loads sections, pages and starter templates from our servers.")),
+        $("<button>", { type: "button", class: "aae-tl-on__stop" }).text(text("consent_stop", "Stop loading")),
+        $("<a>", { href: PRIVACY_URL, target: "_blank", rel: "noopener noreferrer" }).text(
+          text("consent_privacy", "Privacy policy")
+        ),
+        $("<p>", { role: "alert" })
+      )
+    );
+  };
+
   /** Ask for the connection instead of showing a list. */
   const renderConsent = ($content) => {
     const consent = CFG.consent || {};
@@ -552,7 +587,7 @@
       .last()
       .append(
         " ",
-        $("<a>", { href: "https://animation-addons.com/privacy-policy/", target: "_blank", rel: "noopener noreferrer" }).text(
+        $("<a>", { href: PRIVACY_URL, target: "_blank", rel: "noopener noreferrer" }).text(
           text("consent_privacy", "Privacy policy")
         )
       );
@@ -573,14 +608,8 @@
         .on("click", () => {
           $allow.prop("disabled", true);
           $error.text("");
-          fetch(consent.url, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "X-WP-Nonce": consent.nonce },
-            body: JSON.stringify({ service: consent.service, allowed: true }),
-          })
-            .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
-            .then((res) => {
-              consent.allowed = !!res.allowed;
+          saveConsent(true)
+            .then(() => {
               renderList();
               loadCategories().then(fillCategories);
             })
@@ -612,12 +641,17 @@
 
     $content.find(".dialog-message").remove();
     if (!allowed()) {
+      // An answer still on its way belongs to the list that is gone.
+      stopObserver();
+      state.seq++;
+      loading(false);
       renderConsent($content);
       return;
     }
     $content.append(wp.template("wcf-templates")({ templates: [], categories: state.categories }));
     loading(true);
     syncSelects();
+    stopBar();
     eraNotice();
 
     if (!state.resized) {
@@ -1385,6 +1419,17 @@
     loading(false);
     syncSelects();
     watchLoadMore();
+  });
+
+  $(document).on("click", "#wcf-template-library .aae-tl-on__stop", function () {
+    const $stop = $(this).prop("disabled", true);
+    const $error = $stop.siblings("[role=alert]").text("");
+    saveConsent(false)
+      .then(renderList)
+      .catch(() => {
+        $stop.prop("disabled", false);
+        $error.text(text("consent_failed", "Could not save your choice. Reload the editor and try again."));
+      });
   });
 
   $(document).on("click", "#wcf-template-library .elementor-templates-modal__header__close", function () {

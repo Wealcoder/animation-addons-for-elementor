@@ -187,7 +187,7 @@
         }
 
         doCreateTemplate() {
-            const ajaxUrl = typeof aaeLoopBuilderTemplateQuery !== 'undefined' ? aaeLoopBuilderTemplateQuery.ajax_url : '/wp-admin/admin-ajax.php';
+            const ajaxUrl = typeof aaeLoopBuilderTemplateQuery !== 'undefined' ? aaeLoopBuilderTemplateQuery.ajax_url : aaeLoopBuilderEditor.ajax_url;
             const nonce = typeof aaeLoopBuilderTemplateQuery !== 'undefined' ? aaeLoopBuilderTemplateQuery.nonce : '';
             
             return $.ajax({
@@ -278,7 +278,7 @@
             const $previewArea = $container || this.getPreviewArea();
             $previewArea.html('<div class="loading">Loading preview...</div>');
 
-            const ajaxUrl = typeof aaeLoopBuilderTemplateQuery !== 'undefined' ? aaeLoopBuilderTemplateQuery.ajax_url : '/wp-admin/admin-ajax.php';
+            const ajaxUrl = typeof aaeLoopBuilderTemplateQuery !== 'undefined' ? aaeLoopBuilderTemplateQuery.ajax_url : aaeLoopBuilderEditor.ajax_url;
             const nonce = typeof aaeLoopBuilderTemplateQuery !== 'undefined' ? aaeLoopBuilderTemplateQuery.nonce : '';
 
             // Request template preview via AJAX

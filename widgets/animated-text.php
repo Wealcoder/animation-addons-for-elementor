@@ -265,7 +265,7 @@ class Animated_Text extends Widget_Base {
 		view.addRenderAttribute( 'text-attr', 'class', 'wcf--text' );
 		#>
 		<div {{{ view.getRenderAttributeString( 'text-attr' ) }}}>
-			{{{ settings.text }}}
+			{{{ elementor.helpers.sanitize ? elementor.helpers.sanitize( settings.text ) : settings.text }}}
 		</div>
 		<?php
 	}

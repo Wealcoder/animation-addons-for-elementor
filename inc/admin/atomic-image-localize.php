@@ -577,6 +577,8 @@ class Atomic_Image_Localize {
 			return 0;
 		}
 
+		$doc = \Wealcoder\AnimationAddons\Remote_Html::clean( self::without_expressions( $doc ) );
+
 		$name = sanitize_file_name( wp_basename( (string) wp_parse_url( $url, PHP_URL_PATH ) ) );
 		$name = preg_replace( '/\.[^.]*$/', '', (string) $name );
 		$name = ( '' === $name ? 'lottie' : $name ) . '.json';
@@ -616,6 +618,29 @@ class Atomic_Image_Localize {
 		update_post_meta( $attachment_id, '_aaeaddon_source_url', esc_url_raw( $url ) );
 
 		return (int) $attachment_id;
+	}
+
+	/**
+	 * Remove the script code a Lottie file can carry.
+	 *
+	 * An animated property may hold an expression in `x`: JavaScript that the
+	 * player runs. As anything but text, `x` is a position and stays.
+	 *
+	 * @param array $node Decoded Lottie document, or a part of it.
+	 * @return array
+	 */
+	private static function without_expressions( array $node ): array {
+		if ( isset( $node['x'] ) && is_string( $node['x'] ) ) {
+			unset( $node['x'] );
+		}
+
+		foreach ( $node as $key => $value ) {
+			if ( is_array( $value ) ) {
+				$node[ $key ] = self::without_expressions( $value );
+			}
+		}
+
+		return $node;
 	}
 
 	/**

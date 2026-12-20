@@ -358,7 +358,8 @@ function decorationToShorthand( html ) {
  * editable, because rewriting the DOM under the caret makes it jump.
  */
 function cleanHtml( html ) {
-	const holder = document.createElement( 'div' );
+	// A separate, inert document: nothing inside it loads or runs while it is cleaned.
+	const holder = document.implementation.createHTMLDocument( '' ).createElement( 'div' );
 	holder.innerHTML = html;
 
 	// Snapshot first: the walk mutates the tree, and a live NodeList would skip

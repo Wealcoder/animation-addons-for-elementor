@@ -248,7 +248,7 @@ class Mailchimp_Api {
             $options = [];
             foreach ($res['body']['lists'] as $item) {
                 // preserve Elementor control ordering
-                $options[$item['id']] = $item['name'];
+                $options[sanitize_text_field($item['id'] ?? '')] = sanitize_text_field($item['name'] ?? '');
             }
             return $options;
         }
@@ -263,7 +263,7 @@ class Mailchimp_Api {
         $url = "https://{$dc}.api.mailchimp.com/3.0/lists/".trim($list_id)."/merge-fields?count=100";
         $res = self::request('GET', $url, $api);
         if ($res['http_code'] >= 200 && !empty($res['body']['merge_fields'])) {
-            return array_values(array_map(fn($mf) => $mf['tag'], $res['body']['merge_fields']));
+            return array_values(array_map(fn($mf) => sanitize_text_field($mf['tag'] ?? ''), $res['body']['merge_fields']));
         }
         return ['FNAME','LNAME','PHONE']; // sensible fallbacks
     }

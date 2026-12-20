@@ -924,7 +924,7 @@ const HealthTab = ({ onViewSubmissions }) => {
         </p>
         <p className="mt-1">
           {__(
-            "Form file uploads live under wp-content/uploads/aae-forms/. The bundled .htaccess blocks direct downloads on Apache, but nginx ignores .htaccess — add this to your server config (then reload nginx):",
+            "Form file uploads live in the aae-forms folder of your uploads folder. The bundled .htaccess blocks direct downloads on Apache, but nginx ignores .htaccess — add this to your server config (then reload nginx):",
             "animation-addons-for-elementor"
           )}
         </p>

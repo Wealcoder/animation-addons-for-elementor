@@ -82,8 +82,8 @@ final class Rest {
 	}
 
 	public function get_presets( \WP_REST_Request $request ): \WP_REST_Response {
-		$type     = (string) $request->get_param( 'element_type' );
-		$category = (string) $request->get_param( 'category' );
+		$type     = sanitize_text_field( (string) $request->get_param( 'element_type' ) );
+		$category = sanitize_text_field( (string) $request->get_param( 'category' ) );
 
 		if ( '' === $type ) {
 			return new \WP_REST_Response(

@@ -15,11 +15,11 @@
  * `notes` and `date` are set by hand per release, from changelog.txt.
  */
 export const WhatsNewData = {
-  date: "3 December 2026",
+  date: "20 December 2026",
   changelogUrl: "https://animation-addons.com/docs/changelogs/",
   notes: [
-    "Liquid Glass extension for Atomic (V4) Flexbox, Div Block and Grid.",
-    "Connected apps list in AI Configuration, with a Disconnect button.",
-    "Fixed a critical error on PHP 7.4.",
+    "Atomic (V4): help icons next to the settings, and a link to the guide of each widget.",
+    "Multi-step forms, Calculation, Rating and other form fields are now free.",
+    "Stronger security for imports, forms and uploads.",
   ],
 };

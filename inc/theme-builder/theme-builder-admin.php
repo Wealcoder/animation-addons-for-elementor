@@ -756,7 +756,7 @@ class Aaeaddon_Theme_Builder_Admin
 			if ('popup' === $data['tmptype']) {
 				update_post_meta($new_post_id, 'delayTime', $data['tmpDelay']);
 				update_post_meta($new_post_id, 'popup_trigger', $data['tmpTrigger']);
-				update_post_meta($new_post_id, 'popup_selector', $data['tmpEffect']);
+				update_post_meta($new_post_id, 'popup_selector', $data['tmpSelector']);
 				update_post_meta($new_post_id, 'effect', $data['tmpEffect']);
 				update_post_meta($new_post_id, 'scrollPostion', $data['tmpScrollPostion']);
 

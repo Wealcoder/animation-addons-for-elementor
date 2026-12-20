@@ -566,7 +566,7 @@ class Aaeaddon_Template_Importer {
 				continue;
 			}
 
-			$xml = simplexml_load_string( wp_remote_retrieve_body( $response ) );
+			$xml = simplexml_load_string( wp_remote_retrieve_body( $response ), 'SimpleXMLElement', LIBXML_NONET );
 			if ( ! $xml ) {
 				continue; // Skip if XML parsing fails.
 			}
@@ -676,17 +676,50 @@ class Aaeaddon_Template_Importer {
 		$activeKitId = get_option( 'elementor_active_kit' );
 		$kit_data    = json_decode( $elementor, true );
 		if ( $activeKitId ) {
-			$postMeta = get_post_meta( $activeKitId, '_elementor_page_settings', true );
-			// Ensure $postMeta is an array
-			$newPostMeta = is_array( $postMeta ) ? $postMeta : [];
-			// Add or override custom colors
-			if ( $kit_data && isset( $kit_data['settings'] ) ) {
-				$newPostMeta = $kit_data['settings'];
-				update_post_meta( $activeKitId, '_elementor_page_settings', $newPostMeta );
+			if ( is_array( $kit_data ) && ! empty( $kit_data['settings'] ) && is_array( $kit_data['settings'] ) ) {
+				update_post_meta( $activeKitId, '_elementor_page_settings', wp_slash( self::clean_kit_settings( $kit_data['settings'] ) ) );
 			}
 			return esc_html__('Kit Settings Update', 'animation-addons-for-elementor');
 		}
-	}	
+	}
+
+	/**
+	 * Sanitize the site settings of a remote kit before they are stored.
+	 *
+	 * Links go through esc_url_raw(), CSS loses every tag, and any other text
+	 * that holds markup is limited to what a post may contain. Colors, sizes
+	 * and font names have no "<" and stay exactly as the design was made.
+	 *
+	 * @param array $settings Decoded settings from the template's file.
+	 * @return array
+	 */
+	private static function clean_kit_settings( array $settings ): array {
+		$clean = [];
+
+		foreach ( $settings as $key => $value ) {
+			if ( is_string( $key ) ) {
+				$key = preg_replace( '/[^A-Za-z0-9_\-]/', '', $key );
+
+				if ( '' === $key ) {
+					continue;
+				}
+			}
+
+			if ( is_array( $value ) ) {
+				$clean[ $key ] = self::clean_kit_settings( $value );
+			} elseif ( ! is_string( $value ) ) {
+				$clean[ $key ] = is_scalar( $value ) ? $value : null;
+			} elseif ( 'url' === $key ) {
+				$clean[ $key ] = esc_url_raw( $value );
+			} elseif ( 'custom_css' === $key ) {
+				$clean[ $key ] = wp_strip_all_tags( $value );
+			} else {
+				$clean[ $key ] = false !== strpos( $value, '<' ) ? wp_kses_post( $value ) : $value;
+			}
+		}
+
+		return $clean;
+	}
 
 	function validate_download_file($template) {
 	
@@ -735,51 +768,6 @@ class Aaeaddon_Template_Importer {
 
 		return $body;
 	}
-	
-	
-	function download_remote_wp_xml_file($remote_url) {
-		
-		if (empty($remote_url)) {
-			
-			return esc_html__('Remote URL is required.', 'animation-addons-for-elementor');
-		}
-	
-		// Fetch the remote file
-		$response = wp_safe_remote_get($remote_url);
-	
-		if (is_wp_error($response)) {
-			return esc_html__('Failed to fetch XML from remote URL.', 'animation-addons-for-elementor');
-		}
-	
-		$body = wp_remote_retrieve_body($response);
-	
-		if (empty($body)) {
-			Helpers::set_import_state( esc_html__('The remote XML file is empty.', 'animation-addons-for-elementor'));
-			return esc_html__('The remote XML file is empty.', 'animation-addons-for-elementor');
-		}
-	
-		// Initialize the WordPress filesystem
-		if (!function_exists('WP_Filesystem')) {
-			require_once ABSPATH . 'wp-admin/includes/file.php';
-		}
-	
-		global $wp_filesystem;
-		WP_Filesystem();
-	
-		// Define file path in the uploads directory
-		$upload_dir = wp_upload_dir();
-		$this->full_path = trailingslashit($upload_dir['path']) . $this->file_path;
-		
-		// Write the file using the filesystem API
-		if (!$wp_filesystem->put_contents($this->full_path, $body, FS_CHMOD_FILE)) {
-			Helpers::set_import_state( esc_html__('Failed to save the XML file.', 'animation-addons-for-elementor'));
-			return esc_html__('Failed to save the XML file.', 'animation-addons-for-elementor');
-		}
-		Helpers::set_import_state( esc_html__('File downloaded and saved successfully', 'animation-addons-for-elementor'));
-		return esc_html__('File downloaded and saved successfully at ', 'animation-addons-for-elementor') . $this->full_path;
-	}
-	
-	
 }
 
 Aaeaddon_Template_Importer::instance();

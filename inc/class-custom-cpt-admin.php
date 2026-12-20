@@ -180,7 +180,7 @@ class CustomCpt_Cpt_Admin {
         $id        = isset( $_POST['post_type_id'] ) ? sanitize_text_field( wp_unslash( $_POST['post_type_id'] ) ) : null;
         $post_meta = isset( $_POST['post_meta'] ) ? sanitize_text_field( wp_unslash( $_POST['post_meta'] ) ) : null;
         $title     = isset( $_POST['post_type_title'] ) ? sanitize_text_field( wp_unslash( $_POST['post_type_title'] ) ) : null;
-        $post_meta = json_decode($post_meta ?? '{}', true);
+        $post_meta = aaeaddon_clean_decoded( json_decode($post_meta ?? '{}', true) );
 
        if(is_null($id)) {
         
@@ -196,7 +196,7 @@ class CustomCpt_Cpt_Admin {
         $data         = CustomCpt_Lite::instance()->latest_data($this->post_type);
         $data['post'] = $createdPost;
         wp_send_json_success( $data );
-       }else if(is_numeric($id)) {
+       }else if(is_numeric($id) && $this->post_type === get_post_type( (int) $id )) {
         $my_post = array(
             'ID'           => $id,
             'post_title'   =>  wp_kses_post( $title )         
@@ -217,7 +217,7 @@ class CustomCpt_Cpt_Admin {
         \Wealcoder\AnimationAddons\Compat\Key_Bridge::delete_option( $this->cache_key );
         $id = isset( $_POST['post_type_id'] ) ? sanitize_text_field( wp_unslash( $_POST['post_type_id'] ) ) : null;
        
-        if(is_numeric($id)){
+        if(is_numeric($id) && $this->post_type === get_post_type( (int) $id )){
             wp_delete_post($id);
             delete_post_meta($id, $this->meta_key);
         }
@@ -283,7 +283,7 @@ class CustomCpt_Cpt_Admin {
         $id            = isset( $_POST['taxonomy_id'] ) ? sanitize_text_field( wp_unslash( $_POST['taxonomy_id'] ) ) : null;
         $taxonomy_meta = isset( $_POST['taxonomy_meta'] ) ? sanitize_text_field( wp_unslash( $_POST['taxonomy_meta'] ) ) : null;
         $title         = isset( $_POST['taxonomy_title'] ) ? sanitize_text_field( wp_unslash( $_POST['taxonomy_title'] ) ) : null;
-        $taxonomy_meta = json_decode($taxonomy_meta, true);
+        $taxonomy_meta = aaeaddon_clean_decoded( json_decode($taxonomy_meta ?? '{}', true) );
      
        if(is_null($id)) { 
         $my_taxonomy = array(
@@ -299,7 +299,7 @@ class CustomCpt_Cpt_Admin {
         $data['post']    = $createdTaxonomy;
         wp_send_json_success( $data );
         
-       } else if(is_numeric($id)) {
+       } else if(is_numeric($id) && $this->tax_type === get_post_type( (int) $id )) {
         $my_taxonomy = array(
             'ID'           => $id,
             'post_title'   =>  wp_kses_post( $title ),           
@@ -321,7 +321,7 @@ class CustomCpt_Cpt_Admin {
         }
 
         $id = isset( $_POST['taxonomy_id'] ) ? sanitize_text_field( wp_unslash( $_POST['taxonomy_id'] ) ) : null;
-        if(is_numeric($id)){
+        if(is_numeric($id) && $this->tax_type === get_post_type( (int) $id )){
             wp_delete_post($id);          
             delete_post_meta($id, $this->tax_meta_key);
         }

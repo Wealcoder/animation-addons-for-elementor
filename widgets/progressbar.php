@@ -372,7 +372,7 @@ class Progressbar extends Widget_Base {
 			'wrapper',
 			[
 				'class'         => 'wcf__progressbar style-' . $settings['element_list'],
-				'data-settings' => json_encode( $progressbar_settings ), //phpcs:ignore
+				'data-settings' => wp_json_encode( $progressbar_settings ),
 			]
 		);
 		?>

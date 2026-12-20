@@ -14,13 +14,13 @@ if ( ! defined( 'ABSPATH' ) ) {
  * BEFORE anything is extracted: a working copy of the archive is reduced to
  * the file types the caller asked for, and only that copy is unzipped.
  *
- * A name that points outside the target folder refuses the whole archive. An
- * archive that cannot be read is refused too.
+ * A name that points outside the target folder, or an entry that is a symbolic
+ * link, refuses the whole archive. An archive that cannot be read is refused too.
  */
 final class Safe_Zip {
 
 	/** A name with one of these anywhere in it can run as code on some servers (`x.php.css`). */
-	const EXECUTABLE = '/\.(php\d*|phtml|phps|pht|phar|shtml|cgi|pl|py|asp|aspx|jsp|htaccess)(\.|$)/i';
+	const EXECUTABLE = '/(?:^web\.config|\.(?:php\d*|phtml|phps|pht|phar|shtml|cgi|pl|py|asp|aspx|jsp|htaccess|htpasswd|ini))(\.|$)/i';
 
 	/**
 	 * Unzip only the allowed file types of $zip into $dir.
@@ -66,6 +66,20 @@ final class Safe_Zip {
 
 		return in_array( strtolower( pathinfo( $file, PATHINFO_EXTENSION ) ), $allowed, true )
 			&& ! preg_match( self::EXECUTABLE, $file );
+	}
+
+	/**
+	 * Is this entry a symbolic link? WordPress would write it as a plain file,
+	 * but no icon pack, font or template holds one.
+	 *
+	 * @param int $attributes External attributes of the entry. The upper half is the Unix file mode.
+	 */
+	private static function is_link( int $attributes ): bool {
+		return 0120000 === ( ( $attributes >> 16 ) & 0170000 );
+	}
+
+	private static function link_found(): WP_Error {
+		return new WP_Error( 'aaeaddon_zip_link', esc_html__( 'The ZIP file contains a link to another file.', 'animation-addons-for-elementor' ) );
 	}
 
 	/**
@@ -122,6 +136,15 @@ final class Safe_Zip {
 				return self::unreadable();
 			}
 
+			$system     = 0;
+			$attributes = 0;
+
+			if ( $archive->getExternalAttributesIndex( $i, $system, $attributes ) && self::is_link( (int) $attributes ) ) {
+				$archive->close();
+
+				return self::link_found();
+			}
+
 			$names[ $i ] = $name;
 		}
 
@@ -145,7 +168,8 @@ final class Safe_Zip {
 	}
 
 	/**
-	 * The same, for a server without PHP's zip extension.
+	 * The same, for a server without PHP's zip extension. PclZip does not say
+	 * which entry is a link, and it writes every entry as a plain file.
 	 *
 	 * @param string   $file    Working copy, changed in place.
 	 * @param string[] $allowed Lowercase file extensions.

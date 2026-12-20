@@ -574,7 +574,7 @@ class Animated_Title extends Widget_Base
       return;
       }
 
-      let title=settings.title;
+      let title=elementor.helpers.sanitize ? elementor.helpers.sanitize( settings.title ) : settings.title;
 
       // Replace [text] with highlight span
       title=title.replace(/\[([^\]]*)\]/g, '<span class="highlight">$1</span>' );

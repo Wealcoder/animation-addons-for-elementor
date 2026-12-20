@@ -593,7 +593,7 @@ class Event_slider extends Widget_Base {
 			'wrapper',
 			[
 				'class'         => [ 'wcf__slider-wrapper wcf__event-slider', 'style-' . $settings['element_list'] ],
-				'data-settings' => json_encode( $slider_settings ), //phpcs:ignore
+				'data-settings' => wp_json_encode( $slider_settings ),
 			]
 		);
 

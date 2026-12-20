@@ -428,6 +428,7 @@ final class Assets
 			'AAE_PRESET_CONFIG',
 			[
 				'restUrl'          => esc_url_raw( rest_url( 'aae/v1/presets' ) ),
+				'restRoot'         => esc_url_raw( rest_url() ),
 				// Designs from crowdytheme.com are loaded only after an
 				// administrator allows it. Enforced in Presets\Cache.
 				'remote'           => \Wealcoder\AnimationAddons\Remote_Consent::for_js( \Wealcoder\AnimationAddons\Remote_Consent::PRESETS ),

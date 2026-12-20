@@ -844,11 +844,15 @@ final class Admin_Rest {
 		$uploads = wp_upload_dir();
 		$dir     = trailingslashit( (string) $uploads['basedir'] ) . 'aae-forms';
 
+		// The address visitors would use, so the rule also fits a site that keeps
+		// its uploads somewhere else.
+		$path = trailingslashit( (string) wp_parse_url( trailingslashit( (string) $uploads['baseurl'] ) . 'aae-forms', PHP_URL_PATH ) );
+
 		return [
 			'software'           => $software,
 			'uploads_protection' => $is_nginx ? 'nginx_config_needed' : 'htaccess',
 			'has_uploads'        => is_dir( $dir ),
-			'nginx_snippet'      => 'location ^~ /wp-content/uploads/aae-forms/ { deny all; }',
+			'nginx_snippet'      => 'location ^~ ' . $path . ' { deny all; }',
 		];
 	}
 
@@ -893,7 +897,7 @@ final class Admin_Rest {
 	 */
 	public static function save_integration_key( WP_REST_Request $request ): WP_REST_Response {
 		$id      = sanitize_key( (string) $request['id'] );
-		$api_key = trim( (string) $request->get_param( 'api_key' ) );
+		$api_key = sanitize_text_field( (string) $request->get_param( 'api_key' ) );
 
 		if ( ! array_key_exists( $id, Integrations::catalog() ) ) {
 			return new WP_REST_Response( [ 'message' => __( 'Unknown integration.', 'animation-addons-for-elementor' ) ], 404 );
@@ -1017,8 +1021,8 @@ final class Admin_Rest {
 	 * here: Google's siteverify API cannot check a secret without a real token.
 	 */
 	public static function save_recaptcha_keys( WP_REST_Request $request ): WP_REST_Response {
-		$site_key   = trim( (string) $request->get_param( 'site_key' ) );
-		$secret_key = trim( (string) $request->get_param( 'secret_key' ) );
+		$site_key   = sanitize_text_field( (string) $request->get_param( 'site_key' ) );
+		$secret_key = sanitize_text_field( (string) $request->get_param( 'secret_key' ) );
 
 		Captcha::set_keys( $site_key, $secret_key );
 

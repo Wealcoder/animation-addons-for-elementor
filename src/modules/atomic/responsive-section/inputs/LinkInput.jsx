@@ -35,9 +35,11 @@ export function LinkInput({ value, onChange, disabled, placeholder }) {
 		searchTimeoutRef.current = setTimeout(async () => {
 			setLoading(true);
 			try {
-				const restRoot = window.wpApiSettings?.root || '/wp-json/';
+				const restRoot = window.wpApiSettings?.root || window.AAE_PRESET_CONFIG?.restRoot || '';
 				const nonce = window.wpApiSettings?.nonce;
-				const url = `${restRoot}wp/v2/search?search=${encodeURIComponent(inputValue)}&per_page=10`;
+				// With plain permalinks the REST address already has a "?".
+				const route = `${restRoot}wp/v2/search`;
+				const url = `${route}${route.includes('?') ? '&' : '?'}search=${encodeURIComponent(inputValue)}&per_page=10`;
 				
 				const response = await fetch(url, {
 					headers: nonce ? { 'X-WP-Nonce': nonce } : {},

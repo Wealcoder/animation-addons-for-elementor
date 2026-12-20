@@ -111,7 +111,7 @@ class Library_Source extends Source_Base {
 			$data = $args['json_data'];
 		}else{
 			$data = $this->request_template_data( $args['template_id'] );
-			$data = json_decode( $data, true );
+			$data = Remote_Html::clean( json_decode( (string) $data, true ) );
 		}		
 	
 		if ( empty( $data ) || empty( $data['content'] ) ) {

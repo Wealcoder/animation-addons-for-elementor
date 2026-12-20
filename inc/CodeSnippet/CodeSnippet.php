@@ -434,7 +434,7 @@ class CodeSnippet {
 		foreach ( $settings as $key => $default_value ) {
 			if ( isset( $_POST[ $key ] ) ) {
 				if ( 'code_content' === $key ) {
-                    $meta_value = wp_unslash( $_POST[ $key ] ); // phpcs:ignore
+                    $meta_value = is_string( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- this field IS code, so cleaning it would break it. The nonce, manage_options and unfiltered_html (PHP: edit_plugins) are checked above.
 				} else {
 					$meta_value = is_scalar( $_POST[ $key ] ) ? sanitize_text_field( wp_unslash( $_POST[ $key ] ) ) : map_deep( wp_unslash( $_POST[ $key ] ), 'sanitize_text_field' );
 				}

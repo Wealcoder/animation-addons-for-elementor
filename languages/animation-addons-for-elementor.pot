@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-20T05:42:33+00:00\n"
+"POT-Creation-Date: 2026-12-20T09:52:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: animation-addons-for-elementor\n"
@@ -77,8 +77,8 @@ msgid "Okay"
 msgstr ""
 
 #: class-plugin.php:244
-#: class-plugin.php:482
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1328
+#: class-plugin.php:484
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1329
 #: src/modules/atomic/element-controls/FormConditionsControl.jsx:429
 #: src/modules/dashboard/components/animation-settings/FeaturePanel.jsx:429
 #: src/modules/dashboard/components/animation-settings/FeaturePanel.jsx:506
@@ -92,7 +92,7 @@ msgstr ""
 #: src/modules/dashboard/components/widgets/settings/LoopGridSettings.jsx:316
 #: src/modules/dashboard/components/widgets/settings/MailchimpSettings.jsx:125
 #: src/modules/dashboard/components/widgets/settings/WeatherSettings.jsx:324
-#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:314
+#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:327
 #: src/modules/dashboard/pages/Submissions.jsx:1175
 #: src/modules/dashboard/pages/Submissions.jsx:1334
 msgid "Cancel"
@@ -145,7 +145,7 @@ msgid "You decide"
 msgstr ""
 
 #: class-plugin.php:445
-msgid "Nothing is sent until you allow it. You can stop it on the Starter Templates screen."
+msgid "Nothing is sent until you allow it. You can stop it here at any time."
 msgstr ""
 
 #: class-plugin.php:446
@@ -161,153 +161,161 @@ msgid "Ask an administrator of this site to allow it."
 msgstr ""
 
 #: class-plugin.php:449
-msgid "Could not save your choice. Reload the editor and try again."
+msgid "This site loads sections, pages and starter templates from our servers."
 msgstr ""
 
 #: class-plugin.php:450
-msgid "Needs Elementor V4 (atomic elements) to insert"
+msgid "Stop loading"
 msgstr ""
 
 #: class-plugin.php:451
-msgid "V4"
+msgid "Could not save your choice. Reload the editor and try again."
 msgstr ""
 
 #: class-plugin.php:452
+msgid "Needs Elementor V4 (atomic elements) to insert"
+msgstr ""
+
+#: class-plugin.php:453
+msgid "V4"
+msgstr ""
+
+#: class-plugin.php:454
 #: src/modules/dashboard/components/template/right/TemplateShow.jsx:174
 msgid "Animated"
 msgstr ""
 
-#: class-plugin.php:453
-#: class-plugin.php:1655
-msgid "Insert"
-msgstr ""
-
-#. translators: %s: comma-separated list of widget names.
 #: class-plugin.php:455
-#, php-format
-msgid "Switched on %s. Saving and reloading the editor to finish the insert…"
+#: class-plugin.php:1660
+msgid "Insert"
 msgstr ""
 
 #. translators: %s: comma-separated list of widget names.
 #: class-plugin.php:457
 #, php-format
+msgid "Switched on %s. Saving and reloading the editor to finish the insert…"
+msgstr ""
+
+#. translators: %s: comma-separated list of widget names.
+#: class-plugin.php:459
+#, php-format
 msgid "This block uses widgets that are switched off on this site (%s). An administrator has to switch them on in Animation Addons → Widgets before it can be inserted."
 msgstr ""
 
 #. translators: %d: number of images.
-#: class-plugin.php:459
+#: class-plugin.php:461
 #, php-format
 msgid "%d image(s) could not be copied and stay linked to the template server."
 msgstr ""
 
-#: class-plugin.php:460
+#: class-plugin.php:462
 msgid "The block could not be inserted."
 msgstr ""
 
-#: class-plugin.php:461
+#: class-plugin.php:463
 msgid "No templates found."
 msgstr ""
 
-#: class-plugin.php:462
+#: class-plugin.php:464
 msgid "No Elementor V4 blocks in this list yet — switch the version filter to V3 or All."
 msgstr ""
 
-#: class-plugin.php:463
+#: class-plugin.php:465
 msgid "No Elementor V4 pages in this list yet — switch the version filter to V3 or All."
 msgstr ""
 
 #. translators: 1: how many are on screen, 2: how many match the filter.
-#: class-plugin.php:467
+#: class-plugin.php:469
 #, php-format
 msgid "Showing %1$s of %2$s — keep scrolling for more"
 msgstr ""
 
 #. translators: %s: how many templates match the filter.
-#: class-plugin.php:469
+#: class-plugin.php:471
 #, php-format
 msgid "All %s shown"
 msgstr ""
 
 #. translators: %s: link to the Widgets screen.
-#: class-plugin.php:473
+#: class-plugin.php:475
 #, php-format
 msgid "Every Elementor V3 widget is switched off on this site. V3 sections still insert — the editor offers to switch on the widgets each one needs. You can also switch them on first in %s."
 msgstr ""
 
 #. translators: %s: link to the Widgets screen.
-#: class-plugin.php:475
+#: class-plugin.php:477
 #, php-format
 msgid "Every Elementor V4 widget is switched off on this site. V4 blocks still insert — the editor offers to switch on the widgets each one needs. You can also switch them on first in %s."
 msgstr ""
 
-#: class-plugin.php:476
+#: class-plugin.php:478
 msgid "Animation Addons → Widgets"
 msgstr ""
 
-#: class-plugin.php:478
+#: class-plugin.php:480
 msgid "This template uses widgets that are switched off"
 msgstr ""
 
-#: class-plugin.php:479
+#: class-plugin.php:481
 msgid "Switch them on to insert it. The editor saves and reloads once to register them."
 msgstr ""
 
-#: class-plugin.php:480
+#: class-plugin.php:482
 msgid "An administrator has to switch them on in Animation Addons → Widgets before it can be inserted."
 msgstr ""
 
-#: class-plugin.php:481
+#: class-plugin.php:483
 msgid "Switch on & insert"
 msgstr ""
 
-#: class-plugin.php:483
-#: class-plugin.php:1519
-#: class-plugin.php:1647
+#: class-plugin.php:485
+#: class-plugin.php:1524
+#: class-plugin.php:1652
 #: inc/CodeSnippet/views/edit-code-snippet.php:258
 #: widgets/post-rating-form.php:882
 #: src/modules/dashboard/components/performance/PerformanceWizard.jsx:566
 msgid "Close"
 msgstr ""
 
-#: class-plugin.php:484
+#: class-plugin.php:486
 msgid "Widget"
 msgstr ""
 
-#: class-plugin.php:485
+#: class-plugin.php:487
 msgid "Extension"
 msgstr ""
 
-#: class-plugin.php:486
+#: class-plugin.php:488
 msgid "Not available on this site — needs Animation Addons Pro"
 msgstr ""
 
-#: class-plugin.php:487
+#: class-plugin.php:489
 msgid "The parts marked as unavailable will be left out of the insert."
 msgstr ""
 
-#: class-plugin.php:1264
+#: class-plugin.php:1266
 #: inc/class-dynamic-tags.php:69
 msgid "AAE"
 msgstr ""
 
-#: class-plugin.php:1269
+#: class-plugin.php:1271
 msgid "AAE Header & Footer"
 msgstr ""
 
-#: class-plugin.php:1274
+#: class-plugin.php:1276
 #: inc/dynamic-tags/dynamic-tags-module.php:224
 msgid "AAE Archive"
 msgstr ""
 
-#: class-plugin.php:1279
+#: class-plugin.php:1281
 msgid "AAE Search"
 msgstr ""
 
-#: class-plugin.php:1284
+#: class-plugin.php:1286
 msgid "AAE Single"
 msgstr ""
 
-#: class-plugin.php:1536
+#: class-plugin.php:1541
 #: inc/AtomicWidgets/Widgets/PostPagination/Parts/class-aae-a-post-pagination-preview-category.php:41
 #: inc/AtomicWidgets/Widgets/PostPagination/Parts/class-aae-a-post-pagination-preview-category.php:103
 #: inc/theme-builder/theme-builder-admin.php:886
@@ -318,57 +326,57 @@ msgstr ""
 msgid "Category"
 msgstr ""
 
-#: class-plugin.php:1559
+#: class-plugin.php:1564
 msgid "All versions"
 msgstr ""
 
-#: class-plugin.php:1560
+#: class-plugin.php:1565
 #: src/modules/dashboard/pages/Extensions.jsx:136
 #: src/modules/dashboard/pages/Widgets.jsx:153
 msgid "Elementor V3"
 msgstr ""
 
-#: class-plugin.php:1561
+#: class-plugin.php:1566
 #: src/modules/dashboard/pages/Extensions.jsx:128
 #: src/modules/dashboard/pages/Widgets.jsx:145
 msgid "Elementor V4 (Atomic)"
 msgstr ""
 
-#: class-plugin.php:1568
+#: class-plugin.php:1573
 msgid "Search Templates:"
 msgstr ""
 
-#: class-plugin.php:1594
+#: class-plugin.php:1599
 msgid "Go Premium"
 msgstr ""
 
-#: class-plugin.php:1599
+#: class-plugin.php:1604
 msgid "Activate License"
 msgstr ""
 
-#: class-plugin.php:1604
+#: class-plugin.php:1609
 #: inc/CodeSnippet/listTables/CodeSnippetListTable.php:337
 msgid "Activate"
 msgstr ""
 
-#: class-plugin.php:1628
-#: class-plugin.php:1681
+#: class-plugin.php:1633
+#: class-plugin.php:1686
 #: inc/AnimationSettings/class-animation-settings.php:867
 #: src/modules/dashboard/layouts/MainLayout.jsx:121
 msgid "Loading"
 msgstr ""
 
-#: class-plugin.php:1640
+#: class-plugin.php:1645
 msgid "Back to Library"
 msgstr ""
 
-#: class-plugin.php:1704
+#: class-plugin.php:1709
 #: widgets/notification.php:373
 #: widgets/post-comment.php:1069
 msgid "Block"
 msgstr ""
 
-#: class-plugin.php:1707
+#: class-plugin.php:1712
 #: inc/Aaeaddon_Post_Handler_Legacy_Trait.php:697
 #: inc/Aaeaddon_Post_Handler_Trait.php:670
 #: inc/AtomicWidgets/Widgets/PostContent/class-aae-a-post-content.php:368
@@ -378,9 +386,42 @@ msgstr ""
 msgid "Page"
 msgstr ""
 
-#: class-plugin.php:1740
+#: class-plugin.php:1745
 #: widgets/advance-pricing-table/advance-pricing-table.php:53
 msgid "Advanced Pricing Table"
+msgstr ""
+
+#: class-plugin.php:2040
+#: class-plugin.php:2049
+msgid "Setup Complete — Animation Addons"
+msgstr ""
+
+#: class-plugin.php:2059
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: class-plugin.php:2088
+msgid "Setup Complete"
+msgstr ""
+
+#: class-plugin.php:2089
+msgid "Animation Addons is already set up"
+msgstr ""
+
+#: class-plugin.php:2090
+msgid "Your site is ready to go. Manage widgets, extensions, templates and settings anytime from the dashboard."
+msgstr ""
+
+#: class-plugin.php:2093
+msgid "Go to Dashboard"
+msgstr ""
+
+#: class-plugin.php:2097
+msgid "Browse Templates"
+msgstr ""
+
+#: class-plugin.php:2100
+msgid "Back to Plugins"
 msgstr ""
 
 #: inc/Aaeaddon_Button_Trait.php:19
@@ -4022,45 +4063,45 @@ msgid "Enable Grid"
 msgstr ""
 
 #. translators: 1: Lottie files copied, 2: pages updated
-#: inc/admin/atomic-image-localize.php:668
+#: inc/admin/atomic-image-localize.php:693
 #, php-format
 msgid "Lottie animations copied to the media library: %1$d files, %2$d pages updated"
 msgstr ""
 
 #. translators: %d: number of Lottie files that could not be downloaded
 #. translators: %d: number of images that could not be downloaded
-#: inc/admin/atomic-image-localize.php:675
 #: inc/admin/atomic-image-localize.php:700
+#: inc/admin/atomic-image-localize.php:725
 #, php-format
 msgid ", %d could not be downloaded and stay linked"
 msgstr ""
 
 #. translators: 1: downloaded count, 2: posts updated
-#: inc/admin/atomic-image-localize.php:683
+#: inc/admin/atomic-image-localize.php:708
 #, php-format
 msgid "Images copied to the media library: %1$d downloaded, %2$d pages updated"
 msgstr ""
 
 #. translators: %d: number of Lottie animation files among the downloads
-#: inc/admin/atomic-image-localize.php:690
+#: inc/admin/atomic-image-localize.php:715
 #, php-format
 msgid " (%d of them Lottie animations)"
 msgstr ""
 
 #. translators: %d: number of images already in the library
-#: inc/admin/atomic-image-localize.php:695
+#: inc/admin/atomic-image-localize.php:720
 #, php-format
 msgid ", %d already there"
 msgstr ""
 
 #. translators: 1: files done, 2: files total
-#: inc/admin/atomic-image-localize.php:710
+#: inc/admin/atomic-image-localize.php:735
 #, php-format
 msgid "Copying Lottie animations to the media library (%1$d of %2$d)"
 msgstr ""
 
 #. translators: 1: images done, 2: images total
-#: inc/admin/atomic-image-localize.php:718
+#: inc/admin/atomic-image-localize.php:743
 #, php-format
 msgid "Copying images to the media library (%1$d of %2$d)"
 msgstr ""
@@ -4109,137 +4150,145 @@ msgstr[1] ""
 msgid "V3 switched off:"
 msgstr ""
 
-#: inc/admin/base/AaeaddonWXRImporter.php:232
+#: inc/admin/base/AaeaddonWXRImporter.php:233
 msgid "Could not open the file for parsing"
 msgstr ""
 
 #. Translators: %s is the WXR file version, %s is the importer version.
 #. Translators: %1$s is the WXR file version, %2$s is the importer version.
-#: inc/admin/base/AaeaddonWXRImporter.php:384
-#: inc/admin/base/AaeaddonWXRImporter.php:601
+#: inc/admin/base/AaeaddonWXRImporter.php:385
+#: inc/admin/base/AaeaddonWXRImporter.php:602
 #, php-format
 msgid "This WXR file (version %1$s) is newer than the importer (version %2$s) and may not be supported. Please consider updating."
 msgstr ""
 
-#: inc/admin/base/AaeaddonWXRImporter.php:753
+#: inc/admin/base/AaeaddonWXRImporter.php:754
 msgid "The file does not exist, please try again."
 msgstr ""
 
-#: inc/admin/base/AaeaddonWXRImporter.php:818
+#: inc/admin/base/AaeaddonWXRImporter.php:819
 msgid "Invalid author mapping"
 msgstr ""
 
-#: inc/admin/base/AaeaddonWXRImporter.php:920
+#: inc/admin/base/AaeaddonWXRImporter.php:921
 msgid "Cannot import auto-draft posts"
 msgstr ""
 
-#: inc/admin/base/AaeaddonWXRImporter.php:1092
+#: inc/admin/base/AaeaddonWXRImporter.php:1117
 msgid "fetching attachments disabled"
 msgstr ""
 
-#: inc/admin/base/AaeaddonWXRImporter.php:1308
+#: inc/admin/base/AaeaddonWXRImporter.php:1333
 msgid "Invalid file type"
 msgstr ""
 
+#: inc/admin/base/AaeaddonWXRImporter.php:2136
+msgid "Sorry, you are not allowed to upload this file type."
+msgstr ""
+
 #. Translators: %1$d is the HTTP status code, %2$s is the status message, and %3$s is the requested URL.
-#: inc/admin/base/AaeaddonWXRImporter.php:2129
+#: inc/admin/base/AaeaddonWXRImporter.php:2172
 #, php-format
 msgid "Remote server returned %1$d %2$s for %3$s"
 msgstr ""
 
-#: inc/admin/base/AaeaddonWXRImporter.php:2143
+#: inc/admin/base/AaeaddonWXRImporter.php:2186
 msgid "Zero size file downloaded"
 msgstr ""
 
 #. Translators: %s is the requested URL.
-#: inc/admin/base/AaeaddonWXRImporter.php:2160
+#: inc/admin/base/AaeaddonWXRImporter.php:2203
 #, php-format
 msgid "Remote server returned a web page instead of the file for %s (bot protection or a moved file?)"
 msgstr ""
 
 #. Translators: %s is for max_size.
-#: inc/admin/base/AaeaddonWXRImporter.php:2170
+#: inc/admin/base/AaeaddonWXRImporter.php:2213
 #, php-format
 msgid "Remote file is too large, limit is %s"
 msgstr ""
 
-#: inc/admin/base/AaeaddonWXRImporter.php:2182
+#: inc/admin/base/AaeaddonWXRImporter.php:2219
+msgid "The downloaded file is not a valid image."
+msgstr ""
+
+#: inc/admin/base/AaeaddonWXRImporter.php:2249
 msgid "Processing Posts"
 msgstr ""
 
-#: inc/admin/base/AaeaddonWXRImporter.php:2186
+#: inc/admin/base/AaeaddonWXRImporter.php:2253
 msgid "Processing Comments"
 msgstr ""
 
-#: inc/admin/base/AaeaddonWXRImporter.php:2190
+#: inc/admin/base/AaeaddonWXRImporter.php:2257
 msgid "Processing Terms"
 msgstr ""
 
 #. Translators: %d is for post_id.
-#: inc/admin/base/AaeaddonWXRImporter.php:2242
+#: inc/admin/base/AaeaddonWXRImporter.php:2309
 #, php-format
 msgid "Post %d was marked for post-processing, but none was required."
 msgstr ""
 
 #. Translators: %1$s is the post title, %2$d is the post ID.
-#: inc/admin/base/AaeaddonWXRImporter.php:2254
+#: inc/admin/base/AaeaddonWXRImporter.php:2321
 #, php-format
 msgid "Could not update \"%1$s\" (post #%2$d) with mapped data."
 msgstr ""
 
 #. Translators: %1$s is the post title, %2$d is the post ID.
-#: inc/admin/base/AaeaddonWXRImporter.php:2302
+#: inc/admin/base/AaeaddonWXRImporter.php:2369
 #, php-format
 msgid "Could not find the menu object for \"%1$s\" (post #%2$d)."
 msgstr ""
 
 #. Translators: %1$d is the post ID, %2$d is the object ID, and %3$s is the menu item type.
-#: inc/admin/base/AaeaddonWXRImporter.php:2309
+#: inc/admin/base/AaeaddonWXRImporter.php:2376
 #, php-format
 msgid "Post %1$d was imported with object \"%2$d\" of type \"%3$s\", but could not be found."
 msgstr ""
 
 #. Translators: %1$d is the comment ID.
-#: inc/admin/base/AaeaddonWXRImporter.php:2333
+#: inc/admin/base/AaeaddonWXRImporter.php:2400
 #, php-format
 msgid "Could not find the comment parent for comment #%1$d."
 msgstr ""
 
 #. Translators: %1$d is the comment ID, %2$d is the parent comment ID.
-#: inc/admin/base/AaeaddonWXRImporter.php:2339
+#: inc/admin/base/AaeaddonWXRImporter.php:2406
 #, php-format
 msgid "Comment %1$d was imported with parent %2$d, but could not be found."
 msgstr ""
 
 #. Translators: %1$d is the comment ID.
-#: inc/admin/base/AaeaddonWXRImporter.php:2354
+#: inc/admin/base/AaeaddonWXRImporter.php:2421
 #, php-format
 msgid "Could not find the author for comment #%1$d."
 msgstr ""
 
 #. Translators: %1$d is the comment ID, %2$d is the author ID.
-#: inc/admin/base/AaeaddonWXRImporter.php:2360
+#: inc/admin/base/AaeaddonWXRImporter.php:2427
 #, php-format
 msgid "Comment %1$d was imported with author %2$d, but could not be found."
 msgstr ""
 
 #. Translators: %1$d is the comment ID.
-#: inc/admin/base/AaeaddonWXRImporter.php:2378
+#: inc/admin/base/AaeaddonWXRImporter.php:2445
 #, php-format
 msgid "Could not update comment #%1$d with mapped data."
 msgstr ""
 
 #. Translators: %1$s is the faulty term ID.
-#: inc/admin/base/AaeaddonWXRImporter.php:2411
+#: inc/admin/base/AaeaddonWXRImporter.php:2478
 #, php-format
 msgid "Faulty term ID provided in terms-to-be-remapped array: %1$s."
 msgstr ""
 
-#: inc/admin/base/AaeaddonWXRImporter.php:2515
+#: inc/admin/base/AaeaddonWXRImporter.php:2582
 msgid "Starting remapping of featured images"
 msgstr ""
 
-#: inc/admin/base/AaeaddonWXRImporter.php:2653
+#: inc/admin/base/AaeaddonWXRImporter.php:2720
 msgid "Comment checking"
 msgstr ""
 
@@ -4279,60 +4328,60 @@ msgid "An error occurred while reading a file from your server! Tried reading fi
 msgstr ""
 
 #. translators: %1$s and %2$s - strong HTML tags, %3$s - HTML link to a doc page.
-#: inc/admin/base/Helpers.php:280
+#: inc/admin/base/Helpers.php:281
 #, php-format
 msgid "This WordPress page does not have %1$sdirect%2$s write file access. This plugin needs it in order to save the demo import xml file to the upload directory of your site. You can change this setting with these instructions: %3$s."
 msgstr ""
 
-#: inc/admin/base/Helpers.php:297
+#: inc/admin/base/Helpers.php:298
 msgid "An error occurred while retrieving reading/writing permissions to your server (could not retrieve WP filesystem credentials)!"
 msgstr ""
 
-#: inc/admin/base/Helpers.php:305
+#: inc/admin/base/Helpers.php:306
 msgid "Your WordPress login credentials don't allow to use WP_Filesystem!"
 msgstr ""
 
-#: inc/admin/base/Helpers.php:345
+#: inc/admin/base/Helpers.php:346
 msgid "Starter Template Import - "
 msgstr ""
 
 #. translators: %1$s - opening div and paragraph HTML tags, %2$s - closing div and paragraph HTML tags.
-#: inc/admin/base/Helpers.php:380
+#: inc/admin/base/Helpers.php:381
 msgid "Your user role isn't high enough. You don't have permission to import demo data."
 msgstr ""
 
-#: inc/admin/base/Helpers.php:423
+#: inc/admin/base/Helpers.php:424
 msgid "No file provided."
 msgstr ""
 
 #. translators: %s - the error message.
-#: inc/admin/base/Helpers.php:440
+#: inc/admin/base/Helpers.php:441
 #, php-format
 msgid "Content file was not uploaded. Error: %s"
 msgstr ""
 
-#: inc/admin/base/Helpers.php:444
-#: inc/admin/base/Helpers.php:453
+#: inc/admin/base/Helpers.php:445
+#: inc/admin/base/Helpers.php:454
 msgid "Upload files"
 msgstr ""
 
-#: inc/admin/base/Helpers.php:451
+#: inc/admin/base/Helpers.php:452
 msgid "The import files were successfully uploaded!"
 msgstr ""
 
 #. translators: %s - the max execution time.
-#: inc/admin/base/Helpers.php:470
+#: inc/admin/base/Helpers.php:471
 #, php-format
 msgid "Initial max execution time = %s"
 msgstr ""
 
 #. translators: %1$s - new line break, %2$s - the site URL, %3$s - the file path for content import, %4$s - the file path for widgets import, %5$s - the file path for widgets import, %6$s - the file path for redux import.
-#: inc/admin/base/Helpers.php:474
+#: inc/admin/base/Helpers.php:475
 #, php-format
 msgid "Files info:%1$sSite URL = %2$s%1$sData file = %3$s%1$s"
 msgstr ""
 
-#: inc/admin/base/Helpers.php:477
+#: inc/admin/base/Helpers.php:478
 msgid "not defined!"
 msgstr ""
 
@@ -4436,8 +4485,8 @@ msgstr ""
 #: inc/AtomicWidgets/Widgets/Video/Parts/class-aae-a-video-playbtn.php:100
 #: inc/AtomicWidgets/Widgets/Video/Parts/class-aae-a-video-player.php:78
 #: inc/AtomicWidgets/Widgets/VideoMask/class-aae-a-video-mask.php:127
-#: inc/class-custom-fonts-admin.php:194
-#: inc/class-custom-icon-admin.php:642
+#: inc/class-custom-fonts-admin.php:200
+#: inc/class-custom-icon-admin.php:674
 #: inc/Compat/Migration.php:451
 #: widgets/advanced-testimonial.php:330
 #: widgets/banner-posts.php:218
@@ -4489,55 +4538,55 @@ msgstr ""
 msgid "CPT Builders"
 msgstr ""
 
-#: inc/admin/dashboard.php:844
-#: inc/admin/dashboard.php:963
-#: inc/admin/dashboard.php:1051
-#: inc/admin/dashboard.php:1073
-#: inc/admin/dashboard.php:1102
-#: inc/admin/dashboard.php:1265
-#: inc/admin/dashboard.php:1329
+#: inc/admin/dashboard.php:846
+#: inc/admin/dashboard.php:965
+#: inc/admin/dashboard.php:1053
+#: inc/admin/dashboard.php:1075
+#: inc/admin/dashboard.php:1104
+#: inc/admin/dashboard.php:1267
+#: inc/admin/dashboard.php:1331
 #: inc/admin/template-importer.php:102
 #: inc/class-custom-fonts-admin.php:83
 #: inc/class-custom-fonts-admin.php:113
-#: inc/class-custom-fonts-admin.php:133
+#: inc/class-custom-fonts-admin.php:136
 #: inc/class-custom-icon-admin.php:278
-#: inc/class-custom-icon-admin.php:533
-#: inc/class-custom-icon-admin.php:586
+#: inc/class-custom-icon-admin.php:562
+#: inc/class-custom-icon-admin.php:615
 msgid "you are not allowed to do this action"
 msgstr ""
 
-#: inc/admin/dashboard.php:856
-#: inc/admin/dashboard.php:931
-#: inc/admin/dashboard.php:979
-#: inc/admin/dashboard.php:1277
+#: inc/admin/dashboard.php:858
+#: inc/admin/dashboard.php:933
+#: inc/admin/dashboard.php:981
+#: inc/admin/dashboard.php:1279
 #: inc/class-custom-icon-admin.php:298
 msgid "Invalid option name."
 msgstr ""
 
-#: inc/admin/dashboard.php:885
-#: inc/admin/dashboard.php:1312
-#: inc/admin/dashboard.php:1348
+#: inc/admin/dashboard.php:887
+#: inc/admin/dashboard.php:1314
+#: inc/admin/dashboard.php:1350
 msgid "Option name not found!"
 msgstr ""
 
-#: inc/admin/dashboard.php:907
-#: inc/admin/dashboard.php:1006
+#: inc/admin/dashboard.php:909
+#: inc/admin/dashboard.php:1008
 #: inc/admin/setup-wizard.php:77
 #: inc/ajax-handler.php:294
 #: inc/ajax-handler.php:328
 #: inc/AnimationSettings/class-animation-settings.php:2113
 #: inc/AtomicWidgets/Atomic_Admin.php:325
-#: inc/AtomicWidgets/Atomic_Admin.php:409
-#: inc/AtomicWidgets/Atomic_Admin.php:430
-#: inc/AtomicWidgets/Atomic_Admin.php:550
-#: inc/AtomicWidgets/Atomic_Admin.php:647
-#: inc/AtomicWidgets/Atomic_Admin.php:1202
-#: inc/AtomicWidgets/Atomic_Admin.php:1293
+#: inc/AtomicWidgets/Atomic_Admin.php:408
+#: inc/AtomicWidgets/Atomic_Admin.php:429
+#: inc/AtomicWidgets/Atomic_Admin.php:549
+#: inc/AtomicWidgets/Atomic_Admin.php:645
+#: inc/AtomicWidgets/Atomic_Admin.php:1200
+#: inc/AtomicWidgets/Atomic_Admin.php:1289
 #: inc/class-dynamic-tags.php:97
 msgid "Permission denied."
 msgstr ""
 
-#: inc/admin/dashboard.php:920
+#: inc/admin/dashboard.php:922
 #: inc/admin/plugin-installer.php:52
 #: inc/admin/plugin-installer.php:71
 #: inc/admin/plugin-installer.php:97
@@ -4545,64 +4594,64 @@ msgstr ""
 msgid "You are not allowed to do this action"
 msgstr ""
 
-#: inc/admin/dashboard.php:924
+#: inc/admin/dashboard.php:926
 msgid "Missing setting name."
 msgstr ""
 
-#: inc/admin/dashboard.php:1019
+#: inc/admin/dashboard.php:1021
 msgid "The Loop Grid widget is not available."
 msgstr ""
 
 #. translators: %d: number of taxonomies forgotten.
-#: inc/admin/dashboard.php:1028
+#: inc/admin/dashboard.php:1030
 #, php-format
 msgid "Forgot %d unused taxonomy."
 msgid_plural "Forgot %d unused taxonomies."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/admin/dashboard.php:1030
+#: inc/admin/dashboard.php:1032
 msgid "Nothing to forget — every remembered taxonomy is either registered or still used by a page."
 msgstr ""
 
 #. translators: %d: number of taxonomies kept because pages still use them.
-#: inc/admin/dashboard.php:1035
+#: inc/admin/dashboard.php:1037
 #, php-format
 msgid "%d was kept because a page still filters by it."
 msgid_plural "%d were kept because pages still filter by them."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/admin/dashboard.php:1113
+#: inc/admin/dashboard.php:1115
 msgid "Please provide your name, a valid email address, and a feature description."
 msgstr ""
 
-#: inc/admin/dashboard.php:1127
+#: inc/admin/dashboard.php:1129
 msgid "You have just sent a request. Please wait a moment before sending another."
 msgstr ""
 
-#: inc/admin/dashboard.php:1152
+#: inc/admin/dashboard.php:1154
 msgid "Could not reach the feature request service. Please try again later."
 msgstr ""
 
-#: inc/admin/dashboard.php:1168
+#: inc/admin/dashboard.php:1170
 #: src/modules/dashboard/components/dashboard/RequestFeatureForm.jsx:63
 #: src/modules/dashboard/components/dashboard/RequestFeatureForm.jsx:72
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-#: inc/admin/dashboard.php:1192
+#: inc/admin/dashboard.php:1194
 msgid "The service accepted the request but did not confirm it was saved. Nothing has been stored — please try again or contact support."
 msgstr ""
 
 #. translators: %d: stored feature request id.
-#: inc/admin/dashboard.php:1207
+#: inc/admin/dashboard.php:1209
 #, php-format
 msgid "You have already sent this request — it is on file as #%d."
 msgstr ""
 
 #. translators: %d: stored feature request id.
-#: inc/admin/dashboard.php:1216
+#: inc/admin/dashboard.php:1218
 #, php-format
 msgid "Thanks! Your feature request has been saved as #%d."
 msgstr ""
@@ -4701,60 +4750,60 @@ msgstr ""
 msgid "Setup"
 msgstr ""
 
-#: inc/admin/st-init.php:392
+#: inc/admin/st-init.php:397
 msgid "Downloaded files"
 msgstr ""
 
-#: inc/admin/st-init.php:398
+#: inc/admin/st-init.php:403
 msgid "No import files specified!"
 msgstr ""
 
 #. translators: %d: number of media files that could not be downloaded
-#: inc/admin/st-init.php:513
+#: inc/admin/st-init.php:518
 #, php-format
 msgid "Content imported; %d media file could not be downloaded (see the notice on your dashboard)."
 msgid_plural "Content imported; %d media files could not be downloaded (see the notice on your dashboard)."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/admin/st-init.php:516
+#: inc/admin/st-init.php:521
 msgid "Congrats, your demo has been imported."
 msgstr ""
 
-#: inc/admin/st-init.php:530
+#: inc/admin/st-init.php:535
 msgid "No page was imported: the content file held nothing this site could import."
 msgstr ""
 
 #. translators: %d: number of files
-#: inc/admin/st-init.php:814
+#: inc/admin/st-init.php:819
 #, php-format
 msgid "Animation Addons: %d file of the imported template could not be copied to your media library. A page that uses it may show the copy on the demo server for now, or nothing in its place."
 msgid_plural "Animation Addons: %d files of the imported template could not be copied to your media library. Pages that use them may show the copies on the demo server for now, or nothing in their place."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/admin/st-init.php:826
+#: inc/admin/st-init.php:831
 msgid "This site blocks outgoing HTTP requests (WP_HTTP_BLOCK_EXTERNAL). Add the demo host to WP_ACCESSIBLE_HOSTS in wp-config.php and import again."
 msgstr ""
 
-#: inc/admin/st-init.php:827
+#: inc/admin/st-init.php:832
 msgid "A file name in the template has no extension (such as .svg or .png), so WordPress does not accept it. Importing again will not help: save the file from the address below with its extension, upload it and choose it on the page."
 msgstr ""
 
-#: inc/admin/st-init.php:828
+#: inc/admin/st-init.php:833
 msgid "This site does not accept uploads of a file type the template uses. Importing again will not help until that type is allowed; or upload the file in another format and choose it on the page."
 msgstr ""
 
-#: inc/admin/st-init.php:829
+#: inc/admin/st-init.php:834
 msgid "Check that the demo host is reachable from this server, then import the template again: files already in your media library are kept, the missing ones are retried."
 msgstr ""
 
-#: inc/admin/st-init.php:844
+#: inc/admin/st-init.php:849
 msgid "Show the files"
 msgstr ""
 
 #: inc/admin/template-importer.php:54
-#: inc/class-custom-icon-admin.php:316
+#: inc/class-custom-icon-admin.php:320
 msgid "You are not allowed to do this action."
 msgstr ""
 
@@ -4848,50 +4897,24 @@ msgstr ""
 msgid "Checking Setup requirement"
 msgstr ""
 
-#: inc/admin/template-importer.php:687
+#: inc/admin/template-importer.php:682
 msgid "Kit Settings Update"
 msgstr ""
 
-#: inc/admin/template-importer.php:694
+#: inc/admin/template-importer.php:727
 msgid "Template Required"
 msgstr ""
 
-#: inc/admin/template-importer.php:718
+#: inc/admin/template-importer.php:751
 msgid "Failed to validate file from remote URL."
 msgstr ""
 
-#: inc/admin/template-importer.php:725
+#: inc/admin/template-importer.php:758
 msgid "Invalid file arguments. Please check the URL."
 msgstr ""
 
-#: inc/admin/template-importer.php:732
+#: inc/admin/template-importer.php:765
 msgid "The downloadable file is empty."
-msgstr ""
-
-#: inc/admin/template-importer.php:744
-msgid "Remote URL is required."
-msgstr ""
-
-#: inc/admin/template-importer.php:751
-msgid "Failed to fetch XML from remote URL."
-msgstr ""
-
-#: inc/admin/template-importer.php:757
-#: inc/admin/template-importer.php:758
-msgid "The remote XML file is empty."
-msgstr ""
-
-#: inc/admin/template-importer.php:775
-#: inc/admin/template-importer.php:776
-msgid "Failed to save the XML file."
-msgstr ""
-
-#: inc/admin/template-importer.php:778
-msgid "File downloaded and saved successfully"
-msgstr ""
-
-#: inc/admin/template-importer.php:779
-msgid "File downloaded and saved successfully at "
 msgstr ""
 
 #: inc/ajax-handler.php:226
@@ -5430,15 +5453,15 @@ msgstr ""
 
 #. translators: %d: post ID.
 #: inc/AnimationSettings/class-animation-settings.php:2163
-#: inc/AtomicWidgets/Atomic_Admin.php:531
+#: inc/AtomicWidgets/Atomic_Admin.php:530
 #, php-format
 msgid "(no title) #%d"
 msgstr ""
 
 #: inc/AnimationSettings/class-animation-settings.php:2195
-#: inc/AtomicWidgets/Atomic_Admin.php:336
-#: inc/AtomicWidgets/Atomic_Admin.php:561
-#: inc/AtomicWidgets/Atomic_Admin.php:1224
+#: inc/AtomicWidgets/Atomic_Admin.php:335
+#: inc/AtomicWidgets/Atomic_Admin.php:559
+#: inc/AtomicWidgets/Atomic_Admin.php:1220
 msgid "Invalid data."
 msgstr ""
 
@@ -5566,64 +5589,64 @@ msgid "Tilt"
 msgstr ""
 
 #: inc/AtomicWidgets/Atomic_Admin.php:329
-#: inc/AtomicWidgets/Atomic_Admin.php:554
+#: inc/AtomicWidgets/Atomic_Admin.php:553
 msgid "Missing fields."
 msgstr ""
 
-#: inc/AtomicWidgets/Atomic_Admin.php:436
+#: inc/AtomicWidgets/Atomic_Admin.php:435
 msgid "No menu slug provided."
 msgstr ""
 
-#: inc/AtomicWidgets/Atomic_Admin.php:461
-#: inc/AtomicWidgets/Atomic_Admin.php:498
-#: inc/AtomicWidgets/Atomic_Admin.php:1477
-#: inc/AtomicWidgets/Atomic_Admin.php:1592
-#: inc/AtomicWidgets/Atomic_Admin.php:1661
-#: inc/AtomicWidgets/Atomic_Admin.php:1763
+#: inc/AtomicWidgets/Atomic_Admin.php:460
+#: inc/AtomicWidgets/Atomic_Admin.php:497
+#: inc/AtomicWidgets/Atomic_Admin.php:1473
+#: inc/AtomicWidgets/Atomic_Admin.php:1588
+#: inc/AtomicWidgets/Atomic_Admin.php:1657
+#: inc/AtomicWidgets/Atomic_Admin.php:1759
 msgid "Access denied."
 msgstr ""
 
-#: inc/AtomicWidgets/Atomic_Admin.php:1208
+#: inc/AtomicWidgets/Atomic_Admin.php:1206
 msgid "Invalid state."
 msgstr ""
 
-#: inc/AtomicWidgets/Atomic_Admin.php:1299
+#: inc/AtomicWidgets/Atomic_Admin.php:1295
 msgid "Invalid decision."
 msgstr ""
 
-#: inc/AtomicWidgets/Atomic_Admin.php:1315
+#: inc/AtomicWidgets/Atomic_Admin.php:1311
 msgid "There is nothing left to undo."
 msgstr ""
 
-#: inc/AtomicWidgets/Atomic_Admin.php:1527
+#: inc/AtomicWidgets/Atomic_Admin.php:1523
 msgid "Invalid taxonomy."
 msgstr ""
 
-#: inc/AtomicWidgets/Atomic_Admin.php:1666
+#: inc/AtomicWidgets/Atomic_Admin.php:1662
 msgid "Invalid sample post."
 msgstr ""
 
-#: inc/AtomicWidgets/Atomic_Admin.php:1758
+#: inc/AtomicWidgets/Atomic_Admin.php:1754
 msgid "Missing post_id or grid_id."
 msgstr ""
 
-#: inc/AtomicWidgets/Atomic_Admin.php:1780
+#: inc/AtomicWidgets/Atomic_Admin.php:1776
 msgid "Document not found."
 msgstr ""
 
-#: inc/AtomicWidgets/Atomic_Admin.php:1811
+#: inc/AtomicWidgets/Atomic_Admin.php:1807
 msgid "Loop grid not found."
 msgstr ""
 
-#: inc/AtomicWidgets/Atomic_Admin.php:1832
+#: inc/AtomicWidgets/Atomic_Admin.php:1828
 msgid "Loop item not found."
 msgstr ""
 
-#: inc/AtomicWidgets/Atomic_Admin.php:1858
+#: inc/AtomicWidgets/Atomic_Admin.php:1854
 msgid "Invalid path."
 msgstr ""
 
-#: inc/AtomicWidgets/Atomic_Admin.php:1924
+#: inc/AtomicWidgets/Atomic_Admin.php:1920
 msgid "Invalid filters payload."
 msgstr ""
 
@@ -6482,7 +6505,7 @@ msgstr ""
 #: widgets/testimonial2.php:387
 #: widgets/testimonial3.php:181
 #: widgets/testimonial3.php:396
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1277
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1278
 #: src/modules/dashboard/components/dashboard/RequestFeatureForm.jsx:92
 #: src/modules/dashboard/pages/AiConfiguration.jsx:150
 #: src/modules/dashboard/pages/AiConfiguration.jsx:167
@@ -6724,7 +6747,7 @@ msgstr ""
 #: widgets/mailchimp/mailchimp.php:556
 #: widgets/mailchimp/mailchimp.php:557
 #: widgets/mailchimp/mailchimp.php:567
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:906
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:907
 msgid "Email"
 msgstr ""
 
@@ -6774,7 +6797,7 @@ msgid "Last name"
 msgstr ""
 
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-input.php:130
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1270
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1271
 msgid "Username"
 msgstr ""
 
@@ -7259,12 +7282,12 @@ msgid "How long the fields stay visible before hiding. 0 hides them immediately.
 msgstr ""
 
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form.php:249
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:876
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:877
 msgid "Actions After Submit"
 msgstr ""
 
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form.php:255
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:823
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:824
 msgid "Manage Actions"
 msgstr ""
 
@@ -9224,15 +9247,15 @@ msgstr ""
 msgid "Update the icon for this category."
 msgstr ""
 
-#: inc/category-fields.php:233
+#: inc/category-fields.php:242
 msgid "Choose image"
 msgstr ""
 
-#: inc/category-fields.php:234
+#: inc/category-fields.php:243
 msgid "Use this image"
 msgstr ""
 
-#: inc/category-fields.php:235
+#: inc/category-fields.php:244
 #: src/modules/dashboard/components/animation-settings/ConditionsField.jsx:105
 #: src/modules/dashboard/components/animation-settings/ConditionsField.jsx:258
 msgid "Remove"
@@ -9268,15 +9291,20 @@ msgstr ""
 msgid "Use %1$scustom CSS%3$s to style your content or add %2$sthe \"selector\" prefix%3$s to target specific elements."
 msgstr ""
 
-#: inc/class-custom-fonts-admin.php:126
-#: inc/class-custom-fonts-admin.php:148
-#: inc/class-custom-icon-admin.php:606
+#: inc/class-custom-fonts-admin.php:125
+#: inc/class-custom-fonts-admin.php:150
+msgid "Invalid font."
+msgstr ""
+
+#: inc/class-custom-fonts-admin.php:129
+#: inc/class-custom-fonts-admin.php:154
+#: inc/class-custom-icon-admin.php:638
 #: src/modules/dashboard/pages/Submissions.jsx:835
 msgid "Updated"
 msgstr ""
 
-#: inc/class-custom-fonts-admin.php:185
-#: inc/class-custom-fonts-admin.php:215
+#: inc/class-custom-fonts-admin.php:191
+#: inc/class-custom-fonts-admin.php:221
 #: src/modules/dashboard/components/dashboard/QuickAccess.jsx:33
 msgid "Custom Fonts"
 msgstr ""
@@ -9414,78 +9442,82 @@ msgid "Active"
 msgstr ""
 
 #: inc/class-custom-icon-admin.php:302
-msgid "Update Settings"
-msgstr ""
-
-#: inc/class-custom-icon-admin.php:324
-msgid "Missing process ID."
-msgstr ""
-
-#: inc/class-custom-icon-admin.php:331
-msgid "No file uploaded."
-msgstr ""
-
-#: inc/class-custom-icon-admin.php:336
-msgid "Upload error."
-msgstr ""
-
-#: inc/class-custom-icon-admin.php:361
-msgid "Upload failed or invalid file type (zip required)."
-msgstr ""
-
-#: inc/class-custom-icon-admin.php:377
-msgid "Failed to create target directory."
-msgstr ""
-
-#: inc/class-custom-icon-admin.php:387
-msgid "Filesystem credentials required."
-msgstr ""
-
-#: inc/class-custom-icon-admin.php:395
-msgid "Could not initialize WordPress filesystem."
-msgstr ""
-
-#: inc/class-custom-icon-admin.php:408
-msgid "Failed to create a temporary directory."
-msgstr ""
-
-#: inc/class-custom-icon-admin.php:429
-msgid "Failed to unzip the file."
-msgstr ""
-
-#: inc/class-custom-icon-admin.php:438
-msgid "Icons processed successfully."
-msgstr ""
-
-#: inc/class-custom-icon-admin.php:474
-msgid "Unsupported Icon File"
-msgstr ""
-
-#: inc/class-custom-icon-admin.php:513
-msgid "Failed to create file."
-msgstr ""
-
-#: inc/class-custom-icon-admin.php:525
-msgid "File has been Created Successfully."
-msgstr ""
-
-#: inc/class-custom-icon-admin.php:544
+#: inc/class-custom-icon-admin.php:335
+#: inc/class-custom-icon-admin.php:573
+#: inc/class-custom-icon-admin.php:627
 msgid "Invalid icon pack."
 msgstr ""
 
-#: inc/class-custom-icon-admin.php:572
+#: inc/class-custom-icon-admin.php:306
+msgid "Update Settings"
+msgstr ""
+
+#: inc/class-custom-icon-admin.php:328
+msgid "Missing process ID."
+msgstr ""
+
+#: inc/class-custom-icon-admin.php:341
+msgid "No file uploaded."
+msgstr ""
+
+#: inc/class-custom-icon-admin.php:346
+msgid "Upload error."
+msgstr ""
+
+#: inc/class-custom-icon-admin.php:371
+msgid "Upload failed or invalid file type (zip required)."
+msgstr ""
+
+#: inc/class-custom-icon-admin.php:387
+msgid "Failed to create target directory."
+msgstr ""
+
+#: inc/class-custom-icon-admin.php:397
+msgid "Filesystem credentials required."
+msgstr ""
+
+#: inc/class-custom-icon-admin.php:405
+msgid "Could not initialize WordPress filesystem."
+msgstr ""
+
+#: inc/class-custom-icon-admin.php:418
+msgid "Failed to create a temporary directory."
+msgstr ""
+
+#: inc/class-custom-icon-admin.php:439
+msgid "Failed to unzip the file."
+msgstr ""
+
+#: inc/class-custom-icon-admin.php:448
+msgid "Icons processed successfully."
+msgstr ""
+
+#: inc/class-custom-icon-admin.php:484
+#: inc/class-custom-icon-admin.php:514
+msgid "Unsupported Icon File"
+msgstr ""
+
+#: inc/class-custom-icon-admin.php:542
+msgid "Failed to create file."
+msgstr ""
+
+#: inc/class-custom-icon-admin.php:554
+msgid "File has been Created Successfully."
+msgstr ""
+
+#: inc/class-custom-icon-admin.php:601
 msgid "Directory deleted successfully."
 msgstr ""
 
-#: inc/class-custom-icon-admin.php:574
+#: inc/class-custom-icon-admin.php:603
 msgid "Failed to delete the directory."
 msgstr ""
 
-#: inc/class-custom-icon-admin.php:577
+#: inc/class-custom-icon-admin.php:606
 msgid "Directory does not exist."
 msgstr ""
 
-#: inc/class-custom-icon-admin.php:668
+#: inc/class-custom-icon-admin.php:700
 #: src/modules/dashboard/components/dashboard/QuickAccess.jsx:46
 msgid "Custom Icons"
 msgstr ""
@@ -10281,72 +10313,72 @@ msgstr ""
 msgid "That file is not an Animation Addons backup."
 msgstr ""
 
-#: inc/Compat/Migration.php:635
+#: inc/Compat/Migration.php:648
 msgid "You are not allowed to do that."
 msgstr ""
 
-#: inc/Compat/Migration.php:674
+#: inc/Compat/Migration.php:687
 msgid "The backup file is too large or unreadable."
 msgstr ""
 
-#: inc/Compat/Migration.php:726
+#: inc/Compat/Migration.php:739
 msgid "Animation Addons moved its settings to new storage names."
 msgstr ""
 
-#: inc/Compat/Migration.php:728
+#: inc/Compat/Migration.php:741
 msgid "Your site is working normally. One step needs your attention on the Migration screen."
 msgstr ""
 
-#: inc/Compat/Migration.php:729
+#: inc/Compat/Migration.php:742
 msgid "Your site is working normally. Nothing is copied until you start the migration; your current data is never changed or deleted."
 msgstr ""
 
-#: inc/Compat/Migration.php:731
-#: inc/Compat/Migration.php:795
+#: inc/Compat/Migration.php:744
+#: inc/Compat/Migration.php:808
 #: src/modules/dashboard/components/shared/MigrationPendingNotice.jsx:59
 msgid "Open migration"
 msgstr ""
 
-#: inc/Compat/Migration.php:733
+#: inc/Compat/Migration.php:746
 msgid "Remind me tomorrow"
 msgstr ""
 
 #. translators: 1: installed Pro version, 2: required Pro version
-#: inc/Compat/Migration.php:751
+#: inc/Compat/Migration.php:764
 #, php-format
 msgid "Animation Addons Pro %1$s is older than this version of Animation Addons expects (%2$s)."
 msgstr ""
 
-#: inc/Compat/Migration.php:756
+#: inc/Compat/Migration.php:769
 msgid "Your site works, but Pro is running through a compatibility layer. Update Pro to finish the move."
 msgstr ""
 
-#: inc/Compat/Migration.php:757
+#: inc/Compat/Migration.php:770
 msgid "Your site works, but Pro is running through a compatibility layer. Activate your Pro licence to receive the update."
 msgstr ""
 
-#: inc/Compat/Migration.php:759
+#: inc/Compat/Migration.php:772
 msgid "Update now"
 msgstr ""
 
-#: inc/Compat/Migration.php:759
+#: inc/Compat/Migration.php:772
 msgid "Open licence settings"
 msgstr ""
 
-#: inc/Compat/Migration.php:761
+#: inc/Compat/Migration.php:774
 msgid "Remind me in a week"
 msgstr ""
 
-#: inc/Compat/Migration.php:792
+#: inc/Compat/Migration.php:805
 msgid "Animation Addons: the storage-name migration needs your attention."
 msgstr ""
 
-#: inc/Compat/Migration.php:793
+#: inc/Compat/Migration.php:806
 msgid "Animation Addons: settings are ready to move to new storage names. Nothing changes until you start it."
 msgstr ""
 
 #. translators: %d: number of sites
-#: inc/Compat/Migration.php:824
+#: inc/Compat/Migration.php:837
 #, php-format
 msgid "Animation Addons: %d site still has its storage-name migration pending. It runs per site -- open that site's Animation Addons &rsaquo; Migration screen."
 msgid_plural "Animation Addons: %d sites still have their storage-name migration pending. It runs per site -- open each site's Animation Addons &rsaquo; Migration screen."
@@ -10867,7 +10899,7 @@ msgid "Submitted on"
 msgstr ""
 
 #: inc/Forms/Actions/Auto_Reply.php:48
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1034
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1035
 msgid "Thanks — we received your message"
 msgstr ""
 
@@ -10902,44 +10934,44 @@ msgstr ""
 msgid "Only failed jobs can be retried."
 msgstr ""
 
-#: inc/Forms/Admin_Rest.php:899
+#: inc/Forms/Admin_Rest.php:903
 msgid "Unknown integration."
 msgstr ""
 
-#: inc/Forms/Admin_Rest.php:909
+#: inc/Forms/Admin_Rest.php:913
 msgid "Disconnected."
 msgstr ""
 
-#: inc/Forms/Admin_Rest.php:921
-#: inc/Forms/Admin_Rest.php:965
+#: inc/Forms/Admin_Rest.php:925
+#: inc/Forms/Admin_Rest.php:969
 msgid "This integration comes with the separate Animation Addons Pro plugin."
 msgstr ""
 
-#: inc/Forms/Admin_Rest.php:932
+#: inc/Forms/Admin_Rest.php:936
 msgid "Could not verify the API key."
 msgstr ""
 
-#: inc/Forms/Admin_Rest.php:946
+#: inc/Forms/Admin_Rest.php:950
 msgid "Connected."
 msgstr ""
 
-#: inc/Forms/Admin_Rest.php:976
+#: inc/Forms/Admin_Rest.php:980
 msgid "Connect the integration first."
 msgstr ""
 
-#: inc/Forms/Admin_Rest.php:1007
+#: inc/Forms/Admin_Rest.php:1011
 msgid "Create a reCAPTCHA v3 site in the Google admin console, then paste both keys here."
 msgstr ""
 
-#: inc/Forms/Admin_Rest.php:1031
+#: inc/Forms/Admin_Rest.php:1035
 msgid "Saved."
 msgstr ""
 
-#: inc/Forms/Admin_Rest.php:1032
+#: inc/Forms/Admin_Rest.php:1036
 msgid "Cleared."
 msgstr ""
 
-#: inc/Forms/Admin_Rest.php:1045
+#: inc/Forms/Admin_Rest.php:1049
 msgid "Not allowed."
 msgstr ""
 
@@ -10966,8 +10998,8 @@ msgid "We could not submit the form. Please try again."
 msgstr ""
 
 #: inc/Forms/Assets.php:107
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1014
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1190
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1015
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1191
 msgid "Sending…"
 msgstr ""
 
@@ -11984,7 +12016,7 @@ msgstr ""
 
 #: inc/Forms/Rest.php:181
 #: inc/Forms/Rest.php:214
-#: inc/Forms/Uploads.php:114
+#: inc/Forms/Uploads.php:115
 msgid "Form not found."
 msgstr ""
 
@@ -12004,40 +12036,40 @@ msgstr ""
 msgid "We could not submit the form. Please reload the page and try again."
 msgstr ""
 
-#: inc/Forms/Uploads.php:122
+#: inc/Forms/Uploads.php:123
 msgid "We could not upload the file. Please reload the page and try again."
 msgstr ""
 
-#: inc/Forms/Uploads.php:128
+#: inc/Forms/Uploads.php:129
 msgid "Too many uploads. Please wait a moment and try again."
 msgstr ""
 
-#: inc/Forms/Uploads.php:137
+#: inc/Forms/Uploads.php:138
 msgid "This form does not accept file uploads for that field."
 msgstr ""
 
-#: inc/Forms/Uploads.php:144
+#: inc/Forms/Uploads.php:145
 msgid "No file was received."
 msgstr ""
 
 #. translators: %s: size limit in megabytes
-#: inc/Forms/Uploads.php:156
+#: inc/Forms/Uploads.php:157
 #, php-format
 msgid "File is too large. Maximum size is %s MB."
 msgstr ""
 
-#: inc/Forms/Uploads.php:166
-#: inc/Forms/Uploads.php:173
+#: inc/Forms/Uploads.php:167
+#: inc/Forms/Uploads.php:174
 msgid "This file type is not allowed."
 msgstr ""
 
-#: inc/Forms/Uploads.php:179
-#: inc/Forms/Uploads.php:210
-#: inc/Forms/Uploads.php:240
+#: inc/Forms/Uploads.php:180
+#: inc/Forms/Uploads.php:211
+#: inc/Forms/Uploads.php:241
 msgid "We could not store the file. Please try again."
 msgstr ""
 
-#: inc/Forms/Uploads.php:278
+#: inc/Forms/Uploads.php:279
 msgid "File not found."
 msgstr ""
 
@@ -12073,37 +12105,37 @@ msgstr ""
 msgid "Please choose a date on or before %s."
 msgstr ""
 
-#: inc/helper.php:572
+#: inc/helper.php:619
 msgid "b"
 msgstr ""
 
-#: inc/helper.php:574
+#: inc/helper.php:621
 msgid "m"
 msgstr ""
 
-#: inc/helper.php:576
+#: inc/helper.php:623
 msgid "k"
 msgstr ""
 
-#: inc/helper.php:635
+#: inc/helper.php:682
 #: widgets/one-page-nav.php:71
 #: widgets/one-page-nav.php:114
 msgid "Home"
 msgstr ""
 
-#: inc/helper.php:769
+#: inc/helper.php:816
 msgid "Author: "
 msgstr ""
 
-#: inc/helper.php:771
+#: inc/helper.php:818
 msgid "Archives"
 msgstr ""
 
-#: inc/helper.php:774
+#: inc/helper.php:821
 msgid "Search Results for: "
 msgstr ""
 
-#: inc/helper.php:776
+#: inc/helper.php:823
 msgid "404 - Page not found"
 msgstr ""
 
@@ -12231,15 +12263,19 @@ msgstr ""
 msgid "Loading templates from our servers is not allowed on this site yet. An administrator can allow it on the Starter Templates screen."
 msgstr ""
 
-#: inc/Safe_Zip.php:85
+#: inc/Safe_Zip.php:82
+msgid "The ZIP file contains a link to another file."
+msgstr ""
+
+#: inc/Safe_Zip.php:99
 msgid "The ZIP file contains an unsafe file path."
 msgstr ""
 
-#: inc/Safe_Zip.php:96
+#: inc/Safe_Zip.php:110
 msgid "The ZIP file contains no usable files."
 msgstr ""
 
-#: inc/Safe_Zip.php:180
+#: inc/Safe_Zip.php:204
 msgid "The ZIP file could not be read."
 msgstr ""
 
@@ -15407,7 +15443,7 @@ msgid "Offset Top"
 msgstr ""
 
 #: widgets/countdown.php:537
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:541
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:542
 msgid "General"
 msgstr ""
 
@@ -17091,7 +17127,7 @@ msgstr ""
 #: src/modules/dashboard/components/extentions/settings/ModuleSettings.jsx:235
 #: src/modules/dashboard/components/widgets/settings/MailchimpSettings.jsx:132
 #: src/modules/dashboard/components/widgets/settings/WeatherSettings.jsx:331
-#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:321
+#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:334
 msgid "Save"
 msgstr ""
 
@@ -18498,295 +18534,295 @@ msgstr ""
 msgid "Help"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:526
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:527
 msgid "Insert smart tag"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:537
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:538
 msgid "Form fields"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:548
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:549
 msgid "A field's tag comes from its Name attribute — or its ID (select the field → Settings → ID)."
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:773
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:774
 msgid "Could not save — element not found."
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:840
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:841
 #: src/modules/dashboard/components/extentions/ExtensionTopBar.jsx:104
 #: src/modules/dashboard/components/widgets/WidgetTopBar.jsx:127
 msgid "Pro"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:887
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:888
 #: src/modules/atomic/element-controls/FormConditionsControl.jsx:321
 msgid "AAE Form Builder"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:907
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1023
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:908
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1024
 msgid "Auto Reply"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:910
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:911
 #: src/modules/dashboard/components/integrations/IntegrationTopBar.jsx:47
 #: src/modules/dashboard/pages/Submissions.jsx:1454
 msgid "Integrations"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:912
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1173
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:913
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1174
 msgid "Webhook"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:913
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1199
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:914
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1200
 msgid "Redirect"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:915
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:916
 msgid "Create User"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:961
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:962
 msgid "Admin Email"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:962
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:963
 msgid "Notify the site owner about each submission"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:967
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:968
 msgid "To"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:969
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:970
 msgid "Site admin email (default)"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:973
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:974
 msgid "Cc"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:978
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:979
 msgid "Bcc"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:983
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:984
 msgid "Reply-To"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:985
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:986
 msgid "Visitor's email field (default)"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:989
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1032
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:990
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1033
 msgid "Subject"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:996
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1039
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:997
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1040
 msgid "Body"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1005
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1006
 msgid "Attach uploaded files (up to 20 MB total)"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1014
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1015
 msgid "Send Test Email"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1024
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1025
 msgid "Send the visitor an instant acknowledgment email"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1029
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1030
 msgid "Sent to the first email field of the submission. Skipped when the form has no email field."
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1041
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1042
 msgid "Hi, thanks for reaching out to {{site.title}}…"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1048
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1049
 msgid "Include a copy of the submitted values"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1063
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1064
 msgid "Integration Enable"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1064
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1065
 msgid "Add each submitter as a contact in your list"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1070
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1073
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1071
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1074
 msgid "Service"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1089
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1090
 msgid "Checking connection…"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1096
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1097
 msgid "Not connected. Add the API key in "
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1097
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1098
 msgid "Form Submissions → Integrations"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1098
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1099
 msgid ", then reopen this dialog."
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1108
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1109
 #, js-format
 msgid "Connected to %s"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1113
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1116
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1114
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1117
 msgid "Contact list"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1122
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1123
 #: src/modules/dashboard/pages/AiConfiguration.jsx:665
 #: src/modules/dashboard/pages/Migration.jsx:169
 msgid "Loading…"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1122
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1123
 msgid "Select a list…"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1134
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1135
 msgid "Field mapping"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1150
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1151
 msgid "— None —"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1162
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1163
 msgid "Email is required. If left unmapped, the form's first email field is used."
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1174
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1175
 msgid "POST every submission as JSON to a URL (n8n / Zapier / Make)"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1179
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1180
 msgid "Webhook URL"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1190
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1191
 msgid "Send Test Webhook"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1200
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1201
 msgid "Send the visitor to a page after a successful submit"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1205
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1206
 msgid "Redirect URL"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1211
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1212
 msgid "Runs immediately after the submission is saved — it never waits for email/webhook delivery."
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1242
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1243
 msgid "Create WordPress User"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1243
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1244
 msgid "Turn a signup submission into a real user account"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1250
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1251
 msgid "This form can create users:"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1251
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1252
 msgid "Add the missing fields to enable this:"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1256
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1257
 msgid "Email field"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1258
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1259
 #, js-format
 msgid "using “%s”"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1259
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1260
 msgid "name a field email, user_email or mail"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1263
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1264
 msgid "Password field"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1265
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1266
 msgid "found"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1266
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1267
 msgid "add the Password (AAE) widget"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1272
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1280
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1273
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1281
 #, js-format
 msgid "from “%s”"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1273
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1274
 msgid "auto-generated from the email (add user_name to choose it)"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1282
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1283
 #, js-format
 msgid "split from “%s”"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1283
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1284
 msgid "optional — add fname / lname (or name)"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1289
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1291
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1290
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1292
 msgid "Role"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1295
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1296
 msgid "Subscriber"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1296
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1297
 msgid "Customer"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1302
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1303
 msgid "Email the admin and the new user"
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1312
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1313
 msgid "The password is used to create the account and is never stored, emailed or sent to webhooks. An email that already has an account is skipped — an existing user is never modified."
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1320
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1321
 msgid "Use the { } button on Subject and Body fields to insert this form's smart tags."
 msgstr ""
 
-#: src/modules/atomic/element-controls/FormActionsControl.jsx:1340
+#: src/modules/atomic/element-controls/FormActionsControl.jsx:1341
 msgid "Save Actions"
 msgstr ""
 
@@ -20052,13 +20088,13 @@ msgstr ""
 
 #: src/modules/dashboard/components/widgets/settings/MailchimpSettings.jsx:106
 #: src/modules/dashboard/components/widgets/settings/WeatherSettings.jsx:240
-#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:237
+#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:250
 msgid "API Key"
 msgstr ""
 
 #: src/modules/dashboard/components/widgets/settings/MailchimpSettings.jsx:109
 #: src/modules/dashboard/components/widgets/settings/WeatherSettings.jsx:243
-#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:240
+#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:253
 msgid "Enter your API key"
 msgstr ""
 
@@ -20094,7 +20130,7 @@ msgid "Add credentials to your Weather"
 msgstr ""
 
 #: src/modules/dashboard/components/widgets/settings/WeatherSettings.jsx:256
-#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:253
+#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:266
 msgid "This key will be validated."
 msgstr ""
 
@@ -20130,35 +20166,35 @@ msgstr ""
 msgid "Select the unit of measurement for temperature."
 msgstr ""
 
-#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:223
+#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:236
 msgid "Youtube Video"
 msgstr ""
 
-#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:225
+#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:238
 msgid "Add credentials to your Youtube video"
 msgstr ""
 
-#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:264
+#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:277
 msgid "User Name"
 msgstr ""
 
-#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:266
+#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:279
 msgid "Enter your username"
 msgstr ""
 
-#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:269
+#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:282
 msgid "Add your Youtube username to get videos from your channel."
 msgstr ""
 
-#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:280
+#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:293
 msgid "Playlist Id"
 msgstr ""
 
-#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:285
+#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:298
 msgid "Enter your playlist id"
 msgstr ""
 
-#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:300
+#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:313
 msgid "Add your Youtube playlist id to get videos from your playlist."
 msgstr ""
 
@@ -21181,7 +21217,7 @@ msgid "Nginx detected — protect the uploads folder"
 msgstr ""
 
 #: src/modules/dashboard/pages/Submissions.jsx:926
-msgid "Form file uploads live under wp-content/uploads/aae-forms/. The bundled .htaccess blocks direct downloads on Apache, but nginx ignores .htaccess — add this to your server config (then reload nginx):"
+msgid "Form file uploads live in the aae-forms folder of your uploads folder. The bundled .htaccess blocks direct downloads on Apache, but nginx ignores .htaccess — add this to your server config (then reload nginx):"
 msgstr ""
 
 #: src/modules/dashboard/pages/Submissions.jsx:941

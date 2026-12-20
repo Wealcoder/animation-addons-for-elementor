@@ -66,10 +66,8 @@ final class Kses {
 		// `transform-style`). Hooked around the one wp_kses() and removed
 		// after, so no other kses call on the site is widened.
 		add_filter( 'safe_style_css', array( __CLASS__, 'safe_style_css' ) );
-		add_filter( 'wp_kses_uri_attributes', array( __CLASS__, 'uri_attributes' ) );
-		$html = wp_kses( $html, self::allowed_html() );
+		$html = self::filter( $html, self::allowed_html() );
 		remove_filter( 'safe_style_css', array( __CLASS__, 'safe_style_css' ) );
-		remove_filter( 'wp_kses_uri_attributes', array( __CLASS__, 'uri_attributes' ) );
 
 		if ( $blocks ) {
 			$html = preg_replace_callback(
@@ -99,8 +97,8 @@ final class Kses {
 	 * escaping rather than as a helper it has to take on trust.
 	 *
 	 * Segments are split at element boundaries only (a whole `<style>` or
-	 * `<script>` element is lifted), and kses keeps no state across tags, so
-	 * kses of the parts equals kses of the whole.
+	 * `<script>` element is lifted). An SVG that holds a `<style>` is split in
+	 * two halves that way; begin_filter() sees to it that neither is cut off.
 	 *
 	 * @param string $html Rendered markup.
 	 * @return void
@@ -120,11 +118,20 @@ final class Kses {
 		}
 
 		add_filter( 'safe_style_css', array( __CLASS__, 'safe_style_css' ) );
-		add_filter( 'wp_kses_uri_attributes', array( __CLASS__, 'uri_attributes' ) );
 		foreach ( $parts as $i => $part ) {
 			if ( 0 === $i % 2 ) {
 				if ( '' !== $part ) {
+					$images = array();
+					$part   = self::begin_filter( $part, self::allowed_html(), $images );
+					// The held pictures go back in while the buffer is printed.
+					ob_start(
+						static function ( $printed ) use ( $images ) {
+							return $images ? strtr( $printed, $images ) : $printed;
+						}
+					);
 					echo wp_kses( $part, self::allowed_html() );
+					ob_end_flush();
+					self::end_filter();
 				}
 				continue;
 			}
@@ -139,7 +146,137 @@ final class Kses {
 			}
 		}
 		remove_filter( 'safe_style_css', array( __CLASS__, 'safe_style_css' ) );
+	}
+
+	/**
+	 * wp_kses() that keeps a design whole: colour functions in a style, pictures
+	 * written into the markup, and everything that follows an untidy SVG.
+	 *
+	 * @param string              $html    Markup.
+	 * @param array<string, array> $allowed Tag => attributes.
+	 * @return string
+	 */
+	public static function filter( $html, array $allowed ) {
+		$images = array();
+		$html   = self::begin_filter( (string) $html, $allowed, $images );
+		$html   = wp_kses( $html, $allowed );
+		self::end_filter();
+
+		return $images ? strtr( $html, $images ) : $html;
+	}
+
+	/**
+	 * Get markup and WordPress ready for one wp_kses() call.
+	 *
+	 * @param string                $html    Markup.
+	 * @param array<string, array>  $allowed Tag => attributes.
+	 * @param array<string, string> $images  Filled with word => address, see hold_images().
+	 * @return string
+	 */
+	private static function begin_filter( $html, array $allowed, array &$images ) {
+		// Only for browsers without JavaScript. Where the tag is not allowed,
+		// wp_kses() would show its content to everybody.
+		$noscript = false !== stripos( $html, '<noscript' );
+		if ( $noscript && ! isset( $allowed['noscript'] ) ) {
+			$noscript = false;
+			$html = (string) preg_replace( '@<noscript\b[^>]*>.*?</noscript\s*>@is', '', $html );
+		}
+
+		add_filter( 'safecss_filter_attr_allow_css', array( __CLASS__, 'allow_css_functions' ), 10, 2 );
+		add_filter( 'wp_kses_uri_attributes', array( __CLASS__, 'uri_attributes' ) );
+
+		$html = self::hold_images( $html, $images );
+		// WordPress 7.2 also drops everything after a <noscript>.
+		if ( $noscript || self::has_untidy_svg( $html ) ) {
+			add_filter( 'wp_kses_force_legacy_parser', '__return_true', 99 );
+		}
+
+		return $html;
+	}
+
+	/** Undo begin_filter(), so no other wp_kses() call on the site is changed. */
+	private static function end_filter() {
+		remove_filter( 'wp_kses_force_legacy_parser', '__return_true', 99 );
 		remove_filter( 'wp_kses_uri_attributes', array( __CLASS__, 'uri_attributes' ) );
+		remove_filter( 'safecss_filter_attr_allow_css', array( __CLASS__, 'allow_css_functions' ), 10 );
+	}
+
+	/**
+	 * Whether wp_kses() would cut the markup off at an SVG.
+	 *
+	 * Since WordPress 7.2 it drops an SVG that is not well formed (one open
+	 * `<path>`, or HTML in a `<foreignObject>`) together with everything after
+	 * it, which can be the rest of the page. Browsers show such an SVG fine, so
+	 * these calls use the parser of WordPress 7.1 and older: same allow list,
+	 * nothing cut off.
+	 *
+	 * @param string $html Markup.
+	 * @return bool
+	 */
+	private static function has_untidy_svg( $html ) {
+		static $seen = array();
+
+		if ( ! function_exists( 'wp_sanitize_html_kses' ) || ! preg_match( '@</?(?:svg|math)\b@i', $html ) ) {
+			return false;
+		}
+
+		$untidy = false;
+		$rest   = preg_replace_callback(
+			'@<(svg|math)\b.*?</\1\s*>@is',
+			static function ( $svg ) use ( &$seen, &$untidy ) {
+				$key = md5( $svg[0] );
+				if ( ! isset( $seen[ $key ] ) ) {
+					$seen[ $key ] = false === strpos( wp_kses( $svg[0] . 'aaeend', self::allowed_html() ), 'aaeend' );
+				}
+				$untidy = $untidy || $seen[ $key ];
+
+				return '';
+			},
+			$html
+		);
+
+		return $untidy || null === $rest || (bool) preg_match( '@</?(?:svg|math)\b@i', $rest );
+	}
+
+	/**
+	 * Put a word in the place of each picture that is written into the markup.
+	 *
+	 * wp_kses() removes every data: address, and allowing data: there would also
+	 * allow data:text/html. So only pictures are held back: a base64 bitmap, and
+	 * an SVG where the browser shows it as a picture (<img>, <image>, CSS url()),
+	 * because code in it does not run there.
+	 *
+	 * @param string                $html   Markup.
+	 * @param array<string, string> $images Filled with word => address.
+	 * @return string
+	 */
+	private static function hold_images( $html, array &$images ) {
+		if ( false === stripos( $html, 'data:image/' ) ) {
+			return $html;
+		}
+
+		$word = 'aaeimage' . strtolower( wp_generate_password( 12, false ) ) . 'n';
+		$hold = static function ( $part ) use ( &$images, $word ) {
+			$key            = $word . count( $images ) . 'x';
+			$images[ $key ] = esc_attr( $part[2] );
+
+			return $part[1] . $key;
+		};
+		$attr = '(<(?:img|image)\b(?:[^<>"\']|"[^"]*"|\'[^\']*\')*?\s(?:src|href|xlink:href)\s*=\s*';
+
+		$rules = array(
+			'@()(data:image/(?:png|jpe?g|gif|webp|avif|bmp|x-icon);base64,[a-z0-9+/=]++)@i',
+			'@' . $attr . '")\s*(data:image/svg\+xml[;,][^"]*+)(?=")@i',
+			'@' . $attr . "')\s*(data:image/svg\+xml[;,][^']*+)(?=')@i",
+			'@(\burl\(\s*(?:"|\'|&quot;|&\#0?39;)?)(data:image/svg\+xml[;,][a-z0-9+/=%.,;:_~!*-]++)@i',
+		);
+
+		foreach ( $rules as $rule ) {
+			$held = preg_replace_callback( $rule, $hold, $html );
+			$html = null === $held ? $html : $held;
+		}
+
+		return $html;
 	}
 
 	/**
@@ -286,6 +423,41 @@ final class Kses {
 	}
 
 	/**
+	 * Whether an attribute value is one plain name, such as `eTabs7007a8c5`.
+	 *
+	 * @param string $value Attribute value.
+	 * @return bool
+	 */
+	public static function is_plain_name( $value ) {
+		return (bool) preg_match( '/^[\w-]+$/D', (string) $value );
+	}
+
+	/**
+	 * Allow CSS functions that only describe a look.
+	 *
+	 * WordPress drops a style declaration that holds a function it does not
+	 * know, so `color: rgba(0,0,0,.5)` or `filter: blur(4px)` would vanish.
+	 *
+	 * @param bool   $allow Whether WordPress allows the declaration.
+	 * @param string $css   The declaration, without the parts WordPress checked already.
+	 * @return bool
+	 */
+	public static function allow_css_functions( $allow, $css ) {
+		if ( $allow ) {
+			return $allow;
+		}
+
+		$names = 'rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|light-dark|var|env|calc|min|max|clamp|minmax|repeat|fit-content'
+			. '|blur|brightness|contrast|drop-shadow|grayscale|hue-rotate|invert|opacity|saturate|sepia'
+			. '|matrix(?:3d)?|perspective|rotate(?:3d|[xyz])?|scale(?:3d|[xyz])?|skew[xy]?|translate(?:3d|[xyz])?'
+			. '|circle|ellipse|inset|path|polygon|rect|xywh|cubic-bezier|steps|linear|(?:repeating-)?(?:linear|radial|conic)-gradient';
+		$rest  = preg_replace( '/(?<![\w-])(?:' . $names . ')(\((?:[^()]|(?1))*\))/i', '', (string) $css );
+
+		// The same last check as WordPress, on what is left.
+		return null !== $rest && 0 === preg_match( '%[\\\\(&=}]|/\*%', $rest ) && ! preg_match( '/(?:expression|url|javascript)\s*[(:]/i', (string) $css );
+	}
+
+	/**
 	 * `wp_kses_uri_attributes` filter, scoped like safe_style_css() to this
 	 * class's own wp_kses() calls: core does not list `xlink:href`, so an
 	 * allowed SVG `<use>`/`<image>`/gradient could carry `javascript:` in it
@@ -338,6 +510,26 @@ final class Kses {
 				'overscroll-behavior',
 				'visibility',
 				'cursor',
+				'list-style',
+				'list-style-position',
+				'backdrop-filter',
+				'-webkit-backdrop-filter',
+				'text-shadow',
+				'text-overflow',
+				'white-space',
+				'word-break',
+				'overflow-wrap',
+				'-webkit-text-stroke',
+				'-webkit-mask',
+				'-webkit-mask-image',
+				'animation',
+				'animation-delay',
+				'animation-duration',
+				'transition',
+				'transform',
+				'transform-origin',
+				'display',
+				'font-variant-numeric',
 			)
 		);
 	}
@@ -451,6 +643,13 @@ final class Kses {
 			'itemid'               => true,
 			'slot'                 => true,
 			'translate'            => true,
+			'inert'                => true,
+			// Elementor's Tabs, Background Video and Form find their script by
+			// these. A name only: the value could also be a line of code.
+			'x-data'               => array( 'value_callback' => array( __CLASS__, 'is_plain_name' ) ),
+			'x-bind'               => array( 'value_callback' => array( __CLASS__, 'is_plain_name' ) ),
+			'x-ref'                => array( 'value_callback' => array( __CLASS__, 'is_plain_name' ) ),
+			'x-on:submit'          => array( 'value_callback' => array( __CLASS__, 'is_plain_name' ) ),
 		);
 
 		$svg_presentation = array(
@@ -536,6 +735,20 @@ final class Kses {
 				)
 			),
 			'tspan'            => array_merge( $svg_presentation, $svg_geometry, array( 'text-anchor' => true ) ),
+			'textpath'         => array_merge(
+				$svg_presentation,
+				array(
+					'href'         => true,
+					'xlink:href'   => true,
+					'startoffset'  => true,
+					'method'       => true,
+					'spacing'      => true,
+					'side'         => true,
+					'textlength'   => true,
+					'lengthadjust' => true,
+					'text-anchor'  => true,
+				)
+			),
 			'title'            => array( 'id' => true ),
 			'desc'             => array( 'id' => true ),
 			'defs'             => array( 'id' => true ),
@@ -617,6 +830,7 @@ final class Kses {
 					'preserveaspectratio' => true,
 				)
 			),
+			'foreignobject'    => array_merge( $svg_presentation, $svg_geometry ),
 			'filter'           => array(
 				'id'                          => true,
 				'x'                           => true,
@@ -715,6 +929,9 @@ final class Kses {
 				'width'       => true,
 				'height'      => true,
 				'crossorigin' => true,
+				'controlslist'            => true,
+				'disablepictureinpicture' => true,
+				'disableremoteplayback'   => true,
 			),
 			'audio'   => array(
 				'src'      => true,
@@ -739,6 +956,11 @@ final class Kses {
 				'default' => true,
 			),
 			'picture' => array(),
+			// Schema data only: no http-equiv, no name.
+			'meta'    => array(
+				'itemprop' => true,
+				'content'  => true,
+			),
 			'canvas'  => array(
 				'width'  => true,
 				'height' => true,
@@ -893,6 +1115,15 @@ final class Kses {
 				$allowed[ $tag ] = array_merge( isset( $allowed[ $tag ] ) ? $allowed[ $tag ] : array(), $attrs );
 			}
 		}
+
+		// Read by the scripts of the Contact Form 7 and Lottie widgets.
+		$allowed['div'] = array_merge(
+			(array) $allowed['div'],
+			array(
+				'btn-hover' => true,
+				'loop'      => true,
+			)
+		);
 
 		// Every element gets the global set, and a few attributes Elementor
 		// puts on plain elements that the post list lacks.

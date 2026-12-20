@@ -87,7 +87,7 @@ class CustomFonts_Fonts_Admin
 			return;
 		}
 	
-		$settings = sanitize_text_field( wp_unslash( $_POST['settings'] ) );
+		$settings = aaeaddon_clean_json_text( sanitize_text_field( wp_unslash( $_POST['settings'] ) ) );
 			
 		update_option( 'aaeaddon_custom_font_setting', $settings );
 		wp_send_json( $settings );
@@ -120,8 +120,11 @@ class CustomFonts_Fonts_Admin
         if ( ! isset( $_POST['id'] ) ) {
 			return;
 		}
-        $sanitize_id = sanitize_text_field( wp_unslash($_POST['id']) );
-        $sanitize_data = sanitize_text_field( wp_unslash($_POST['custom_font_global']) );
+        $sanitize_id = absint( wp_unslash( $_POST['id'] ) );
+		if ( 'wcf-custom-fonts' !== get_post_type( $sanitize_id ) ) {
+			wp_send_json_error( esc_html__( 'Invalid font.', 'animation-addons-for-elementor' ) );
+		}
+        $sanitize_data = aaeaddon_clean_json_text( sanitize_text_field( wp_unslash($_POST['custom_font_global']) ) );
         update_post_meta($sanitize_id, 'custom_font_global', $sanitize_data);
 		wp_send_json( esc_html__( 'Updated', 'animation-addons-for-elementor' ) );
     }
@@ -142,8 +145,11 @@ class CustomFonts_Fonts_Admin
 		}
 
 		$sanitize_data = sanitize_text_field( wp_unslash($_POST['fields']) );
-		$sanitize_id = sanitize_text_field( wp_unslash($_POST['id']) );
-		$data = json_decode($sanitize_data, true);
+		$sanitize_id = absint( wp_unslash( $_POST['id'] ) );
+		if ( 'wcf-custom-fonts' !== get_post_type( $sanitize_id ) ) {
+			wp_send_json_error( esc_html__( 'Invalid font.', 'animation-addons-for-elementor' ) );
+		}
+		$data = aaeaddon_clean_decoded( json_decode($sanitize_data, true) );
 		update_post_meta($sanitize_id, 'wcf_addon_custom_fonts', $data);
 		wp_send_json( esc_html__( 'Updated', 'animation-addons-for-elementor' ) );
 	}

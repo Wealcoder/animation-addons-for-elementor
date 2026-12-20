@@ -54,9 +54,10 @@ final class Uploads {
 	 * server-side scripts and XSS vectors (svg/html).
 	 */
 	const BLOCKED_EXTENSIONS = [
-		'php', 'php3', 'php4', 'php5', 'php7', 'php8', 'phtml', 'phar', 'pht',
+		'php', 'php2', 'php3', 'php4', 'php5', 'php6', 'php7', 'php8', 'phps', 'phtml', 'phar', 'pht',
 		'exe', 'com', 'scr', 'msi', 'dll', 'bat', 'cmd', 'sh', 'bash',
 		'pl', 'py', 'rb', 'cgi', 'asp', 'aspx', 'jsp', 'jspx',
+		'shtml', 'jar', 'ps1', 'swf', 'svgz', 'xsl', 'xslt', 'htaccess', 'htpasswd', 'ini', 'cfg', 'config',
 		'js', 'mjs', 'vbs', 'wsf', 'hta', 'svg', 'html', 'htm', 'xhtml', 'xml',
 	];
 
@@ -115,7 +116,7 @@ final class Uploads {
 		}
 
 		// Same origin proof as submit (nonce rides the multipart body).
-		$nonce = (string) $request->get_param( 'nonce' );
+		$nonce = sanitize_text_field( (string) $request->get_param( 'nonce' ) );
 		if ( ! wp_verify_nonce( $nonce, Nonce::action_for( $nonce, Rest::NONCE_ACTION ) ) ) {
 			Spam_Log::record( $form_key, 'upload_bad_nonce' );
 

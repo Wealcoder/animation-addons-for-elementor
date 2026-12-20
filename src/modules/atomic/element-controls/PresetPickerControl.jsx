@@ -329,11 +329,18 @@ function RemoteConsent({ allowed, canChange, onChange }) {
       direction={{ xs: "column", sm: "row" }}
       alignItems={{ xs: "flex-start", sm: "center" }}
       justifyContent="space-between"
-      gap={2}
+      gap={allowed ? 1.5 : 2}
       data-aae-preset-consent={allowed ? "on" : "off"}
       sx={
         allowed
-          ? { mt: 1 }
+          ? {
+              mb: 2.5,
+              px: 1.75,
+              py: 1,
+              borderRadius: "10px",
+              border: `1px solid ${SHEET_BORDER}`,
+              background: "#FAFAFC",
+            }
           : {
               mb: 3,
               p: 2.5,
@@ -344,13 +351,33 @@ function RemoteConsent({ allowed, canChange, onChange }) {
       }
     >
       {allowed ? null : <PresetStack />}
-      <Box sx={{ minWidth: 0, maxWidth: allowed ? 640 : 720, marginInlineEnd: "auto" }}>
-        {allowed ? null : (
+      <Box
+        sx={{
+          minWidth: 0,
+          maxWidth: allowed ? 640 : 720,
+          marginInlineEnd: "auto",
+          ...(allowed ? { display: "flex", alignItems: "center", gap: 1 } : {}),
+        }}
+      >
+        {allowed ? (
+          <Box
+            component="span"
+            aria-hidden="true"
+            sx={{
+              width: 8,
+              height: 8,
+              flexShrink: 0,
+              borderRadius: "50%",
+              background: "#2BB673",
+              boxShadow: "0 0 0 3px #DDF5EA",
+            }}
+          />
+        ) : (
           <Typography sx={{ mb: 0.5, fontSize: "17px", fontWeight: 700, lineHeight: 1.3, letterSpacing: "-0.01em", color: INK }}>
             {__("Load more designs from crowdytheme.com?", TD)}
           </Typography>
         )}
-        <Typography sx={{ fontSize: "13px", lineHeight: 1.55, color: allowed ? INK_MUTED : "#4A4A55" }}>
+        <Typography sx={{ fontSize: allowed ? "12.5px" : "13px", lineHeight: 1.55, color: allowed ? INK_MUTED : "#4A4A55" }}>
           {allowed
             ? __("This site loads designs from crowdytheme.com.", TD)
             : __(
@@ -386,9 +413,23 @@ function RemoteConsent({ allowed, canChange, onChange }) {
             flexShrink: 0,
             textTransform: "none",
             fontWeight: 600,
-            borderRadius: "10px",
+            borderRadius: allowed ? "8px" : "10px",
             ...(allowed
-              ? { color: INK_MUTED, "&:hover": { background: THUMB_BG } }
+              ? {
+                  px: 1.5,
+                  py: 0.5,
+                  minHeight: 30,
+                  fontSize: "12px",
+                  color: "#26262E",
+                  background: "#fff",
+                  border: "1px solid #D5D5DC",
+                  transition: "color 150ms ease, border-color 150ms ease, background 150ms ease",
+                  "&:hover": {
+                    color: "#B42318",
+                    borderColor: "#F0B4AE",
+                    background: "#FEF3F2",
+                  },
+                }
               : {
                   px: 2.25,
                   py: 1.25,
@@ -559,118 +600,155 @@ export function PresetPickerControl({ label }) {
   // must leave the button live so the dialog can explain / offer a retry.
   const loading = presets === null;
 
-  return (
-    <Stack gap={1}>
-      <Typography
-        variant="caption"
-        sx={{ fontWeight: 500, color: "text.secondary" }}
-      >
-        {label || "Presets"}
-      </Typography>
-      <Button
-        size="small"
-        onClick={() => setOpen(true)}
-        disabled={loading}
-        // The end adornment is never empty — a spinner stands in for the "+"
-        // while the fetch is open. It says what the button is doing, and it
-        // keeps the icon slot occupied so the two states measure the same
-        // (see minHeight below).
-        endIcon={
-          loading ? (
-            <CircularProgress size={11} thickness={5} color="inherit" />
-          ) : (
-            <span aria-hidden="true">{"+"}</span>
-          )
-        }
-        sx={{
-          alignSelf: "flex-end",
-          justifyContent: "center",
-          alignItems: "center",
-          minWidth: 0,
-          // FIXED, not content-derived — and `height`, not `minHeight`, which
-          // is only a floor. Both the label and the end adornment change when
-          // the fetch settles, and the button used to be sized by whatever
-          // happened to be inside it: measured 26px while loading and 33px
-          // once the "+" glyph arrived, so it visibly grew right where the
-          // user is looking. `minHeight` is repeated because MUI's own
-          // `size="small"` rule sets one and would otherwise win.
-          height: 32,
-          minHeight: 32,
-          px: 1.25,
-          // No vertical padding: with the height pinned, the flex centering
-          // below does the work, and padding could only fight it.
-          py: 0,
-          borderRadius: 1,
-          textTransform: "none",
-          fontSize: "11px",
-          fontWeight: 600,
-          lineHeight: 1.5,
-          // The default endIcon gutter is sized for a full-height button and
-          // reads as a gap at this scale. `lineHeight: 1` keeps the glyph's
-          // line box from being the thing that decides the button's height.
-          "& .MuiButton-endIcon": {
-            ml: 0.5,
-            fontSize: "12px",
-            lineHeight: 1,
-          },
-          color: "#fff",
-          background: `linear-gradient(135deg, ${BRAND}, ${BRAND_DARK})`,
-          boxShadow: "0 1px 3px rgba(227, 95, 0, 0.35)",
-          "&:hover": {
-            background: `linear-gradient(135deg, ${BRAND_DARK} 0%, ${BRAND_DARK} 100%)`,
-            opacity: 0.92,
-            boxShadow: "0 2px 6px rgba(227, 95, 0, 0.45)",
-          },
-          // Loading is an INERT state, so it must not wear the full brand
-          // gradient — an un-clickable button painted exactly like a live one
-          // is what read wrong here (it also invites a click that does
-          // nothing). A soft tint of the same hue keeps the control
-          // recognisable while making "not ready yet" obvious.
-          //
-          // Expressed as a translucent tint rather than a fixed colour on
-          // purpose: this button sits in the editor panel, which follows the
-          // editor's Dark/Light preference, so a hardcoded pale orange would
-          // only work on one of them. (The DIALOG is the opposite case and
-          // fixes its colours deliberately — see the SHEET comment above.)
-          "&.Mui-disabled": {
-            color: `${BRAND_TINT_INK} !important`,
-            background: `${BRAND_TINT_BG} !important`,
-            boxShadow: "none",
-          },
-        }}
-      >
-        {loading ? "Loading presets…" : "Apply a preset…"}
-      </Button>
+  const presetCount = presets && presets.length > 0 ? presets.length : 0;
 
-      {hasSnapshot ? (
-        <Button
-          size="small"
-          variant="outlined"
-          onClick={handleReset}
+  return (
+    <Box
+      sx={{
+        p: 1.25,
+        borderRadius: "11px",
+        border: "1px solid",
+        borderColor: "divider",
+        background: "linear-gradient(180deg, rgba(255,106,26,0.045) 0%, rgba(124,92,252,0.03) 100%)",
+      }}
+    >
+      <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1 }}>
+        <Typography
+          variant="caption"
           sx={{
-            alignSelf: "flex-end",
-            minWidth: 0,
-            height: 32,
-            minHeight: 32,
-            px: 1.25,
-            py: 0,
-            borderRadius: 1,
-            textTransform: "none",
-            fontSize: "11px",
+            fontSize: "11.5px",
             fontWeight: 600,
-            lineHeight: 1.5,
-            color: "text.secondary",
-            borderColor: "action.disabled",
+            letterSpacing: "0.01em",
+            color: "text.primary",
+          }}
+        >
+          {label || __("Presets", TD)}
+        </Typography>
+        {presetCount > 0 ? (
+          <Box
+            component="span"
+            sx={{
+              px: 0.75,
+              py: 0.15,
+              borderRadius: "999px",
+              fontSize: "10px",
+              fontWeight: 700,
+              lineHeight: 1.4,
+              color: "#E84118",
+              background: "rgba(232, 65, 24, 0.11)",
+            }}
+          >
+            {presetCount}
+          </Box>
+        ) : null}
+      </Stack>
+
+      <Stack gap={0.75}>
+        <Button
+          fullWidth
+          size="small"
+          onClick={() => setOpen(true)}
+          disabled={loading}
+          startIcon={
+            loading ? (
+              <CircularProgress size={12} thickness={5} color="inherit" />
+            ) : (
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+            )
+          }
+          sx={{
+            justifyContent: "center",
+            alignItems: "center",
+            minWidth: 0,
+            height: 36,
+            minHeight: 36,
+            px: 1.5,
+            py: 0,
+            borderRadius: "8px",
+            textTransform: "none",
+            fontSize: "12px",
+            fontWeight: 600,
+            letterSpacing: "0.01em",
+            lineHeight: 1.2,
+            "& .MuiButton-startIcon": {
+              mr: 0.75,
+              ml: 0,
+              display: "inline-flex",
+              alignItems: "center",
+            },
+            color: "#fff",
+            background: "linear-gradient(135deg, #FF6A1A 0%, #E84118 58%, #C82B5A 100%)",
+            boxShadow: "inset 0 1px 0 rgba(255,255,255,0.22), 0 3px 10px -2px rgba(232, 65, 24, 0.45)",
+            transition: "transform 160ms ease, box-shadow 180ms ease, background 180ms ease",
             "&:hover": {
-              color: BRAND_DARK,
-              borderColor: BRAND_DARK,
-              background: "transparent",
+              background: "linear-gradient(135deg, #FF7D2E 0%, #F03E2E 48%, #D92B6B 100%)",
+              transform: "translateY(-1px)",
+              boxShadow: "inset 0 1px 0 rgba(255,255,255,0.32), 0 7px 18px -4px rgba(217, 43, 107, 0.55)",
+            },
+            "&:active": {
+              transform: "translateY(0)",
+              boxShadow: "inset 0 1px 2px rgba(0,0,0,0.18), 0 2px 6px -2px rgba(232, 65, 24, 0.4)",
+            },
+            "&.Mui-disabled": {
+              color: `${BRAND_TINT_INK} !important`,
+              background: `${BRAND_TINT_BG} !important`,
+              boxShadow: "none",
+              transform: "none",
             },
           }}
         >
-          {"↺ Reset to Default"}
+          {loading ? __("Loading presets…", TD) : __("Apply a preset…", TD)}
         </Button>
-      ) : null}
+
+        {hasSnapshot ? (
+          <Button
+            fullWidth
+            size="small"
+            variant="outlined"
+            onClick={handleReset}
+            startIcon={
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+            }
+            sx={{
+              justifyContent: "center",
+              minWidth: 0,
+              height: 31,
+              minHeight: 31,
+              px: 1.25,
+              py: 0,
+              borderRadius: "8px",
+              textTransform: "none",
+              fontSize: "11.5px",
+              fontWeight: 500,
+              lineHeight: 1.2,
+              "& .MuiButton-startIcon": {
+                mr: 0.6,
+                ml: 0,
+                display: "inline-flex",
+              },
+              color: "text.secondary",
+              borderColor: "divider",
+              background: "transparent",
+              transition: "color 150ms ease, border-color 150ms ease, background 150ms ease",
+              "&:hover": {
+                color: "#E84118",
+                borderColor: "rgba(232, 65, 24, 0.55)",
+                background: "rgba(232, 65, 24, 0.08)",
+              },
+            }}
+          >
+            {__("Reset to Default", TD)}
+          </Button>
+        ) : null}
+      </Stack>
 
       <Dialog
         open={open}
@@ -799,13 +877,11 @@ export function PresetPickerControl({ label }) {
             </>
           ) : (
             <>
-              {remoteAllowed ? null : (
-                <RemoteConsent
-                  allowed={false}
-                  canChange={!!config.remote?.canChange}
-                  onChange={() => setReloadToken((n) => n + 1)}
-                />
-              )}
+              <RemoteConsent
+                allowed={!!remoteAllowed}
+                canChange={!!config.remote?.canChange}
+                onChange={() => setReloadToken((n) => n + 1)}
+              />
               {/*
                 * The read failed, so this list is incomplete (it may still hold
                 * the locally bundled presets). Say so and offer a retry rather
@@ -884,13 +960,6 @@ export function PresetPickerControl({ label }) {
                   </Box>
                 </Box>
               ))}
-              {remoteAllowed ? (
-                <RemoteConsent
-                  allowed
-                  canChange={!!config.remote?.canChange}
-                  onChange={() => setReloadToken((n) => n + 1)}
-                />
-              ) : null}
             </>
           )}
         </DialogContent>
@@ -909,6 +978,6 @@ export function PresetPickerControl({ label }) {
         onApply={handleRequiresApply}
         onClose={() => setPending(null)}
       />
-    </Stack>
+    </Box>
   );
 }

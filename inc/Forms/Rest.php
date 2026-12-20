@@ -91,7 +91,7 @@ final class Rest {
 	/** POST /actions/test-webhook — { url } → delivers a sample submission payload. */
 	public static function handle_test_webhook( WP_REST_Request $request ): WP_REST_Response {
 		$params = (array) $request->get_json_params();
-		$url    = isset( $params['url'] ) && is_string( $params['url'] ) ? trim( $params['url'] ) : '';
+		$url    = isset( $params['url'] ) && is_string( $params['url'] ) ? esc_url_raw( trim( $params['url'] ) ) : '';
 
 		if ( '' === $url ) {
 			return self::error( 400, 'aae_form_bad_request', __( 'A webhook URL is required.', 'animation-addons-for-elementor' ) );
@@ -224,7 +224,7 @@ final class Rest {
 		// Every block below answers the VISITOR with a safe generic message
 		// (spec step 6) while the REAL reason goes to the Spam_Log for
 		// admins — never a clean submission, never an action job.
-		$nonce = isset( $params['nonce'] ) && is_string( $params['nonce'] ) ? $params['nonce'] : '';
+		$nonce = isset( $params['nonce'] ) && is_string( $params['nonce'] ) ? sanitize_text_field( $params['nonce'] ) : '';
 		if ( ! wp_verify_nonce( $nonce, Nonce::action_for( $nonce, self::NONCE_ACTION ) ) ) {
 			Spam_Log::record( $form_key, 'bad_nonce' );
 
@@ -252,7 +252,7 @@ final class Rest {
 			return $response;
 		}
 
-		$token    = isset( $params['token'] ) && is_string( $params['token'] ) ? $params['token'] : '';
+		$token    = isset( $params['token'] ) && is_string( $params['token'] ) ? sanitize_text_field( $params['token'] ) : '';
 		$consumed = Token::consume( $token, $form_key );
 
 		if ( ! $consumed['ok'] ) {
@@ -300,7 +300,7 @@ final class Rest {
 		$captcha_provider = (string) ( $schema['settings']['captcha_provider'] ?? 'none' );
 		if ( 'recaptcha_v3' === $captcha_provider ) {
 			$captcha_token = isset( $params['recaptcha_token'] ) && is_string( $params['recaptcha_token'] )
-				? $params['recaptcha_token']
+				? sanitize_text_field( $params['recaptcha_token'] )
 				: '';
 
 			// Google's siteverify `remoteip` param is optional — omitted here

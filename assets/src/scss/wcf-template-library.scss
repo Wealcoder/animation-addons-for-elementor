@@ -355,6 +355,68 @@
   }
 }
 
+// Above the list once the connection is allowed: the way to stop it again.
+.aae-tl-on {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 14px;
+  margin: 0 0 16px;
+  padding: 0 0 12px;
+  border-block-end: 1px solid var(--e-a-border-color, #e6e8ea);
+  color: var(--e-a-color-txt, #4a4a55);
+  font-size: 13px;
+  line-height: 1.5;
+  span::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-inline-end: 8px;
+    border-radius: 50%;
+    background: #2bb673;
+  }
+  &__stop {
+    min-height: 32px;
+    padding: 5px 12px;
+    border: 1px solid var(--e-a-border-color-bold, #d5d5dc);
+    border-radius: 8px;
+    background: var(--e-a-bg-default, #fff);
+    color: var(--e-a-color-txt-accent, #26262e);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    &:hover,
+    &:focus {
+      background: var(--e-a-bg-hover, #f1f3f5);
+      color: var(--e-a-color-txt-accent, #26262e);
+    }
+    &:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+  }
+  &__stop:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #d4401c;
+    outline-offset: 2px;
+  }
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  p {
+    flex-basis: 100%;
+    margin: 0;
+    text-align: center;
+    &:empty {
+      display: none;
+    }
+  }
+}
+
 // Shown instead of the list until an administrator allows the connection.
 .aae-tl-consent {
   display: grid;

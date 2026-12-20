@@ -2,6 +2,7 @@
 
 namespace Wealcoder\AnimationAddons\Admin\Base;
 
+use Wealcoder\AnimationAddons\Remote_Html;
 use WP_Error;
 use XMLReader;
 
@@ -222,7 +223,7 @@ class AaeaddonWXRImporter extends \WP_Importer
 		}
 
 		$reader = new XMLReader();
-		$status = $reader->open($file);
+		$status = $reader->open($file, null, LIBXML_NONET);
 
 		if (! is_null($old_value)) {
 			// libxml_disable_entity_loader( $old_value );
@@ -441,7 +442,7 @@ class AaeaddonWXRImporter extends \WP_Importer
 				+ (int) $data['term_count']
 				+ (isset($data['users']) ? count((array) $data['users']) : 0);
 
-			$this->progress_title = isset($data['title']) ? (string) $data['title'] : '';
+			$this->progress_title = isset($data['title']) ? sanitize_text_field((string) $data['title']) : '';
 		}
 
 		// An import runs in several AJAX chunks and every chunk re-reads the
@@ -1012,6 +1013,13 @@ class AaeaddonWXRImporter extends \WP_Importer
 			return false;
 		}
 
+		// WordPress never writes these types to an export file. One of them, a
+		// Customizer changeset, saves site settings as soon as it is published,
+		// which would go around the list of options an import may change.
+		if (! $post_type_object->can_export) {
+			return false;
+		}
+
 		$post_exists = $this->post_exists($data);
 		if ($post_exists) {
 
@@ -1081,6 +1089,23 @@ class AaeaddonWXRImporter extends \WP_Importer
 			}
 
 			$postdata[$key] = $data[$key];
+		}
+
+		// The file comes from another server, so its markup is cleaned for every
+		// user, also for one who may save raw HTML.
+		if (! in_array($postdata['post_type'], Remote_Html::CODE_TYPES, true)) {
+			foreach (array('post_title', 'post_content', 'post_excerpt') as $field) {
+				if (isset($postdata[$field])) {
+					$postdata[$field] = Remote_Html::clean($postdata[$field]);
+				}
+			}
+		}
+
+		// Code from another site never runs by itself. These plugins run a snippet
+		// when it is published, so it waits as a draft. Our own snippets are
+		// switched off in process_post_meta().
+		if (in_array($postdata['post_type'], array('wpcode', 'elementor_snippet'), true)) {
+			$postdata['post_status'] = 'draft';
 		}
 
 		$postdata = apply_filters('wp_import_post_data_processed', wp_slash($postdata), $data);  // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
@@ -1418,6 +1443,16 @@ class AaeaddonWXRImporter extends \WP_Importer
 					$value = self::safe_unserialize($meta_item['value']);
 				}
 
+				// Code from another site never runs by itself: an imported snippet
+				// stays switched off until an administrator has read it.
+				if ('is_active' === $key && 'wcf-code-snippet' === get_post_type($post_id)) {
+					$value = 'no';
+				}
+
+				if (! in_array(get_post_type($post_id), Remote_Html::CODE_TYPES, true)) {
+					$value = Remote_Html::clean($value);
+				}
+
 				add_post_meta($post_id, wp_slash($key), wp_slash($value));
 				do_action('aae_import_post_meta', $post_id, $key, $value);  // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 
@@ -1593,7 +1628,7 @@ class AaeaddonWXRImporter extends \WP_Importer
 
 			// Run standard core filters
 			$comment['comment_post_ID'] = $post_id;
-			$comment = wp_filter_comment($comment);
+			$comment = Remote_Html::clean(wp_filter_comment($comment));
 
 			// wp_insert_comment expects slashed data
 			$comment_id = wp_insert_comment(wp_slash($comment));
@@ -1615,7 +1650,7 @@ class AaeaddonWXRImporter extends \WP_Importer
 
 			// Process the meta items
 			foreach ($meta as $meta_item) {
-				$value = self::safe_unserialize($meta_item['value']);
+				$value = Remote_Html::clean(self::safe_unserialize($meta_item['value']));
 				add_comment_meta($comment_id, wp_slash($meta_item['key']), wp_slash($value));
 			}
 
@@ -2062,7 +2097,7 @@ class AaeaddonWXRImporter extends \WP_Importer
 			if ($key) {
 				// Export gets meta straight from the DB so could have a serialized string.
 				if (! $value) {
-					$value = self::safe_unserialize($meta_item['value']);
+					$value = Remote_Html::clean(self::safe_unserialize($meta_item['value']));
 				}
 
 				$result    = add_term_meta($term_id, $key, $value);
@@ -2092,6 +2127,14 @@ class AaeaddonWXRImporter extends \WP_Importer
 	{
 		// extract the file name and extension from the url
 		$file_name = basename($url);
+
+		// Only file types WordPress accepts for media, whatever the user's rights
+		// are: wp_upload_bits() skips this check with "unfiltered_upload".
+		$type = wp_check_filetype($file_name);
+		$ext  = strtolower((string) $type['ext']);
+		if ('' === $ext || in_array($ext, array('htm', 'html', 'js', 'swf', 'exe'), true) || ! \Wealcoder\AnimationAddons\Safe_Zip::is_allowed($file_name, array($ext))) {
+			return new WP_Error('import_file_error', __('Sorry, you are not allowed to upload this file type.', 'animation-addons-for-elementor'));
+		}
 
 		// get placeholder file in the upload dir with a unique, sanitized filename
 		$upload = wp_upload_bits($file_name, null, '', $post['upload_date']);
@@ -2171,7 +2214,31 @@ class AaeaddonWXRImporter extends \WP_Importer
 			return new WP_Error('import_file_error', $message);
 		}
 
+		if (! $this->clean_image($upload['file'], (string) $type['type'])) {
+			wp_delete_file($upload['file']);
+			return new WP_Error('import_file_error', __('The downloaded file is not a valid image.', 'animation-addons-for-elementor'));
+		}
+
 		return $upload;
+	}
+
+	/**
+	 * Look inside a downloaded image: the name alone proves nothing.
+	 *
+	 * @param string $file Absolute path.
+	 * @param string $mime Type that belongs to the file extension.
+	 * @return bool False when the file must not be kept.
+	 */
+	private function clean_image($file, $mime)
+	{
+		if ('image/svg+xml' === $mime) {
+			// An SVG can hold scripts. Without Elementor's sanitizer it is refused.
+			$sanitizer = '\Elementor\Core\Utils\Svg\Svg_Sanitizer';
+
+			return class_exists($sanitizer) && (new $sanitizer())->sanitize_file($file);
+		}
+
+		return 0 !== strpos($mime, 'image/') || false !== wp_get_image_mime($file);
 	}
 
 	protected function post_process()

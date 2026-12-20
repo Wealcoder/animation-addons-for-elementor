@@ -1199,7 +1199,7 @@ class Category_Slider extends Widget_Base
 			'slider-wrapper',
 			[
 				'class'         => ['aae--category-slider-wrapper style-' . $settings['category_layout']],
-				'data-settings' => json_encode($slider_settings), //phpcs:ignore
+				'data-settings' => wp_json_encode($slider_settings),
 			]
 		);
 

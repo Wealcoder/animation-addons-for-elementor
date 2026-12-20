@@ -329,8 +329,7 @@ final class Atomic_Admin
 			wp_send_json_error(esc_html__('Missing fields.', 'animation-addons-for-elementor'));
 		}
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- decode_slug_map() runs sanitize_text_field() on the raw value before json_decode(), and write_widget_option()/write_extension_option() sanitise every key and value again before storing. The handler has already checked the nonce and the capability.
-		$settings = self::decode_slug_map(wp_unslash($_POST['fields']));
+		$settings = self::decode_slug_map(sanitize_text_field(wp_unslash($_POST['fields'])));
 
 		if (null === $settings) {
 			wp_send_json_error(esc_html__('Invalid data.', 'animation-addons-for-elementor'));
@@ -554,8 +553,7 @@ final class Atomic_Admin
 			wp_send_json_error(esc_html__('Missing fields.', 'animation-addons-for-elementor'));
 		}
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- decode_slug_map() runs sanitize_text_field() on the raw value before json_decode(), and write_widget_option()/write_extension_option() sanitise every key and value again before storing. The handler has already checked the nonce and the capability.
-		$settings = self::decode_slug_map(wp_unslash($_POST['fields']));
+		$settings = self::decode_slug_map(sanitize_text_field(wp_unslash($_POST['fields'])));
 
 		if (null === $settings) {
 			wp_send_json_error(esc_html__('Invalid data.', 'animation-addons-for-elementor'));
@@ -1215,10 +1213,8 @@ final class Atomic_Admin
 		// leave the site in a state the user never chose and the undo snapshot
 		// would describe honestly but uselessly.
 		if ('accepted' === $state && isset($_POST['fields'], $_POST['ext_fields'])) {
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- decode_slug_map() runs sanitize_text_field() on the raw value before json_decode(), and write_widget_option()/write_extension_option() sanitise every key and value again before storing. The handler has already checked the nonce and the capability.
-			$widgets    = self::decode_slug_map(wp_unslash($_POST['fields']));
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- decode_slug_map() runs sanitize_text_field() on the raw value before json_decode(), and write_widget_option()/write_extension_option() sanitise every key and value again before storing. The handler has already checked the nonce and the capability.
-			$extensions = self::decode_slug_map(wp_unslash($_POST['ext_fields']));
+			$widgets    = self::decode_slug_map(sanitize_text_field(wp_unslash($_POST['fields'])));
+			$extensions = self::decode_slug_map(sanitize_text_field(wp_unslash($_POST['ext_fields'])));
 
 			if (null === $widgets || null === $extensions) {
 				wp_send_json_error(__('Invalid data.', 'animation-addons-for-elementor'));
@@ -1853,7 +1849,7 @@ final class Atomic_Admin
 		//
 		// Without it the handler behaves exactly as it always has, which is what
 		// keeps the existing pagination runtime working untouched.
-		$path = isset($_POST['path']) ? (string) wp_unslash($_POST['path']) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- set_request_url() is the validator: same-host only, capped, no traversal.
+		$path = isset($_POST['path']) ? esc_url_raw(wp_unslash($_POST['path'])) : '';
 		if ('' !== $path && ! \Wealcoder\AnimationAddons\AtomicWidgets\Widgets\LoopGrid\Loop_Filter_Auth::set_request_url($path)) {
 			wp_send_json_error(['message' => __('Invalid path.', 'animation-addons-for-elementor')], 400);
 		}
@@ -1919,7 +1915,7 @@ final class Atomic_Admin
 			// strips it) lands on page 1 without the runtime having to say so.
 			$paged = isset($request_args['aae_page']) ? max(1, absint($request_args['aae_page'])) : 1;
 		} elseif (isset($_POST['filters'])) {
-			$raw = \Wealcoder\AnimationAddons\AtomicWidgets\Widgets\LoopGrid\Loop_Filter_Auth::decode_payload(wp_unslash($_POST['filters'])); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- decoded + capped, then every value is authorised
+			$raw = \Wealcoder\AnimationAddons\AtomicWidgets\Widgets\LoopGrid\Loop_Filter_Auth::decode_payload(sanitize_text_field(wp_unslash($_POST['filters'])));
 			if (null === $raw) {
 				wp_send_json_error(['message' => __('Invalid filters payload.', 'animation-addons-for-elementor')], 400);
 			}

@@ -418,7 +418,7 @@
             this.cleanup();
             
             if (this.baseDocumentId) {
-                const baseUrl = `${window.location.origin}/wp-admin/post.php?post=${this.baseDocumentId}&action=elementor`;
+                const baseUrl = `${window.location.origin}${window.location.pathname}?post=${this.baseDocumentId}&action=elementor`;
                 window.location.href = baseUrl;
             } else {
                 console.error('Cannot fallback exit - no base document ID');

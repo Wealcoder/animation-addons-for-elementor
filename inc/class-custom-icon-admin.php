@@ -298,6 +298,10 @@ class CustomIcons_Icon_Admin
 			wp_send_json_error( esc_html__( 'Invalid option name.', 'animation-addons-for-elementor' ) );
 		}
 
+		if ( 'wcf-custom-icons' !== get_post_type( $process_id ) ) {
+			wp_send_json_error( esc_html__( 'Invalid icon pack.', 'animation-addons-for-elementor' ) );
+		}
+
 		update_post_meta( $process_id, $option_name, $option_value );
 		wp_send_json_success( esc_html__( 'Update Settings', 'animation-addons-for-elementor' ) );
 	}
@@ -324,7 +328,13 @@ class CustomIcons_Icon_Admin
 				'message' =>esc_html__( 'Missing process ID.', 'animation-addons-for-elementor' ),
 			], 400 );			
 		}
-		$this->process_id = sanitize_key(wp_unslash($_POST['id'])); // safe for dir names
+		$this->process_id = absint( wp_unslash( $_POST['id'] ) ); // Also the name of the folder.
+
+		if ( 'wcf-custom-icons' !== get_post_type( $this->process_id ) ) {
+			wp_send_json_error( [
+				'message' => esc_html__( 'Invalid icon pack.', 'animation-addons-for-elementor' ),
+			], 400 );
+		}
 
 		if ( empty( $_FILES['custom_icon'] ) || ! isset( $_FILES['custom_icon']['error'] ) ) {
 			wp_send_json_error( [
@@ -474,6 +484,17 @@ class CustomIcons_Icon_Admin
 		return esc_html__('Unsupported Icon File', 'animation-addons-for-elementor');
 	}
 
+	/**
+	 * One part of a CSS class name from the uploaded file: letters, numbers,
+	 * "-" and "_" only, because the editor prints it into the page.
+	 *
+	 * @param mixed $name Raw value.
+	 * @return string
+	 */
+	private static function clean_icon_name( $name ) {
+		return is_string( $name ) ? (string) preg_replace( '/[^\p{L}\p{N}_\-]/u', '', $name ) : '';
+	}
+
 	public function icomoon_file_process($json_path, $upload_dir)
 	{
 		// Initialize WP Filesystem
@@ -488,14 +509,22 @@ class CustomIcons_Icon_Admin
 		$json_raw  = $wp_filesystem->get_contents($json_path);
 		$json_data = $json_raw ? json_decode($json_raw, true) : [];
 		$icons = [];
-		$this->icon_prefix = $json_data['preferences']['fontPref']['prefix'];
-		$this->icon_postfix = $json_data['preferences']['fontPref']['postfix'];
+
+		if ( ! is_array( $json_data ) || empty( $json_data['icons'] ) || ! is_array( $json_data['icons'] ) ) {
+			return esc_html__( 'Unsupported Icon File', 'animation-addons-for-elementor' );
+		}
+
+		$this->icon_prefix  = self::clean_icon_name( $json_data['preferences']['fontPref']['prefix'] ?? '' );
+		$this->icon_postfix = self::clean_icon_name( $json_data['preferences']['fontPref']['postfix'] ?? '' );
 
 		foreach ($json_data['icons'] as $icon) {
-			if (isset($icon['properties']['name'])) {
+			if (isset($icon['properties']['name']) && is_string($icon['properties']['name'])) {
 				$icon_name = explode(',', $icon['properties']['name']);
 				foreach ($icon_name as $iitem) {
-					$trimi = trim($iitem);
+					$trimi = self::clean_icon_name( $iitem );
+					if ( '' === $trimi ) {
+						continue;
+					}
 					$formatted_icon = "aaeaddon-icon {$this->icon_prefix}{$trimi}{$this->icon_postfix}";
 					$icons[] = $formatted_icon;
 				}
@@ -537,10 +566,10 @@ class CustomIcons_Icon_Admin
 			return;
 		}
 		// The id names a directory under uploads/aaeaddon-icons/ that is deleted
-		// RECURSIVELY. sanitize_text_field() keeps "../", so it must be the
-		// same shape upload_zip() wrote it as: one path segment, nothing else.
-		$this->process_id = sanitize_key( wp_unslash( $_POST['id'] ) );
-		if ( '' === $this->process_id || false !== strpos( $this->process_id, '.' ) ) {
+		// RECURSIVELY. sanitize_text_field() keeps "../", so it must be what
+		// upload_zip() used: the number of an icon pack, nothing else.
+		$this->process_id = absint( wp_unslash( $_POST['id'] ) );
+		if ( 'wcf-custom-icons' !== get_post_type( $this->process_id ) ) {
 			wp_send_json_error( array( 'message' => esc_html__( 'Invalid icon pack.', 'animation-addons-for-elementor' ) ), 400 );
 		}
 		$msg = $this->delete_uploads_directory('aaeaddon-icons/' . $this->process_id);
@@ -593,7 +622,10 @@ class CustomIcons_Icon_Admin
 		if (! isset($_POST['id'])) {
 			return;
 		}
-		$sanitize_id = sanitize_text_field(wp_unslash($_POST['id']));
+		$sanitize_id = absint(wp_unslash($_POST['id']));
+		if ('wcf-custom-icons' !== get_post_type($sanitize_id)) {
+			wp_send_json_error(array('message' => esc_html__('Invalid icon pack.', 'animation-addons-for-elementor')), 400);
+		}
 		$title = isset($_POST['title']) ? sanitize_text_field(wp_unslash($_POST['title'])) : 'no title';
 
 		$updated_post = array(

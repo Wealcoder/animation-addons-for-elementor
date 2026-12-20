@@ -11,7 +11,8 @@
  * template image would be a request before consent.
  */
 /* eslint-disable react/prop-types */
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { __ } from "@wordpress/i18n";
 import { postRemoteConsent } from "./remote-consent";
 
@@ -52,7 +53,8 @@ const CSS = `
 .aae-cg__shot i:first-child{width:42%;background:#15151C}
 .aae-cg__shot--dark i:first-child{background:#fff}
 .aae-cg__shot i.is-pic{flex:1;width:100%;border-radius:9px;background:var(--pic)}
-.aae-cg-on{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;padding:16px 24px;background:#fff;color:#4A4A55;font-size:13px;line-height:1.5;text-align:center}
+.aae-cg-on{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;padding:10px 24px;border-bottom:1px solid #EAEAEF;background:#fff;color:#4A4A55;font-size:13px;line-height:1.5;text-align:center}
+[data-aae-consent-slot]>.aae-cg-on{padding:0;border:0}
 .aae-cg-on__state{display:inline-flex;align-items:center;gap:8px}
 .aae-cg-on__state::before{content:"";width:8px;height:8px;border-radius:50%;background:#2BB673;box-shadow:0 0 0 3px #DDF5EA}
 .aae-cg-on button{min-height:32px;padding:5px 12px;border:1px solid #D5D5DC;border-radius:8px;background:#fff;color:#26262E;font:inherit;font-weight:500;cursor:pointer}
@@ -118,6 +120,12 @@ const TemplateConsentGate = ({ children, showStop = false }) => {
   const [allowed, setAllowed] = useState(!!remote.allowed);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  // A page with a header has a place for the bar in it; the others show the
+  // bar above the list.
+  const [slot, setSlot] = useState(null);
+  useLayoutEffect(() => {
+    setSlot(document.querySelector("[data-aae-consent-slot]"));
+  }, []);
 
   const answer = (next) => {
     setBusy(true);
@@ -136,22 +144,25 @@ const TemplateConsentGate = ({ children, showStop = false }) => {
     ) : null;
 
   if (allowed) {
+    const bar =
+      showStop && remote.canChange ? (
+        <div className="aae-cg-on" data-aae-template-consent="on">
+          <style>{CSS}</style>
+          <span className="aae-cg-on__state">
+            {__("This site loads templates from our servers.", TD)}
+          </span>
+          <button type="button" disabled={busy} onClick={() => answer(false)}>
+            {__("Stop loading", TD)}
+          </button>
+          <PrivacyLink />
+          {error("aae-cg-on__error")}
+        </div>
+      ) : null;
+
     return (
       <>
+        {slot ? createPortal(bar, slot) : bar}
         {children}
-        {showStop && remote.canChange ? (
-          <div className="aae-cg-on" data-aae-template-consent="on">
-            <style>{CSS}</style>
-            <span className="aae-cg-on__state">
-              {__("This site loads templates from our servers.", TD)}
-            </span>
-            <button type="button" disabled={busy} onClick={() => answer(false)}>
-              {__("Stop loading", TD)}
-            </button>
-            <PrivacyLink />
-            {error("aae-cg-on__error")}
-          </div>
-        ) : null}
       </>
     );
   }

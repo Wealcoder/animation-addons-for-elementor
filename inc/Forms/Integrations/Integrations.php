@@ -134,7 +134,7 @@ final class Integrations {
 	/** Store/clear one provider's key. Empty string removes it. */
 	public static function set_key( string $provider_id, string $api_key ): void {
 		$keys    = self::all_keys();
-		$api_key = trim( $api_key );
+		$api_key = sanitize_text_field( $api_key );
 
 		if ( '' === $api_key ) {
 			unset( $keys[ $provider_id ] );
@@ -154,7 +154,7 @@ final class Integrations {
 	 * bulleted. Never returns enough to reconstruct the key. Empty → ''.
 	 */
 	public static function mask( string $api_key ): string {
-		$api_key = trim( $api_key );
+		$api_key = sanitize_text_field( $api_key );
 		$len     = strlen( $api_key );
 
 		if ( 0 === $len ) {

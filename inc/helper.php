@@ -105,6 +105,53 @@ if ( ! function_exists( 'aaeaddon_validate_content_json' ) ) {
 	}
 }
 
+if ( ! function_exists( 'aaeaddon_clean_decoded' ) ) {
+	/**
+	 * Sanitize data that came out of json_decode().
+	 *
+	 * Sanitizing the JSON text is not enough: a tag written as `\u003cscript\u003e`
+	 * only becomes a tag when the text is decoded. Keys and text are cleaned;
+	 * numbers, booleans and null keep their type.
+	 *
+	 * @param mixed $value Decoded JSON.
+	 * @return mixed
+	 */
+	function aaeaddon_clean_decoded( $value ) {
+		if ( is_string( $value ) ) {
+			return sanitize_textarea_field( $value );
+		}
+
+		if ( is_array( $value ) || is_object( $value ) ) {
+			$clean = array();
+			foreach ( $value as $key => $item ) {
+				$clean[ is_string( $key ) ? sanitize_text_field( $key ) : $key ] = aaeaddon_clean_decoded( $item );
+			}
+
+			return is_object( $value ) ? (object) $clean : $clean;
+		}
+
+		return $value;
+	}
+}
+
+if ( ! function_exists( 'aaeaddon_clean_json_text' ) ) {
+	/**
+	 * The same for a setting that is stored as JSON text. Text that is already
+	 * clean, or that is not JSON, comes back unchanged.
+	 *
+	 * @param string $json Sanitized text from the request.
+	 * @return string
+	 */
+	function aaeaddon_clean_json_text( $json ) {
+		$data  = json_decode( (string) $json );
+		$clean = aaeaddon_clean_decoded( $data );
+
+		return wp_json_encode( $data ) === wp_json_encode( $clean )
+			? (string) $json
+			: (string) wp_json_encode( $clean, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
+	}
+}
+
 /**
  * Get database settings of a widget by widget id and element
  *

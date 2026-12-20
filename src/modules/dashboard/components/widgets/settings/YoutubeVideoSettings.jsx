@@ -25,6 +25,13 @@ const FormSchema = z.object({
   playlist_id: z.string().optional(),
 });
 
+// With plain permalinks the REST address already has a "?", so the rest of the
+// query has to join with "&".
+const youtubeRoute = (route, params) => {
+  const base = `${WCF_ADDONS_ADMIN.rest_root}aae-addon-yt/v1/${route}`;
+  return `${base}${base.includes("?") ? "&" : "?"}${new URLSearchParams(params)}`;
+};
+
 const YoutubeVideoSettings = () => {
   const dialogCloseRef = useRef(null);
   const form = useForm({
@@ -54,10 +61,13 @@ const YoutubeVideoSettings = () => {
     }
     try {
       const res = await fetch(
-        `${WCF_ADDONS_ADMIN.home_url}wp-json/aae-addon-yt/v1/status?key=${key}`,
+        youtubeRoute("status", { key }),
         {
           method: "GET",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            "X-WP-Nonce": WCF_ADDONS_ADMIN.rest_nonce,
+          },
         }
       );
 
@@ -98,10 +108,13 @@ const YoutubeVideoSettings = () => {
     }
     try {
       const res = await fetch(
-        `${WCF_ADDONS_ADMIN.home_url}wp-json/aae-addon-yt/v1/playlist-status?key=${apiKey}&playlistId=${id}`,
+        youtubeRoute("playlist-status", { key: apiKey, playlistId: id }),
         {
           method: "GET",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            "X-WP-Nonce": WCF_ADDONS_ADMIN.rest_nonce,
+          },
         }
       );
 

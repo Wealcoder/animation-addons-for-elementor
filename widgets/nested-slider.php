@@ -349,7 +349,7 @@ class Nested_Slider extends Widget_Nested_Base {
 					'role'                 => 'region',
 					'aria-roledescription' => 'carousel',
 					'aria-label'           => $settings['carousel_name'],
-				'data-settings'        => json_encode( $slider_settings ),   //phpcs:ignore
+				'data-settings'        => wp_json_encode( $slider_settings ),
 				),
 				'carousel-inside-wrapper'  => array(
 					'class'     => 'swiper-wrapper',

@@ -1080,7 +1080,7 @@ class Filterable_Slider extends Widget_Base
 			'slider-wrapper',
 			[
 				'class'         => ['slider-wrapper'],
-				'data-settings' => json_encode($slider_settings), //phpcs:ignore
+				'data-settings' => wp_json_encode($slider_settings),
 			]
 		);
 

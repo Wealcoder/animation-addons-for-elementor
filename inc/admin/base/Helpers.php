@@ -153,7 +153,7 @@ class Helpers {
 	 */
 	public static function write_to_file( $content, $file_path ) {
 		// Verify WP file-system credentials.
-		$verified_credentials = self::check_wp_filesystem_credentials();
+		$verified_credentials = self::check_wp_filesystem_credentials( dirname( $file_path ) );
 
 		if ( is_wp_error( $verified_credentials ) ) {
 			return $verified_credentials;
@@ -188,7 +188,7 @@ class Helpers {
 	 */
 	public static function append_to_file( $content, $file_path, $separator_text = '' ) {
 		// Verify WP file-system credentials.
-		$verified_credentials = self::check_wp_filesystem_credentials();
+		$verified_credentials = self::check_wp_filesystem_credentials( dirname( $file_path ) );
 
 		if ( is_wp_error( $verified_credentials ) ) {
 			return $verified_credentials;
@@ -228,7 +228,7 @@ class Helpers {
 	 */
 	public static function data_from_file( $file_path ) {
 		// Verify WP file-system credentials.
-		$verified_credentials = self::check_wp_filesystem_credentials();
+		$verified_credentials = self::check_wp_filesystem_credentials( dirname( $file_path ) );
 
 		if ( is_wp_error( $verified_credentials ) ) {
 			return $verified_credentials;
@@ -269,11 +269,12 @@ class Helpers {
 	/**
 	 * Helper function: check for WP file-system credentials needed for reading and writing to a file.
 	 *
+	 * @param string $dir Folder of the file that is read or written.
 	 * @return boolean|WP_Error
 	 */
-	private static function check_wp_filesystem_credentials() {
+	private static function check_wp_filesystem_credentials( $dir ) {
 		// Check if the file-system method is 'direct', if not display an error.
-		if ( ! ( 'direct' === get_filesystem_method() ) ) {
+		if ( ! ( 'direct' === get_filesystem_method( array(), $dir ) ) ) {
 			return new \WP_Error(
 				'no_direct_file_access',
 				sprintf( /* translators: %1$s and %2$s - strong HTML tags, %3$s - HTML link to a doc page. */
@@ -291,7 +292,7 @@ class Helpers {
 		// Get user credentials for WP file-system API.
 		$demo_import_page_url = wp_nonce_url( $plugin_page_setup['parent_slug'] . '?page=' . $plugin_page_setup['menu_slug'], $plugin_page_setup['menu_slug'] );
 
-		if ( false === ( $creds = request_filesystem_credentials( $demo_import_page_url, '', false, false, null ) ) ) {
+		if ( false === ( $creds = request_filesystem_credentials( $demo_import_page_url, '', false, $dir, null ) ) ) {
 			return new \WP_error(
 				'filesystem_credentials_could_not_be_retrieved',
 				__( 'An error occurred while retrieving reading/writing permissions to your server (could not retrieve WP filesystem credentials)!', 'animation-addons-for-elementor' )
@@ -299,7 +300,7 @@ class Helpers {
 		}
 
 		// Now we have credentials, try to get the wp_filesystem running.
-		if ( ! WP_Filesystem( $creds ) ) {
+		if ( ! WP_Filesystem( $creds, $dir ) ) {
 			return new \WP_Error(
 				'wrong_login_credentials',
 				__( 'Your WordPress login credentials don\'t allow to use WP_Filesystem!', 'animation-addons-for-elementor' )
@@ -533,7 +534,7 @@ class Helpers {
 	 * @param string $message Human readable state.
 	 */
 	public static function set_import_state( $message ) {
-		update_option( 'aaeaddon_template_import_state', (string) $message, false );
+		update_option( 'aaeaddon_template_import_state', sanitize_text_field( (string) $message ), false );
 	}
 
 
@@ -938,7 +939,7 @@ class Helpers {
 		$entries = self::get_failed_attachment_entries();
 		$n       = isset( $entries[ $attachment_url ] ) ? $entries[ $attachment_url ]['n'] + 1 : 1;
 
-		$entries[ $attachment_url ] = [ 'n' => $n, 'why' => substr( (string) $reason, 0, 200 ) ];
+		$entries[ $attachment_url ] = [ 'n' => $n, 'why' => substr( sanitize_text_field( (string) $reason ), 0, 200 ) ];
 
 		set_transient( self::FAILED_ATTACHMENT_TRANSIENT, $entries, HOUR_IN_SECONDS );
 	}

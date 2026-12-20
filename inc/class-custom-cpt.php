@@ -155,7 +155,7 @@ class CustomCpt_Lite {
             foreach($cpt_posts as $item)
             {   
                 if(isset($item['meta_data']['post_type_key']) && $item['meta_data']['post_type_key'] !=''){
-                    $meta = $item['meta_data'];                   
+                    $meta = aaeaddon_clean_decoded( $item['meta_data'] );                   
                     $args = [
                         'public' => true
                     ]; 
@@ -303,7 +303,7 @@ class CustomCpt_Lite {
              {  
                
                  if(isset($item['meta_data']['taxonomy_key']) && $item['meta_data']['taxonomy_key'] !=''){
-                     $meta = $item['meta_data'];                   
+                     $meta = aaeaddon_clean_decoded( $item['meta_data'] );                   
                      $args = [
                          'public' => true
                      ]; 

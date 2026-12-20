@@ -1291,7 +1291,7 @@ class Team_Slider extends Widget_Base
 			'wrapper',
 			[
 				'class'         => ['helo_team_wrapper'],
-				'data-settings' => json_encode($slider_settings), //phpcs:ignore
+				'data-settings' => wp_json_encode($slider_settings),
 			]
 		);
 
@@ -1306,7 +1306,7 @@ class Team_Slider extends Widget_Base
 			'thumb-wrapper',
 			[
 				'class'         => ['team_thumb_wrapper'],
-				'data-settings' => json_encode($slider_thumb_settings), //phpcs:ignore
+				'data-settings' => wp_json_encode($slider_thumb_settings),
 			]
 		);
 

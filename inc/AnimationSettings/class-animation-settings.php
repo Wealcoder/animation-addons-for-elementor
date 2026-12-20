@@ -2184,8 +2184,8 @@ class Animation_Settings {
 	public function ajax_save(): void {
 		$this->guard();
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- guard() above runs check_ajax_referer() and current_user_can(); the value is a JSON string, decoded below and run through self::sanitize() before anything is stored.
-		$raw = isset( $_POST['settings'] ) ? wp_unslash( $_POST['settings'] ) : '';
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() above runs check_ajax_referer() and current_user_can(); every decoded value goes through self::sanitize() below.
+		$raw = isset( $_POST['settings'] ) ? sanitize_text_field( wp_unslash( $_POST['settings'] ) ) : '';
 
 		// The payload arrives as a JSON string (nested arrays don't survive
 		// urlencoded POST cleanly), so decode before sanitizing.

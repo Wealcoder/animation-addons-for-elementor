@@ -330,7 +330,7 @@
                 .catch((error) => {
                     console.error('No-reload switch failed, using page reload:', error);
                     // Fallback to page reload
-                    this.openTemplateEditorWithReload(templateId);
+                    this.openTemplateEditorWithReload(templateId, baseId);
                 });
         }
 
@@ -358,10 +358,11 @@
             });
         }
 
-        openTemplateEditorWithReload(templateId) {
+        openTemplateEditorWithReload(templateId, baseId) {
             // Fallback: Use active-document parameter with page reload
-            const currentPostId = elementor.config.document.id;
-            const editUrl = `${window.location.origin}/wp-admin/post.php?post=${currentPostId}&action=elementor&active-document=${templateId}`;
+            // The failed switch may already have made the template the current document.
+            const currentPostId = baseId || elementor.config.document.id;
+            const editUrl = `${window.location.origin}${window.location.pathname}?post=${currentPostId}&action=elementor&active-document=${templateId}`;
             
             setTimeout(() => {
                 window.location.href = editUrl;

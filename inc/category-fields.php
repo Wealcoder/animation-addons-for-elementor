@@ -140,6 +140,18 @@ endif;
 add_action( 'edited_category', 'aaeaddon_save_category_light_custom_fields', 10, 2 );
 add_action( 'create_category', 'aaeaddon_save_category_light_custom_fields', 10, 2 );
 
+if ( ! function_exists( 'aaeaddon_clean_css_color' ) ) :
+/**
+ * A color that is safe to print in CSS: hex, a name, rgb()/rgba()/hsl()/hsla()
+ * or var(--name). Anything else becomes ''.
+ */
+function aaeaddon_clean_css_color( $color ) {
+    $color = is_scalar( $color ) ? trim( (string) $color ) : '';
+
+    return preg_match( '/^(#[0-9a-f]{3,8}|[a-z]+|(rgb|hsl)a?\([0-9a-z.,%\/ ]+\)|var\(--[\w-]+\))$/i', $color ) ? $color : '';
+}
+endif;
+
 if ( ! function_exists( 'aaeaddon_save_category_light_custom_fields' ) ) :
 function aaeaddon_save_category_light_custom_fields( $term_id, $tt_id = null ) {
     // 1) Nonce check
@@ -182,11 +194,8 @@ function aaeaddon_save_category_light_custom_fields( $term_id, $tt_id = null ) {
     $color_raw = isset( $_POST['aae_cat_color'] ) ? sanitize_text_field( wp_unslash( $_POST['aae_cat_color'] ) ) : '';
     $bg_raw    = isset( $_POST['aae_cat_bg_color'] ) ? sanitize_text_field( wp_unslash( $_POST['aae_cat_bg_color'] ) ) : '';
 
-    $color = sanitize_hex_color( $color_raw );
-    if ( null === $color ) { $color = sanitize_text_field( $color_raw ); }
-
-    $bg_color = sanitize_hex_color( $bg_raw );
-    if ( null === $bg_color ) { $bg_color = sanitize_text_field( $bg_raw ); }
+    $color    = aaeaddon_clean_css_color( $color_raw );
+    $bg_color = aaeaddon_clean_css_color( $bg_raw );
 
     // Save or delete when empty
     $additional !== '' ? update_term_meta( $term_id, 'aae_cate_additional_text', $additional ) : delete_term_meta( $term_id, 'aae_cate_additional_text' );
@@ -274,8 +283,8 @@ function aaeaddon_build_cat_badge_css()
 
     if (! empty($categories) && ! is_wp_error($categories)) {
         foreach ($categories as $category) {
-            $background_color = get_term_meta($category->term_id, 'aae_cat_bg_color', true);
-            $cat_color = get_term_meta($category->term_id, 'aae_cat_color', true);
+            $background_color = aaeaddon_clean_css_color(get_term_meta($category->term_id, 'aae_cat_bg_color', true));
+            $cat_color = aaeaddon_clean_css_color(get_term_meta($category->term_id, 'aae_cat_color', true));
             if ($background_color) {
                 $custom_css .= sprintf('
                 .aae-cat-%1$s {

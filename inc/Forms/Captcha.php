@@ -65,8 +65,8 @@ final class Captcha {
 		update_option(
 			self::OPTION_KEYS,
 			[
-				'site_key'   => trim( $site_key ),
-				'secret_key' => trim( $secret_key ),
+				'site_key'   => sanitize_text_field( $site_key ),
+				'secret_key' => sanitize_text_field( $secret_key ),
 			],
 			false
 		);

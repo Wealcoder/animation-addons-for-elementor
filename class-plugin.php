@@ -418,7 +418,7 @@ class Plugin
 					'nonce'          => Nonce::create( Nonce::TEMPLATE_LIBRARY ),
 					'dashboard_link' => admin_url('admin.php?page=aaeaddon_settings'),
 					'config'         => apply_filters('wcf_addons_editor_config', array()), // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
-					'pro_installed'  => file_exists(WP_PLUGIN_DIR . '/animation-addons-for-elementor-pro/animation-addons-for-elementor-pro'), // change below code at version 2.5.9
+					'pro_installed'  => file_exists(WP_PLUGIN_DIR . '/animation-addons-for-elementor-pro/animation-addons-for-elementor-pro.php'),
 					'pro_active' 	 => aaeaddon_pro_defined( 'VERSION' ),
 					// Whether THIS editor can insert a V4 (atomic) block: Elementor's
 					// atomic experiment is on. Decides the Version filter's default
@@ -442,10 +442,12 @@ class Plugin
 						'consent_both'    => esc_html__( 'One answer for both', 'animation-addons-for-elementor' ),
 						'consent_also'    => esc_html__( 'This also allows the starter templates on themecrowdy.com. An import there sends your site address and downloads the files of the template you chose.', 'animation-addons-for-elementor' ),
 						'consent_choice'  => esc_html__( 'You decide', 'animation-addons-for-elementor' ),
-						'consent_note'    => esc_html__( 'Nothing is sent until you allow it. You can stop it on the Starter Templates screen.', 'animation-addons-for-elementor' ),
+						'consent_note'    => esc_html__( 'Nothing is sent until you allow it. You can stop it here at any time.', 'animation-addons-for-elementor' ),
 						'consent_privacy' => esc_html__( 'Privacy policy', 'animation-addons-for-elementor' ),
 						'consent_allow'   => esc_html__( 'Allow and show the library', 'animation-addons-for-elementor' ),
 						'consent_admin'   => esc_html__( 'Ask an administrator of this site to allow it.', 'animation-addons-for-elementor' ),
+						'consent_on'      => esc_html__( 'This site loads sections, pages and starter templates from our servers.', 'animation-addons-for-elementor' ),
+						'consent_stop'    => esc_html__( 'Stop loading', 'animation-addons-for-elementor' ),
 						'consent_failed'  => esc_html__( 'Could not save your choice. Reload the editor and try again.', 'animation-addons-for-elementor' ),
 						'needs_v4'        => esc_html__( 'Needs Elementor V4 (atomic elements) to insert', 'animation-addons-for-elementor' ),
 						'v4'              => esc_html__( 'V4', 'animation-addons-for-elementor' ),
@@ -1328,6 +1330,9 @@ class Plugin
 			// can reach Finish (which completes it) and then go back a step.
 			if (get_option('aaeaddon_setup_wizard') !== 'complete' || wp_doing_ajax()) {
 				require_once AAEADDON_PATH . 'inc/admin/setup-wizard.php';
+			} else {
+				// Friendly screen when someone opens a bookmarked wizard URL after setup is complete.
+				add_action( 'admin_menu', array( $this, 'register_setup_complete_page' ), 999 );
 			}
 			require_once AAEADDON_PATH . 'inc/admin/dashboard.php';
 		}
@@ -2022,6 +2027,80 @@ class Plugin
 		add_filter('wpml_elementor_widgets_to_translate', [WPML\WPML_Manager::class, 'add_widgets_to_translate']);
 		// A translation WPML just wrote must not render from Elementor's cache of the previous one.
 		add_action('wpml_pb_finished_adding_string_translations', [WPML\WPML_Manager::class, 'invalidate_render_cache'], 20, 1);
+	}
+
+	/**
+	 * Register a hidden submenu screen for the setup wizard URL once setup is done,
+	 * so bookmarks/back-button visits show a friendly card instead of a 404 error.
+	 */
+	public function register_setup_complete_page()
+	{
+		$hook = add_submenu_page(
+			'',
+			esc_html__( 'Setup Complete — Animation Addons', 'animation-addons-for-elementor' ),
+			'',
+			'manage_options',
+			'aaeaddon_setup_page',
+			array( $this, 'render_setup_complete_page' )
+		);
+
+		// WordPress finds no title for a page without a parent menu, so the browser tab would be empty.
+		add_action( 'load-' . $hook, static function () {
+			$GLOBALS['title'] = __( 'Setup Complete — Animation Addons', 'animation-addons-for-elementor' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- the title of our own page.
+		} );
+	}
+
+	/**
+	 * Render the branded "Already Set Up" card.
+	 */
+	public function render_setup_complete_page()
+	{
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You do not have permission to access this page.', 'animation-addons-for-elementor' ) );
+		}
+
+		$dashboard_url = admin_url( 'admin.php?page=aaeaddon_settings' );
+		$templates_url = admin_url( 'admin.php?page=aaeaddon_settings&tab=stater-template' );
+		$plugins_url   = admin_url( 'plugins.php' );
+		?>
+		<style>
+			.aae-sd-wrap{display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 140px);padding:32px 16px;box-sizing:border-box}
+			.aae-sd-card{position:relative;width:100%;max-width:520px;padding:44px 40px 36px;border-radius:20px;border:1px solid #EBE7F2;background:radial-gradient(120% 80% at 50% 0%,#FFF3EC 0%,#F7F4FF 42%,#FFFFFF 100%);box-shadow:0 24px 60px -28px rgba(28,24,54,.22),0 1px 0 rgba(255,255,255,.9) inset;text-align:center;box-sizing:border-box}
+			.aae-sd-badge{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;margin:0 auto 20px;border-radius:50%;background:linear-gradient(135deg,#2BB673 0%,#169359 100%);box-shadow:0 0 0 8px #DDF5EA,0 14px 26px -12px rgba(22,147,89,.65);color:#fff}
+			.aae-sd-pill{display:inline-block;margin:0 0 12px;padding:4px 12px;border-radius:999px;background:rgba(232,65,24,.1);color:#D9431C;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+			.aae-sd-card h1{margin:0 0 10px;padding:0;font-size:26px;font-weight:700;line-height:1.25;letter-spacing:-.02em;color:#15151C}
+			.aae-sd-card p{margin:0 auto 28px;max-width:390px;font-size:14.5px;line-height:1.6;color:#555562}
+			.aae-sd-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:20px}
+			.aae-sd-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:11px;font-size:14px;font-weight:600;text-decoration:none;transition:transform 160ms ease,box-shadow 180ms ease,background 180ms ease,border-color 150ms ease,color 150ms ease;box-sizing:border-box}
+			.aae-sd-btn--primary{color:#fff!important;background:linear-gradient(135deg,#FF6A1A 0%,#E84118 58%,#C82B5A 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 8px 20px -8px rgba(232,65,24,.6)}
+			.aae-sd-btn--primary:hover{color:#fff!important;background:linear-gradient(135deg,#FF7D2E 0%,#F03E2E 48%,#D92B6B 100%);transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 12px 24px -8px rgba(217,43,107,.6)}
+			.aae-sd-btn--secondary{color:#26262E!important;background:#fff;border:1px solid #D9D8E0}
+			.aae-sd-btn--secondary:hover{color:#E84118!important;border-color:rgba(232,65,24,.45);background:#FFF8F6;transform:translateY(-1px)}
+			.aae-sd-back{display:inline-block;font-size:13px;color:#6E6E7C!important;text-decoration:none}
+			.aae-sd-back:hover{color:#15151C!important;text-decoration:underline}
+			@media(max-width:520px){.aae-sd-card{padding:34px 22px 28px}.aae-sd-btn{width:100%}}
+		</style>
+		<div class="wrap aae-sd-wrap">
+			<div class="aae-sd-card">
+				<div class="aae-sd-badge" aria-hidden="true">
+					<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+				</div>
+				<div><span class="aae-sd-pill"><?php echo esc_html__( 'Setup Complete', 'animation-addons-for-elementor' ); ?></span></div>
+				<h1><?php echo esc_html__( 'Animation Addons is already set up', 'animation-addons-for-elementor' ); ?></h1>
+				<p><?php echo esc_html__( 'Your site is ready to go. Manage widgets, extensions, templates and settings anytime from the dashboard.', 'animation-addons-for-elementor' ); ?></p>
+				<div class="aae-sd-actions">
+					<a class="aae-sd-btn aae-sd-btn--primary" href="<?php echo esc_url( $dashboard_url ); ?>">
+						<?php echo esc_html__( 'Go to Dashboard', 'animation-addons-for-elementor' ); ?>
+						<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+					</a>
+					<a class="aae-sd-btn aae-sd-btn--secondary" href="<?php echo esc_url( $templates_url ); ?>">
+						<?php echo esc_html__( 'Browse Templates', 'animation-addons-for-elementor' ); ?>
+					</a>
+				</div>
+				<a class="aae-sd-back" href="<?php echo esc_url( $plugins_url ); ?>"><?php echo esc_html__( 'Back to Plugins', 'animation-addons-for-elementor' ); ?></a>
+			</div>
+		</div>
+		<?php
 	}
 }
 

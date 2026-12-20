@@ -70,7 +70,7 @@ class Webhook extends Action_Base {
 		if ( is_wp_error( $response ) ) {
 			return [
 				'success'  => false,
-				'message'  => 'Webhook transport error: ' . $response->get_error_message(),
+				'message'  => 'Webhook transport error: ' . sanitize_text_field( $response->get_error_message() ),
 				'request'  => $request_snapshot,
 				'response' => [],
 			];
@@ -87,7 +87,8 @@ class Webhook extends Action_Base {
 			'request'  => $request_snapshot,
 			'response' => [
 				'code' => $code,
-				'body' => mb_substr( (string) wp_remote_retrieve_body( $response ), 0, 500 ),
+				// Stored in the action log, so only as plain text.
+				'body' => sanitize_textarea_field( mb_substr( (string) wp_remote_retrieve_body( $response ), 0, 500 ) ),
 			],
 		];
 	}

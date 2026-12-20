@@ -1289,7 +1289,7 @@ class Image_Box_Slider extends Widget_Base {
 			'wrapper',
 			[
 				'class'         => 'wcf__slider-wrapper wcf__image-box-slider',
-				'data-settings' => json_encode( $slider_settings ), //phpcs:ignore
+				'data-settings' => wp_json_encode( $slider_settings ),
 			]
 		);
 		?>

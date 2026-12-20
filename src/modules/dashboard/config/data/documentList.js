@@ -4,24 +4,24 @@ import IconGeneralExtensions from "../../../../../public/images/documentation/ic
 
 export const DocumentList = [
   {
-    title: "Typewriter",
+    title: "Form",
     subTitle:
-      "The Typewriter Widget in Animation Addons for Elementor adds engaging...",
-    url: "https://animation-addons.com/docs/animations-widgets/typewriter",
-    icon: IconGsapExtensions,
-  },
-  {
-    title: "Animated Text",
-    subTitle:
-      "Animated text in Elementor addon lets users easily add dynamic text effects...",
-    url: "https://animation-addons.com/docs/animations-widgets/animated-text",
+      "Build contact and multi-step forms with the Atomic (V4) Form...",
+    url: "https://animation-addons.com/docs/v4-elements/form/",
     icon: IconAnimationWidgets,
   },
   {
-    title: "Animated Heading",
+    title: "Connect ChatGPT or Claude (MCP)",
     subTitle:
-      "Reveal headings word by word, line by line or character by character...",
-    url: "https://animation-addons.com/docs/animations-widgets/animated-heading/",
+      "With Pro: build pages by chatting with your AI app...",
+    url: "https://animation-addons.com/docs/getting-started/connect-ai-app/",
+    icon: IconGsapExtensions,
+  },
+  {
+    title: "Calculation",
+    subTitle:
+      "Show a price or a total in a form that updates while visitors type...",
+    url: "https://animation-addons.com/docs/v4-elements/calculation/",
     icon: IconGeneralExtensions,
   },
 ];

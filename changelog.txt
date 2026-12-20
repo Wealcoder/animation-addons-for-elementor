@@ -5,8 +5,31 @@
 
   - **Added:** Atomic (V4): settings that have a help text show a help icon next to their name. Hover over it, or reach it with the keyboard, to read the text.
   - **Added:** Atomic (V4): a "Read the guide" link at the bottom of the panel opens the guide of the selected widget in a new tab.
+  - **Changed:** "Stop loading" is now at the top of Starter Templates, Page Import, the template library in the editor and the presets window. Before, it was below the list and hard to reach, or missing in the library.
+  - **Changed:** Atomic (V4): the Presets box in the panel has a clearer design and shows how many designs there are.
+  - **Changed:** Page Import: the logo goes back to the page list, like the "Back to page" button.
+  - **Changed:** Dashboard: the documentation and blog cards show the newest guides and posts.
+  - **Changed:** Opening the Setup Wizard address after the setup is complete now shows a short page with links, not an error.
   - **Fixed:** Atomic (V4) forms: "Decimal places" of the Calculation field and "Number of stars" of the Rating field had no input box.
+  - **Fixed:** Starter templates: the site settings of a template are sanitized before they are saved.
+  - **Fixed:** Forms: the answer of your webhook is saved in the log as plain text only.
+  - **Fixed:** Starter templates: a code snippet that comes with a template is imported switched off, and only media file types are downloaded.
+  - **Fixed:** Starter templates: an import can no longer change site settings through a Customizer changeset, and code snippets of WPCode and Elementor Pro are imported as drafts.
+  - **Fixed:** Starter templates and the template library: content from our template server is cleaned before it is saved, for every user. Scripts are removed; icons, maps, styles and form fields stay.
+  - **Fixed:** Starter templates: a downloaded image is checked before it is kept, an SVG is cleaned, and script code in a Lottie file is removed.
+  - **Fixed:** Starter templates: an import no longer lowers the memory limit of a host that allows more than 1 GB.
+  - **Fixed:** Migration: a restored backup file is cleaned, for every user.
+  - **Fixed:** ZIP uploads: an archive that holds a link to another file is refused, and server settings files are never accepted from an archive or a form.
+  - **Fixed:** WordPress 7.2: an SVG icon with an open tag, or with its own style block, no longer hides the rest of the template.
+  - **Fixed:** Pages and imported templates keep see-through colors and pictures that are written into the HTML.
+  - **Fixed:** CPT Builder, Custom Fonts, Scroll Smoother and dashboard settings: the saved data is now also sanitized after it is decoded, and the CPT Builder only changes its own entries.
+  - **Fixed:** Category colors: only real color values are saved and printed.
+  - **Fixed:** Theme Builder: a new popup saved its effect as the click selector.
+  - **Fixed:** Custom Icons and Custom Fonts: uploaded icon names are cleaned, and the requests only accept an icon pack or a font.
+  - **Fixed:** Loop Builder: "Edit Template" right after a template is made opened it without the page, so there was no "Save & Back" button.
+  - **Fixed:** Starter templates, Forms and the Loop Builder no longer expect the default folders of WordPress, so they also work when WordPress is in a subfolder or the uploads folder is somewhere else.
   - **Fixed:** Atomic (V4): removing an element in the editor could cause a JavaScript error when Animation Addons Pro was not active.
+  - **Fixed:** Template library in the editor: with Animation Addons Pro installed but not active, the button now says "Activate" and no longer "Go Premium".
   - **Fixed:** Dashboard: the documentation link of Liquid Glass opened a page that does not exist.
 
 = 🌀 Animation Addons for Elementor v4.2.18 – 19th December 2026

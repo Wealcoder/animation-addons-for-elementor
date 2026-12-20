@@ -618,6 +618,19 @@ final class Migration {
 				$ignored++;
 				continue;
 			}
+			// A file from outside is never trusted, whoever uploads it. No setting
+			// in the key map holds HTML or code, so a real backup is not changed.
+			$value = map_deep(
+				$value,
+				static function ( $item ) {
+					if ( ! is_string( $item ) ) {
+						return $item;
+					}
+					$item = aaeaddon_clean_json_text( $item );
+
+					return false !== strpos( $item, '<' ) ? wp_kses_post( $item ) : $item;
+				}
+			);
 			Key_Bridge::update_option( $name, $value );
 			$restored++;
 		}
@@ -669,7 +682,7 @@ final class Migration {
 		// itself, so the verification is stated where the read is.
 		check_ajax_referer( Nonce::action( self::NONCE, 'nonce' ), 'nonce' );
 		self::guard();
-		$raw = isset( $_POST['payload'] ) ? wp_unslash( $_POST['payload'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON, decoded and validated below.
+		$raw = isset( $_POST['payload'] ) ? wp_unslash( $_POST['payload'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- a JSON backup; import() accepts known setting names only and cleans every value after decoding.
 		if ( ! is_string( $raw ) || strlen( $raw ) > 2 * MB_IN_BYTES ) {
 			wp_send_json_error( array( 'message' => __( 'The backup file is too large or unreadable.', 'animation-addons-for-elementor' ) ) );
 		}

@@ -585,7 +585,7 @@ class Brand_Slider extends Widget_Base {
 			'wrapper',
 			array(
 				'class'         => array( 'wcf__slider-wrapper wcf--brand-slider-wrapper', $class_slide_width ),
-				'data-settings' => json_encode( $slider_settings ), //phpcs:ignore
+				'data-settings' => wp_json_encode( $slider_settings ),
 			)
 		);
 

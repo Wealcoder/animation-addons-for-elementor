@@ -91,7 +91,7 @@ const GENERAL_TAGS = [
 ];
 
 const isProActive = () => !!window.AAE_PRESET_CONFIG?.proActive;
-const restRoot = () => window.wpApiSettings?.root || "/wp-json/";
+const restRoot = () => window.wpApiSettings?.root || window.AAE_PRESET_CONFIG?.restRoot || "";
 const restNonce = () => window.wpApiSettings?.nonce || "";
 
 const callAdminRest = async (path, body) => {
@@ -241,7 +241,8 @@ const typeOfContainer = (container) => {
 };
 
 const stripHtml = (html) => {
-  const div = document.createElement("div");
+  // A separate, inert document: nothing inside it loads or runs.
+  const div = document.implementation.createHTMLDocument("").createElement("div");
   div.innerHTML = String(html || "");
   return (div.textContent || "").trim();
 };

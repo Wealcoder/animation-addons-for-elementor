@@ -260,7 +260,7 @@
         }
 
         loadMorePosts($container, settings, page) {
-            const ajaxUrl = typeof wcf_addons_frontend !== 'undefined' ? wcf_addons_frontend.ajax_url : '/wp-admin/admin-ajax.php';
+            const ajaxUrl = wcf_addons_frontend.ajax_url;
             const nonce = settings.nonce || (typeof wcf_addons_frontend !== 'undefined' ? wcf_addons_frontend.nonce : '');
             
             this.log('Load more posts AJAX', {
@@ -286,7 +286,7 @@
             $container.addClass('ajax-loading');
             
             const newSettings = {...settings, paged: page};
-            const ajaxUrl = typeof wcf_addons_frontend !== 'undefined' ? wcf_addons_frontend.ajax_url : '/wp-admin/admin-ajax.php';
+            const ajaxUrl = wcf_addons_frontend.ajax_url;
             const nonce = settings.nonce || (typeof wcf_addons_frontend !== 'undefined' ? wcf_addons_frontend.nonce : '');
             
             this.log('AJAX request', {

@@ -1057,7 +1057,7 @@ class Advanced_Testimonial extends Widget_Base
 			'wrapper',
 			[
 				'class'         => ['wcf__t_slider-wrapper aae--a-testimonial', 'style-' . $settings['element_list']],
-				'data-settings' => json_encode($slider_settings), //phpcs:ignore
+				'data-settings' => wp_json_encode($slider_settings),
 			]
 		);
 

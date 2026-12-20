@@ -319,9 +319,14 @@ class OneClickImport
 			);
 		}
 
-		// Try to update PHP memory limit (so that it does not run out of it).
-		// phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
-		ini_set('memory_limit', Helpers::apply_filters('aaeaddon/st/import_memory_limit', '1024M'));
+		// Ask for more memory for this request. WordPress only ever raises the
+		// limit, so a host that already allows more keeps its own value.
+		$memory_limit = static function () {
+			return Helpers::apply_filters('aaeaddon/st/import_memory_limit', '1024M');
+		};
+		add_filter('admin_memory_limit', $memory_limit);
+		wp_raise_memory_limit('admin');
+		remove_filter('admin_memory_limit', $memory_limit);
 
 		// An attachment is streamed to disk inside THIS request, so the
 		// importer's 60-second HTTP timeout only means something if PHP is
