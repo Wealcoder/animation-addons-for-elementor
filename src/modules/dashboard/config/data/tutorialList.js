@@ -5,10 +5,8 @@ import TutorialThumb03 from "../../../../../public/images/tutorials/tutorial-thu
 /**
  * The Tutorial card's three rows.
  *
- * `videoUrl` is the short youtu.be form without the `?si=` share token:
- * VideoDialog's toYoutubeEmbedUrl() rebuilds the embed from the id alone, so
- * the token would be stripped anyway and only makes these lines harder to
- * diff against the real channel.
+ * `videoUrl` is the short youtu.be form without the `?si=` share token. Each
+ * row links to it in a new tab (lib/youtube.js); nothing plays in wp-admin.
  *
  * Note API_ENDPOINTS.tutorials is null, so useRemoteData never fetches over
  * this — the list below IS the shipped content, not a fallback. Titles and

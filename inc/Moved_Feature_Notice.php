@@ -20,12 +20,75 @@ final class Moved_Feature_Notice {
 	const USER_META = 'aaeaddon_snippets_moved_notice_dismissed';
 	const ACTION    = 'aaeaddon_dismiss_snippets_notice';
 
+	/** The meta keys a saved snippet is made of. */
+	const LOCKED_META_KEYS = array( 'code_type', 'load_location', 'code_content', 'is_active', 'priority', 'visibility_page', 'visibility_page_list' );
+
 	public static function init() {
+		self::lock_saved_snippets();
 		if ( ! is_admin() ) {
 			return;
 		}
 		add_action( 'admin_notices', array( __CLASS__, 'render' ) );
 		add_action( 'admin_post_' . self::ACTION, array( __CLASS__, 'dismiss' ) );
+	}
+
+	/**
+	 * Keeps the snippets saved by older versions locked while nothing else
+	 * owns them.
+	 *
+	 * Up to 4.2.19 the free plugin registered the snippet post type with every
+	 * capability set to manage_options and refused the generic custom-field
+	 * paths (admin-ajax add-meta, post.php, XML-RPC) for the snippet keys.
+	 * Without a registered type WordPress lets anyone with edit_others_posts
+	 * edit those posts, so an Editor could rewrite a stored snippet that Pro
+	 * would later run. The type registered here has no screen, no REST route
+	 * and no front-end URL; it only keeps the stored rows as locked as they
+	 * were. Pro 4.5.2 and newer register their own type first.
+	 */
+	private static function lock_saved_snippets() {
+		foreach ( self::LOCKED_META_KEYS as $meta_key ) {
+			add_filter( 'auth_post_meta_' . $meta_key . '_for_' . self::POST_TYPE, '__return_false' );
+		}
+		add_action( 'init', array( __CLASS__, 'register_locked_type' ), 99 );
+	}
+
+	public static function register_locked_type() {
+		if ( post_type_exists( self::POST_TYPE ) ) {
+			return;
+		}
+		register_post_type(
+			self::POST_TYPE,
+			array(
+				'label'               => 'Code Snippet',
+				'supports'            => array( 'title' ),
+				'public'              => false,
+				'show_ui'             => false,
+				'show_in_menu'        => false,
+				'show_in_admin_bar'   => false,
+				'show_in_nav_menus'   => false,
+				'show_in_rest'        => false,
+				'can_export'          => false,
+				'has_archive'         => false,
+				'rewrite'             => false,
+				'query_var'           => false,
+				'exclude_from_search' => true,
+				'publicly_queryable'  => false,
+				'delete_with_user'    => false,
+				'capability_type'     => 'page',
+				'capabilities'        => array(
+					'edit_post'          => 'manage_options',
+					'read_post'          => 'manage_options',
+					'delete_post'        => 'manage_options',
+					'edit_posts'         => 'manage_options',
+					'edit_others_posts'  => 'manage_options',
+					'publish_posts'      => 'manage_options',
+					'read_private_posts' => 'manage_options',
+					'delete_posts'       => 'manage_options',
+					'create_posts'       => 'manage_options',
+				),
+				'map_meta_cap'        => false,
+			)
+		);
 	}
 
 	/** Pro 4.5.2 and newer ship the feature themselves. */

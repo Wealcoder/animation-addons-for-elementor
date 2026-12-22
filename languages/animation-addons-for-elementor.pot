@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T09:25:14+00:00\n"
+"POT-Creation-Date: 2026-12-22T10:12:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: animation-addons-for-elementor\n"
@@ -3511,7 +3511,6 @@ msgstr ""
 
 #: inc/Aaeaddon_Post_Handler_Legacy_Trait.php:180
 #: inc/Aaeaddon_Post_Handler_Trait.php:176
-#: src/modules/dashboard/components/dashboard/Tutorial-old.jsx:47
 msgid "play"
 msgstr ""
 
@@ -9815,7 +9814,7 @@ msgid "That file is not an Animation Addons backup."
 msgstr ""
 
 #: inc/Compat/Migration.php:727
-#: inc/Moved_Feature_Notice.php:95
+#: inc/Moved_Feature_Notice.php:158
 msgid "You are not allowed to do that."
 msgstr ""
 
@@ -11686,22 +11685,22 @@ msgid "AAE Layout Manager"
 msgstr ""
 
 #. translators: %d: number of saved code snippets.
-#: inc/Moved_Feature_Notice.php:71
+#: inc/Moved_Feature_Notice.php:134
 #, php-format
 msgid "Animation Addons: Code Snippets is no longer part of the free plugin. Your %d saved snippet is kept, but it does not run now."
 msgid_plural "Animation Addons: Code Snippets is no longer part of the free plugin. Your %d saved snippets are kept, but they do not run now."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/Moved_Feature_Notice.php:80
+#: inc/Moved_Feature_Notice.php:143
 msgid "Update Animation Addons Pro to version 4.5.2 or newer to run them again."
 msgstr ""
 
-#: inc/Moved_Feature_Notice.php:81
+#: inc/Moved_Feature_Notice.php:144
 msgid "Animation Addons Pro 4.5.2 or newer runs them again. Nothing was deleted."
 msgstr ""
 
-#: inc/Moved_Feature_Notice.php:88
+#: inc/Moved_Feature_Notice.php:151
 #: src/modules/dashboard/components/shared/AtomicOptInNotice.jsx:282
 msgid "Dismiss"
 msgstr ""
@@ -17946,7 +17945,7 @@ msgid "Video Posts Tab"
 msgstr ""
 
 #: widgets/video-posts-tab.php:401
-#: src/modules/dashboard/components/dashboard/Tutorial.jsx:44
+#: src/modules/dashboard/components/dashboard/Tutorial.jsx:36
 msgid "View All"
 msgstr ""
 
@@ -18598,14 +18597,6 @@ msgstr ""
 msgid "Join Our Community"
 msgstr ""
 
-#: src/modules/dashboard/components/dashboard/dialog/TutorialDialog.jsx:32
-msgid "Create Stunning Animated Websites"
-msgstr ""
-
-#: src/modules/dashboard/components/dashboard/dialog/VideoDialog.jsx:56
-msgid "Video player"
-msgstr ""
-
 #. translators: %s: plugin version number.
 #: src/modules/dashboard/components/dashboard/HeroBanner.jsx:39
 #, js-format
@@ -18694,28 +18685,12 @@ msgstr ""
 msgid "Feature description"
 msgstr ""
 
-#: src/modules/dashboard/components/dashboard/Tutorial-old.jsx:17
-msgid "Watch The Beginner's Guide on How to Use Animation Addons."
-msgstr ""
-
-#: src/modules/dashboard/components/dashboard/Tutorial-old.jsx:22
-msgid "Get started with ease by watching our step-by-step beginner's tutorial on Elementor."
-msgstr ""
-
-#: src/modules/dashboard/components/dashboard/Tutorial-old.jsx:33
-msgid "Watch Tutorials"
-msgstr ""
-
-#: src/modules/dashboard/components/dashboard/Tutorial-old.jsx:41
-msgid "thumbnail"
-msgstr ""
-
-#: src/modules/dashboard/components/dashboard/Tutorial.jsx:31
+#: src/modules/dashboard/components/dashboard/Tutorial.jsx:23
 msgid "Tutorial"
 msgstr ""
 
-#: src/modules/dashboard/components/dashboard/Tutorial.jsx:74
-msgid "Play tutorial"
+#: src/modules/dashboard/components/dashboard/Tutorial.jsx:67
+msgid "Watch tutorial on YouTube (opens in a new tab)"
 msgstr ""
 
 #: src/modules/dashboard/components/dashboard/VideoBanner.jsx:16

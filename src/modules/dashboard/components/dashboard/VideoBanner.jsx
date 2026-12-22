@@ -1,11 +1,11 @@
 import { __ } from "@wordpress/i18n";
-import { useState } from "react";
 import { RiPlayFill } from "react-icons/ri";
-import VideoDialog from "./dialog/VideoDialog";
+import { youtubeWatchUrl } from "@/lib/youtube";
 import VideoThumbnail from "../../../../../public/images/youtube_thumbnail.jpg";
 
 /**
- * The 40% half of the top row: a click-to-play tile sitting beside the hero.
+ * The 40% half of the top row: a tile beside the hero that opens the video on
+ * YouTube in a new tab (no player inside wp-admin).
  *
  * The play badge is kept on top of the thumbnail — the artwork carries no play
  * affordance of its own, so without it the tile reads as a static banner.
@@ -18,22 +18,14 @@ const VideoBanner = ({
     "animation-addons-for-elementor",
   ),
 }) => {
-  const [open, setOpen] = useState(false);
-
   return (
     <>
-      <div
-        role="button"
-        tabIndex={0}
+      <a
+        href={youtubeWatchUrl(videoUrl)}
+        target="_blank"
+        rel="noopener noreferrer"
         aria-label={title}
-        onClick={() => setOpen(true)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            setOpen(true);
-          }
-        }}
-        className="group relative h-full min-h-[220px] cursor-pointer overflow-hidden rounded-[10px]"
+        className="group relative block h-full min-h-[220px] cursor-pointer overflow-hidden rounded-[10px]"
       >
         <img
           src={thumbnail}
@@ -48,14 +40,7 @@ const VideoBanner = ({
             <RiPlayFill size={24} className="ms-0.5 rtl:rotate-180" />
           </span>
         </span>
-      </div>
-
-      <VideoDialog
-        open={open}
-        setOpen={setOpen}
-        videoUrl={videoUrl}
-        title={title}
-      />
+      </a>
     </>
   );
 };

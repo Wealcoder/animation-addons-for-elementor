@@ -164,7 +164,7 @@ Used by the Mailchimp widget with your own API key. When a visitor submits the f
 
 = 7. Video services =
 
-Used when a page shows a video from one of these services: the visitor's browser loads the player and poster image from it. The plugin's dashboard also plays its tutorial video from YouTube, only when you press play. For Vimeo, Dailymotion and VideoPress your server also sends the video address to get the poster image.
+Used when a page shows a video from one of these services: the visitor's browser loads the player and poster image from it. The plugin's dashboard links to its tutorial videos on YouTube; they open on youtube.com in a new tab, and nothing is loaded from YouTube inside your admin. For Vimeo, Dailymotion and VideoPress your server also sends the video address to get the poster image.
 
 * YouTube: [Terms](https://www.youtube.com/t/terms) | [Privacy](https://policies.google.com/privacy)
 * Vimeo: [Terms](https://vimeo.com/terms) | [Privacy](https://vimeo.com/privacy)
@@ -221,6 +221,7 @@ Vendored libraries:
 * Removed: Code Snippets is no longer part of the free plugin. Snippets you saved are kept, not deleted, and run again with Animation Addons Pro 4.5.2 or newer. Administrators of a site with saved snippets see a short notice that can be dismissed.
 * Changed: Template library in the editor: the preview shows a picture of the template, with a button that opens the live demo in a new tab. The demo site is no longer shown inside the editor.
 * Changed: Settings backup: a restored backup file is now checked and cleaned at every level, names and values, before anything is saved.
+* Changed: Dashboard: the tutorial videos open on YouTube in a new tab instead of playing inside the admin.
 
 = 4.2.19 =
 * Added: Atomic (V4): settings that have a help text show a help icon next to their name. Hover over it, or reach it with the keyboard, to read the text.

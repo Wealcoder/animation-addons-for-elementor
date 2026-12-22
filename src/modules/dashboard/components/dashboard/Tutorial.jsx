@@ -6,21 +6,13 @@ import { Separator } from "../ui/separator";
 import { TutorialList } from "@/config/data/tutorialList";
 import { API_ENDPOINTS } from "@/config/api";
 import { useRemoteData } from "@/hooks/useRemoteData";
-import VideoDialog from "./dialog/VideoDialog";
-import { useState } from "react";
+import { YOUTUBE_CHANNEL_URL, youtubeWatchUrl } from "@/lib/youtube";
 
 const Tutorial = () => {
   const { data: tutorials } = useRemoteData(
     API_ENDPOINTS.tutorials,
     TutorialList,
   );
-  const [open, setOpen] = useState(false);
-  const [activeVideo, setActiveVideo] = useState(tutorials[0]?.videoUrl);
-
-  const handlePlay = (videoUrl) => {
-    setActiveVideo(videoUrl);
-    setOpen(true);
-  };
 
   return (
     <div className="border rounded-2xl p-5 shadow-common">
@@ -33,9 +25,9 @@ const Tutorial = () => {
         </div>
         <div>
           <a
-            href={"https://www.youtube.com/@AnimationAddons"}
+            href={YOUTUBE_CHANNEL_URL}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className={cn(
               buttonVariants({ variant: "secondary", size: "sm" }),
               "me-1",
@@ -68,17 +60,18 @@ const Tutorial = () => {
                 <span className="hidden sm:inline text-sm text-text-secondary whitespace-nowrap">
                   {el.duration}
                 </span>
-                <button
-                  type="button"
-                  onClick={() => handlePlay(el.videoUrl)}
+                <a
+                  href={youtubeWatchUrl(el.videoUrl)}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={__(
-                    "Play tutorial",
+                    "Watch tutorial on YouTube (opens in a new tab)",
                     "animation-addons-for-elementor",
                   )}
                   className="w-8 h-8 rounded-full border bg-transparent cursor-pointer flex items-center justify-center text-icon-secondary hover:border-brand hover:text-brand"
                 >
                   <RiPlayFill size={14} className="rtl:rotate-180" />
-                </button>
+                </a>
               </div>
             </div>
             {i + 1 !== tutorials.length ? (
@@ -89,7 +82,6 @@ const Tutorial = () => {
           </div>
         ))}
       </div>
-      <VideoDialog open={open} setOpen={setOpen} videoUrl={activeVideo} />
     </div>
   );
 };
