@@ -222,6 +222,7 @@ Vendored libraries:
 * Changed: Template library in the editor: the preview shows a picture of the template, with a button that opens the live demo in a new tab. The demo site is no longer shown inside the editor.
 * Changed: Settings backup: a restored backup file is now checked and cleaned at every level, names and values, before anything is saved.
 * Changed: Dashboard: the tutorial videos open on YouTube in a new tab instead of playing inside the admin.
+* Changed: Starter templates, the plugin installer and the Mailchimp form settings now clean every name and value of the data they receive, at every level, before they use or save it.
 
 = 4.2.19 =
 * Added: Atomic (V4): settings that have a help text show a help icon next to their name. Hover over it, or reach it with the keyboard, to read the text.

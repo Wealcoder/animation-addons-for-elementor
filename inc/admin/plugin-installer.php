@@ -163,10 +163,20 @@ class Aaeaddon_Plugin_Installer
         }
 
         $dependencies = sanitize_text_field(wp_unslash($_POST['dependencies']));
-        $dependencies = json_decode($dependencies, true);
+        $dependencies = aaeaddon_clean_decoded(json_decode($dependencies, true));
 
         $plugins = isset($dependencies['plugins']) && is_array($dependencies['plugins'])  ? $dependencies['plugins'] : [];
         $themes = isset($dependencies['themes']) && is_array($dependencies['themes'])  ? $dependencies['themes'] : [];
+
+        // Each row must be a map, and the plugin path / theme slug it names is
+        // checked on disk below, so a row whose path leaves the plugins folder
+        // ("../") is dropped instead of being looked up.
+        $plugins = array_values(array_filter($plugins, static function ($dep) {
+            return is_array($dep) && isset($dep['Base_Slug']) && is_string($dep['Base_Slug']) && 0 === validate_file($dep['Base_Slug']);
+        }));
+        $themes = array_values(array_filter($themes, static function ($tm) {
+            return is_array($tm) && isset($tm['slug']) && is_string($tm['slug']) && 0 === validate_file($tm['slug']);
+        }));
 
         // This plugin ships no installer. Something has to be listening on the
         // starter-template hooks for a missing dependency to be installable at

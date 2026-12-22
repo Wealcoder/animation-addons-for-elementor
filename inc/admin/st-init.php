@@ -369,15 +369,12 @@ class OneClickImport
 			check_ajax_referer( Nonce::action( Nonce::ADMIN, 'nonce' ), 'nonce' );
 			if (isset($_POST['template_data'])) {
 
-				$json_data     = sanitize_text_field(wp_unslash($_POST['template_data']));  // Remove slashes if added by WP		
-				$template_data = json_decode($json_data, true);
-
-				if (json_last_error() === JSON_ERROR_NONE) {
-					array_walk_recursive($template_data, function (&$value) {
-						if (is_string($value)) {
-							$value = sanitize_text_field($value);
-						}
-					});
+				$json_data     = sanitize_text_field(wp_unslash($_POST['template_data']));  // Remove slashes if added by WP
+				// Keys and values are both cleaned after decoding: cleaning only
+				// the values (array_walk_recursive) left every nested key as sent.
+				$template_data = aaeaddon_clean_decoded(json_decode($json_data, true));
+				if (! is_array($template_data)) {
+					$template_data = [];
 				}
 			}
 
@@ -545,7 +542,10 @@ class OneClickImport
 				unset($template_data['local_path']);
 			}
 			$json_data                  = sanitize_text_field(wp_unslash($_POST['template_data']));  // Remove slashes if added by WP
-			$template_data              = json_decode($json_data, true);
+			$template_data              = aaeaddon_clean_decoded(json_decode($json_data, true));
+			if (! is_array($template_data)) {
+				$template_data = [];
+			}
 			$template_data['next_step'] = $next_step;
 			$response['template']       = wp_unslash($template_data);
 		}

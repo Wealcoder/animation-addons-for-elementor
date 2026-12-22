@@ -274,11 +274,48 @@ class Mailchimp_Api {
         if (!$dc) return [];
         $url = "https://{$dc}.api.mailchimp.com/3.0/lists/".trim($list_id)."/merge-fields?count=30";
         $res = self::request('GET', $url, $api);
-        if ($res['http_code'] >= 200 && !empty($res['body']['merge_fields'])) {
-            $fields = map_deep($res['body']['merge_fields'], static fn($value) => is_string($value) ? sanitize_text_field($value) : $value);
+        if ($res['http_code'] >= 200 && !empty($res['body']['merge_fields']) && is_array($res['body']['merge_fields'])) {
+            $fields = self::sanitize_deep($res['body']['merge_fields']);
             update_option('aaeaddon_mailchimp_form_field', $fields);
             return $fields;
         }
         return [];
+    }
+
+    /**
+     * Recursively sanitize array keys and values from an API response.
+     *
+     * @param mixed $value Decoded response value.
+     * @param int   $depth Current nesting depth.
+     * @return mixed
+     */
+    private static function sanitize_deep($value, $depth = 0) {
+        if (is_array($value)) {
+            if ($depth >= 16) {
+                return [];
+            }
+            $clean = [];
+            foreach ($value as $key => $item) {
+                if (!is_int($key)) {
+                    $key = sanitize_text_field((string) $key);
+                    if ('' === $key) {
+                        continue;
+                    }
+                }
+                $cleaned = self::sanitize_deep($item, $depth + 1);
+                if (null === $cleaned && null !== $item) {
+                    continue;
+                }
+                $clean[$key] = $cleaned;
+            }
+            return $clean;
+        }
+        if (is_string($value)) {
+            return sanitize_text_field($value);
+        }
+        if (is_int($value) || is_float($value) || is_bool($value) || null === $value) {
+            return $value;
+        }
+        return null;
     }
 }
