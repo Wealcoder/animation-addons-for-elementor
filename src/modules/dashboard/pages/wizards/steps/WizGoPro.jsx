@@ -4,7 +4,7 @@ const PLAN_FACTS = [
   "Every GSAP animation effect, plus Lottie and the preset library",
   "50 atomic elements and 29 V4 extensions",
   "Conditional form fields, extra validation, Brevo, Mailchimp and Create User",
-  "Popups, Custom Fields and PHP in Code Snippets",
+  "Popups, Custom Fields and Code Snippets",
   "400+ website templates, 10,000+ sections and new templates every month",
   "Priority help desk, usually within one business day",
 ];

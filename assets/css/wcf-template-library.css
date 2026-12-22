@@ -643,3 +643,43 @@ body .elementor-global-styles-dialog .elementor-global-styles-dialog__button-ins
 body .elementor-global-styles-dialog .elementor-global-styles-dialog__button-cancel:hover {
   background: var(--e-a-bg-hover, rgba(0, 0, 0, 0.04));
 }
+
+/* Template preview: an image of the design and a link to the live demo.
+   The demo site is not framed inside the editor. */
+#wcf-template-library .aaeaddon-library-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  height: 100%;
+  padding: 24px;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+#wcf-template-library .aaeaddon-library-preview__image {
+  display: block;
+  max-width: min(100%, 1100px);
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.12);
+}
+
+#wcf-template-library .aaeaddon-library-preview__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 4px;
+  background: var(--e-a-btn-bg-primary, #93003f);
+  color: var(--e-a-btn-color, #fff);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+#wcf-template-library .aaeaddon-library-preview__live:hover,
+#wcf-template-library .aaeaddon-library-preview__live:focus {
+  background: var(--e-a-btn-bg-primary-hover, #6d002f);
+  color: var(--e-a-btn-color, #fff);
+}

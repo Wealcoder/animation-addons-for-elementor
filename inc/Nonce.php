@@ -57,10 +57,10 @@ final class Nonce {
 	/** The Theme Builder's create / edit modal. */
 	const THEME_BUILDER = 'aaeaddon_theme_builder';
 
-	/** The Code Snippet screen's AJAX (list, search, bulk actions, status toggle). */
+	/** Used by Animation Addons Pro (its Code Snippet screen's AJAX). */
 	const CODE_SNIPPET = 'aaeaddon_code_snippet';
 
-	/** The Code Snippet edit form's classic POST. */
+	/** Used by Animation Addons Pro (its Code Snippet edit form). */
 	const CODE_SNIPPET_FORM = 'aaeaddon_code_snippet_form';
 
 	/** The Form Builder's public submit token (`Rest::token()` -> submit / upload). */

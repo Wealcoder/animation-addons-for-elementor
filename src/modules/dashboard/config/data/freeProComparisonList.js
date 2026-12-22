@@ -415,7 +415,7 @@ export const freeProComparisonList = [
     helpText: "",
     free: {
       text: "",
-      icon: CheckIcon,
+      icon: CrossIcon,
     },
     pro1: {
       text: "",

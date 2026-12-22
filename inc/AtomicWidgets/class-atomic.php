@@ -141,7 +141,6 @@ final class Atomic
 		'custom-fonts',
 		'custom-cpt',
 		'custom-icon',
-		'code-snippet',
 		// Pro-owned: the OR gate is Pro's (Fields\Bootstrap::enabled()); free
 		// only carries the card. AI & Connections has no card: it is always on
 		// with Pro (Platform\Bootstrap::enabled()).
@@ -944,7 +943,16 @@ final class Atomic
 	public function extensions_registry(): array
 	{
 		if (null === $this->extensions_registry) {
-			$this->extensions_registry = require __DIR__ . '/registry/extensions.php';
+			/**
+			 * Filters the extension cards of the Atomic dashboard.
+			 *
+			 * Lets an add-on (Animation Addons Pro) add the card of an
+			 * extension it ships itself, so the card can be switched and
+			 * saved like the ones listed here.
+			 *
+			 * @param array<string,array> $registry slug => card.
+			 */
+			$this->extensions_registry = (array) apply_filters('aaeaddon/atomic/extensions_registry', require __DIR__ . '/registry/extensions.php');
 		}
 
 		return $this->extensions_registry;

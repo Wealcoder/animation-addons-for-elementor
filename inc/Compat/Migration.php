@@ -607,6 +607,95 @@ final class Migration {
 	 *
 	 * @return array{restored:int, ignored:int}|\WP_Error
 	 */
+	/**
+	 * Sanitize a decoded backup file before anything reads it.
+	 *
+	 * A file from outside is never trusted, whoever uploads it. Only the
+	 * fields import() reads are kept; the setting names must be known to the
+	 * key map (checked again in import()), and each value is passed through
+	 * clean_backup_value().
+	 *
+	 * @param mixed $data The result of json_decode( ..., true ).
+	 * @return array|null Null when the file is not a backup.
+	 */
+	public static function clean_backup( $data ) {
+		if ( ! is_array( $data ) || ! isset( $data['options'] ) || ! is_array( $data['options'] ) ) {
+			return null;
+		}
+		$clean = array( 'options' => array() );
+		if ( isset( $data['format'] ) ) {
+			$clean['format'] = is_string( $data['format'] ) ? sanitize_key( $data['format'] ) : 'unknown';
+		}
+		foreach ( $data['options'] as $name => $value ) {
+			$name = is_string( $name ) ? sanitize_key( $name ) : '';
+			if ( '' === $name || ! Key_Bridge::is_mapped( $name ) ) {
+				continue;
+			}
+			$clean['options'][ $name ] = self::clean_backup_value( $value );
+		}
+		return $clean;
+	}
+
+	/**
+	 * Sanitize one stored value from a backup, at every depth: keys and values.
+	 *
+	 * - Array keys: integers stay; text keys go through sanitize_text_field(),
+	 *   keep only letters, digits and the characters of an address, and are
+	 *   dropped when nothing is left.
+	 * - Text: JSON inside the text is cleaned, HTML goes through
+	 *   wp_kses_post(), and plain text through sanitize_textarea_field().
+	 *   Text with a percent sign or an ampersand (addresses, encoded values)
+	 *   keeps those characters: it is checked with wp_check_invalid_utf8() and
+	 *   stripped of tags and control characters instead.
+	 * - Numbers, true/false and null stay as they are. Anything else is dropped.
+	 * - Deeper than 16 levels is dropped: no setting is that deep.
+	 *
+	 * No setting in the key map holds HTML or code, so a real backup is not
+	 * changed by this.
+	 *
+	 * @param mixed $value Decoded value.
+	 * @param int   $depth Current depth.
+	 * @return mixed
+	 */
+	public static function clean_backup_value( $value, $depth = 0 ) {
+		if ( is_array( $value ) ) {
+			if ( $depth >= 16 ) {
+				return array();
+			}
+			$clean = array();
+			foreach ( $value as $key => $item ) {
+				if ( ! is_int( $key ) ) {
+					// Setting keys are names, ids or addresses. Anything that
+					// could close a quote or open a tag is removed.
+					$key = preg_replace( '/[^A-Za-z0-9_\-.:\/?=&%@+~#, ]/', '', sanitize_text_field( (string) $key ) );
+					if ( '' === $key || null === $key ) {
+						continue;
+					}
+				}
+				$cleaned = self::clean_backup_value( $item, $depth + 1 );
+				if ( null === $cleaned && null !== $item ) {
+					continue; // A type no setting uses.
+				}
+				$clean[ $key ] = $cleaned;
+			}
+			return $clean;
+		}
+		if ( is_string( $value ) ) {
+			$value = aaeaddon_clean_json_text( $value );
+			if ( false !== strpos( $value, '<' ) ) {
+				return wp_kses_post( $value );
+			}
+			if ( false !== strpos( $value, '%' ) || false !== strpos( $value, '&' ) ) {
+				return (string) preg_replace( '/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/', '', wp_check_invalid_utf8( $value, true ) );
+			}
+			return sanitize_textarea_field( $value );
+		}
+		if ( is_int( $value ) || is_float( $value ) || is_bool( $value ) || null === $value ) {
+			return $value;
+		}
+		return null;
+	}
+
 	public static function import( $data ) {
 		if ( ! is_array( $data ) || empty( $data['options'] ) || ! is_array( $data['options'] ) || ( isset( $data['format'] ) && 'aaeaddon-key-backup' !== $data['format'] ) ) {
 			return new \WP_Error( 'aaeaddon_bad_backup', __( 'That file is not an Animation Addons backup.', 'animation-addons-for-elementor' ) );
@@ -618,19 +707,9 @@ final class Migration {
 				$ignored++;
 				continue;
 			}
-			// A file from outside is never trusted, whoever uploads it. No setting
-			// in the key map holds HTML or code, so a real backup is not changed.
-			$value = map_deep(
-				$value,
-				static function ( $item ) {
-					if ( ! is_string( $item ) ) {
-						return $item;
-					}
-					$item = aaeaddon_clean_json_text( $item );
-
-					return false !== strpos( $item, '<' ) ? wp_kses_post( $item ) : $item;
-				}
-			);
+			// Cleaned again here, so import() is safe for any caller, not only
+			// for ajax_import().
+			$value = self::clean_backup_value( $value );
 			Key_Bridge::update_option( $name, $value );
 			$restored++;
 		}
@@ -682,11 +761,15 @@ final class Migration {
 		// itself, so the verification is stated where the read is.
 		check_ajax_referer( Nonce::action( self::NONCE, 'nonce' ), 'nonce' );
 		self::guard();
-		$raw = isset( $_POST['payload'] ) ? wp_unslash( $_POST['payload'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- a JSON backup; import() accepts known setting names only and cleans every value after decoding.
-		if ( ! is_string( $raw ) || strlen( $raw ) > 2 * MB_IN_BYTES ) {
+		// The backup is JSON. It is decoded and then cleaned at once, before
+		// anything reads it: clean_backup() sanitizes every key and every value
+		// at every depth (see there). Nothing uses the raw text afterwards.
+		$raw = isset( $_POST['payload'] ) && is_string( $_POST['payload'] ) ? wp_unslash( $_POST['payload'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON text: sanitized right below, key by key and value by value, by clean_backup().
+		if ( '' === $raw || strlen( $raw ) > 2 * MB_IN_BYTES ) {
 			wp_send_json_error( array( 'message' => __( 'The backup file is too large or unreadable.', 'animation-addons-for-elementor' ) ) );
 		}
-		$data   = json_decode( $raw, true );
+		$data = self::clean_backup( json_decode( $raw, true ) );
+		unset( $raw );
 		$result = self::import( $data );
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( array( 'message' => $result->get_error_message() ) );

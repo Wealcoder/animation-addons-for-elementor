@@ -5,7 +5,7 @@ Tags: elementor addons, elementor widgets, animation, elementor templates, eleme
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.2.19
+Stable tag: 4.2.20
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
  
@@ -45,7 +45,7 @@ Built as real Atomic Elements: they use the Style tab, Classes, Variables and re
 
 * Header, footer, single and archive templates with display conditions.
 * Custom post types, custom fonts and custom icons.
-* Dynamic Tags, Custom CSS, and CSS, JavaScript and HTML code snippets.
+* Dynamic Tags and Custom CSS.
 * Background Video, Mask, Image Overlay and Liquid Glass for Elementor 4.
 * Form builder with multi-step forms, email notifications, auto-reply, webhook, Google reCAPTCHA and saved submissions.
 * (Pro) Popups for Atomic Elements, Custom Fields, Conditional Display, extra form validation, Create User, and Brevo and Mailchimp for forms.
@@ -108,10 +108,6 @@ Yes, one by one, from the dashboard.
 
 It works with any theme that supports Elementor, and next to other addons. If two addons offer the same widget, switch one of them off.
 
-= Which code snippets can I add? =
-
-CSS, JavaScript and HTML. PHP snippets need Pro.
-
 == Screenshots ==
 
 1. Animation Addons dashboard – Elementor widgets, Atomic Widgets and extensions.
@@ -136,7 +132,7 @@ The plugin contacts the services below. A request made by your server also carri
 
 = 2. block.animation-addons.com (template library) =
 
-Off until an administrator allows it. Used when you open the template library in the editor or insert a template. Sends the category, search term or template ID, API version and site language. The preview images come from there too. You can stop it at the top of the library, or on the Starter Templates screen.
+Off until an administrator allows it. Used when you open the template library in the editor or insert a template. Sends the category, search term or template ID, API version and site language. The preview images come from there too. A template's live demo is never loaded inside your dashboard: it opens in a new browser tab only when you press "Open live preview". You can stop it at the top of the library, or on the Starter Templates screen.
 
 [Terms](https://animation-addons.com/terms-and-conditions/) | [Privacy](https://animation-addons.com/privacy-policy/)
 
@@ -168,7 +164,7 @@ Used by the Mailchimp widget with your own API key. When a visitor submits the f
 
 = 7. Video services =
 
-Used when a page shows a video from one of these services: the visitor's browser loads the player and poster image from it. For Vimeo, Dailymotion and VideoPress your server also sends the video address to get the poster image.
+Used when a page shows a video from one of these services: the visitor's browser loads the player and poster image from it. The plugin's dashboard also plays its tutorial video from YouTube, only when you press play. For Vimeo, Dailymotion and VideoPress your server also sends the video address to get the poster image.
 
 * YouTube: [Terms](https://www.youtube.com/t/terms) | [Privacy](https://policies.google.com/privacy)
 * Vimeo: [Terms](https://vimeo.com/terms) | [Privacy](https://vimeo.com/privacy)
@@ -216,11 +212,15 @@ https://github.com/Wealcoder/animation-addons-for-elementor
 
 Vendored libraries:
 
-* CodeMirror 5 "material" theme (CSS only; the editor itself is the one in WordPress): https://github.com/codemirror/codemirror5
 * Select2 4.1.0: https://github.com/select2/select2
 * ProgressBar.js 1.1.1 (MIT): https://kimmobrunfeldt.github.io/progressbar.js
 
 == Changelog ==
+
+= 4.2.20 =
+* Removed: Code Snippets is no longer part of the free plugin. Snippets you saved are kept, not deleted, and run again with Animation Addons Pro 4.5.2 or newer. Administrators of a site with saved snippets see a short notice that can be dismissed.
+* Changed: Template library in the editor: the preview shows a picture of the template, with a button that opens the live demo in a new tab. The demo site is no longer shown inside the editor.
+* Changed: Settings backup: a restored backup file is now checked and cleaned at every level, names and values, before anything is saved.
 
 = 4.2.19 =
 * Added: Atomic (V4): settings that have a help text show a help icon next to their name. Hover over it, or reach it with the keyboard, to read the text.
@@ -290,6 +290,9 @@ Vendored libraries:
 Older versions: [changelog.txt](https://plugins.svn.wordpress.org/animation-addons-for-elementor/trunk/changelog.txt)
 
 == Upgrade Notice ==
+
+= 4.2.20 =
+Code Snippets has moved to Animation Addons Pro. Your saved snippets are kept, but they only run with Pro 4.5.2 or newer.
 
 = 4.2.19 =
 Templates and presets now ask for permission before they contact our servers. After the update, an administrator has to press Allow once to load them again.

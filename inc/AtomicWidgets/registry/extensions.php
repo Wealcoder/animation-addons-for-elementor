@@ -521,25 +521,6 @@ return [
 				'doc_url'      => 'https://animation-addons.com/docs/v4-extentions/custom-icon-v4/',
 			],
 
-			'code-snippet' => [
-				'label'        => 'Code Snippet',
-				'usage_prop'   => false,
-				'description'  => 'Add PHP, CSS, JS or HTML snippets from wp-admin, with per-snippet placement and activation.',
-				// There is no `wcf-icon-Code-Snippet` glyph in the icon font —
-				// this is the same one the v3 card uses. See the Dynamic Tags
-				// note above for why a guessed name renders as an empty circle.
-				'icon'         => 'wcf-icon-Content-Protection',
-				'is_pro'       => false,
-				'is_extension' => true,
-				'is_upcoming'  => false,
-				'default'      => false,
-				'keywords'     => ['code snippet', 'snippets', 'php', 'custom code', 'functions'],
-				'category'     => 'utility',
-				'order'        => 24,
-				'demo_url'     => 'https://animation-addons.com/docs/general-extensions/code-snippet/',
-				'doc_url'      => 'https://animation-addons.com/docs/general-extensions/code-snippet/',
-			],
-
 			/*
 			 * The two PRO admin modules (Custom Fields, AI & Connections). Same
 			 * shape as the four above — a card on BOTH dashboards, loaded on an

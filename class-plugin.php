@@ -1352,6 +1352,7 @@ class Plugin
 		\Wealcoder\AnimationAddons\AnimationSettings\Animation_Settings::instance();
 
 		\Wealcoder\AnimationAddons\Remote_Consent::init();
+		\Wealcoder\AnimationAddons\Moved_Feature_Notice::init();
 		\Wealcoder\AnimationAddons\Remote_Svg_Cache::init();
 		\Wealcoder\AnimationAddons\Atomic\Bootstrap::init();
 		\Wealcoder\AnimationAddons\Forms\Bootstrap::init();
@@ -1384,34 +1385,6 @@ class Plugin
 
 		if ($template_library_active) {
 			require_once AAEADDON_PATH . 'inc/class-template-library.php';
-		}
-
-		/*
-		 * Code Snippet — switchable from EITHER dashboard.
-		 *
-		 * Snippets are site-wide PHP/CSS/JS, nothing to do with which widget era
-		 * a page is built in, so gating them on the v3 extension list alone left
-		 * a v4-only site with no way to reach the feature. The v3 check is kept
-		 * first and unchanged, so an existing site is unaffected.
-		 *
-		 * These three includes moved down here from the is_admin() block above
-		 * purely because Atomic::instance() is only safe to call after
-		 * \Wealcoder\AnimationAddons\Atomic\Bootstrap::init() has loaded the class. Nothing in
-		 * CodeSnippet.php runs at file scope beyond its own singleton, which
-		 * registers admin_menu/ajax hooks that fire long after plugins_loaded.
-		 */
-		$code_snippet_active = aaeaddon_get_settings('aaeaddon_save_extensions', 'code-snippet')
-			|| \Wealcoder\AnimationAddons\AtomicWidgets\Atomic::instance()->is_extension_active('code-snippet');
-
-		if ($code_snippet_active) {
-			if (is_admin()) {
-				// Include CodeSnippet Admin functionality.
-				include_once AAEADDON_PATH . 'inc/CodeSnippet/CodeSnippet.php';
-			}
-
-			// Include CodeSnippet frontend functionality.
-			include_once AAEADDON_PATH . 'inc/CodeSnippet/CodeSnippetFrontend.php';
-			include_once AAEADDON_PATH . 'inc/CodeSnippet/CodeSnippetCompatibility.php';
 		}
 
 		// The four widget traits (Post_Query, Button, Slider, Nested_Slider) used to
@@ -1668,8 +1641,16 @@ class Plugin
 			</div>
 			<div class="dialog-message dialog-lightbox-message">
 				<div class="dialog-content dialog-lightbox-content">
-					<div id="elementor-template-library-preview">
-						<iframe src="{{data.template_link}}"></iframe>
+					<div id="elementor-template-library-preview" class="aaeaddon-library-preview">
+						<# if ( data.thumbnail ) { #>
+							<img class="aaeaddon-library-preview__image" src="{{ data.thumbnail }}" alt="{{ data.title }}">
+						<# } #>
+						<# if ( data.template_link ) { #>
+							<a class="aaeaddon-library-preview__live" href="{{ data.template_link }}" target="_blank" rel="noopener noreferrer">
+								<i class="eicon-preview-medium" aria-hidden="true"></i>
+								<?php echo esc_html__( 'Open live preview in a new tab', 'animation-addons-for-elementor' ); ?>
+							</a>
+						<# } #>
 					</div>
 				</div>
 				<div class="dialog-loading dialog-lightbox-loading wcf-template-library--loading" hidden>

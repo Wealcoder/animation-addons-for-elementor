@@ -1,6 +1,12 @@
 
 == Changelog ==
 
+= 🌀 Animation Addons for Elementor v4.2.20 – 22nd December 2026
+
+  - **Removed:** Code Snippets is no longer part of the free plugin. Snippets you saved are kept, not deleted, and run again with Animation Addons Pro 4.5.2 or newer. Administrators of a site with saved snippets see a short notice that can be dismissed.
+  - **Changed:** Template library in the editor: the preview shows a picture of the template, with a button that opens the live demo in a new tab. The demo site is no longer shown inside the editor.
+  - **Changed:** Settings backup: a restored backup file is now checked and cleaned at every level, names and values, before anything is saved.
+
 = 🌀 Animation Addons for Elementor v4.2.19 – 20th December 2026
 
   - **Added:** Atomic (V4): settings that have a help text show a help icon next to their name. Hover over it, or reach it with the keyboard, to read the text.

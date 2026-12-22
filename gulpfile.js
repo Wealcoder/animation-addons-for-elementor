@@ -21,7 +21,6 @@ const rtlcss = require('gulp-rtlcss');
 gulp.task('compile:js', () => {
     return gulp.src([
         'assets/src/js/**/*.js',
-        'assets/src/code-snippet/**/*.js',
         'assets/src/notices/**/*.js',
         '!assets/src/js/**/*.min.js',
         '!assets/src/js/utils/*.min.js',
@@ -59,8 +58,6 @@ gulp.task('minify:js', () => {
 gulp.task('compile:scss', () => {
     return gulp.src([
         'assets/src/scss/**/*.scss',
-        'assets/src/code-snippet/**/*.scss',
-        'assets/src/code-snippet/**/*.css',
         'assets/src/scss/loop-builder/**/*.css',
         'assets/src/notices/**/*.scss',
         'assets/src/notices/**/*.css',

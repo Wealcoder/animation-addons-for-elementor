@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Animation Addons 4.2.19\n"
+"Project-Id-Version: Animation Addons 4.2.20\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/animation-addons-for-elementor\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-20T09:52:29+00:00\n"
+"POT-Creation-Date: 2026-12-22T09:25:14+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: animation-addons-for-elementor\n"
@@ -186,7 +186,7 @@ msgid "Animated"
 msgstr ""
 
 #: class-plugin.php:455
-#: class-plugin.php:1660
+#: class-plugin.php:1633
 msgid "Insert"
 msgstr ""
 
@@ -269,9 +269,8 @@ msgid "Switch on & insert"
 msgstr ""
 
 #: class-plugin.php:485
-#: class-plugin.php:1524
-#: class-plugin.php:1652
-#: inc/CodeSnippet/views/edit-code-snippet.php:258
+#: class-plugin.php:1497
+#: class-plugin.php:1625
 #: widgets/post-rating-form.php:882
 #: src/modules/dashboard/components/performance/PerformanceWizard.jsx:566
 msgid "Close"
@@ -315,7 +314,7 @@ msgstr ""
 msgid "AAE Single"
 msgstr ""
 
-#: class-plugin.php:1541
+#: class-plugin.php:1514
 #: inc/AtomicWidgets/Widgets/PostPagination/Parts/class-aae-a-post-pagination-preview-category.php:41
 #: inc/AtomicWidgets/Widgets/PostPagination/Parts/class-aae-a-post-pagination-preview-category.php:103
 #: inc/theme-builder/theme-builder-admin.php:886
@@ -326,57 +325,60 @@ msgstr ""
 msgid "Category"
 msgstr ""
 
-#: class-plugin.php:1564
+#: class-plugin.php:1537
 msgid "All versions"
 msgstr ""
 
-#: class-plugin.php:1565
+#: class-plugin.php:1538
 #: src/modules/dashboard/pages/Extensions.jsx:136
 #: src/modules/dashboard/pages/Widgets.jsx:153
 msgid "Elementor V3"
 msgstr ""
 
-#: class-plugin.php:1566
+#: class-plugin.php:1539
 #: src/modules/dashboard/pages/Extensions.jsx:128
 #: src/modules/dashboard/pages/Widgets.jsx:145
 msgid "Elementor V4 (Atomic)"
 msgstr ""
 
-#: class-plugin.php:1573
+#: class-plugin.php:1546
 msgid "Search Templates:"
 msgstr ""
 
-#: class-plugin.php:1599
+#: class-plugin.php:1572
 msgid "Go Premium"
 msgstr ""
 
-#: class-plugin.php:1604
+#: class-plugin.php:1577
 msgid "Activate License"
 msgstr ""
 
-#: class-plugin.php:1609
-#: inc/CodeSnippet/listTables/CodeSnippetListTable.php:337
+#: class-plugin.php:1582
 msgid "Activate"
 msgstr ""
 
-#: class-plugin.php:1633
-#: class-plugin.php:1686
+#: class-plugin.php:1606
+#: class-plugin.php:1667
 #: inc/AnimationSettings/class-animation-settings.php:867
 #: src/modules/dashboard/layouts/MainLayout.jsx:121
 msgid "Loading"
 msgstr ""
 
-#: class-plugin.php:1645
+#: class-plugin.php:1618
 msgid "Back to Library"
 msgstr ""
 
-#: class-plugin.php:1709
+#: class-plugin.php:1651
+msgid "Open live preview in a new tab"
+msgstr ""
+
+#: class-plugin.php:1690
 #: widgets/notification.php:373
 #: widgets/post-comment.php:1069
 msgid "Block"
 msgstr ""
 
-#: class-plugin.php:1712
+#: class-plugin.php:1693
 #: inc/Aaeaddon_Post_Handler_Legacy_Trait.php:697
 #: inc/Aaeaddon_Post_Handler_Trait.php:670
 #: inc/AtomicWidgets/Widgets/PostContent/class-aae-a-post-content.php:368
@@ -386,41 +388,41 @@ msgstr ""
 msgid "Page"
 msgstr ""
 
-#: class-plugin.php:1745
+#: class-plugin.php:1726
 #: widgets/advance-pricing-table/advance-pricing-table.php:53
 msgid "Advanced Pricing Table"
 msgstr ""
 
-#: class-plugin.php:2040
-#: class-plugin.php:2049
+#: class-plugin.php:2021
+#: class-plugin.php:2030
 msgid "Setup Complete — Animation Addons"
 msgstr ""
 
-#: class-plugin.php:2059
+#: class-plugin.php:2040
 msgid "You do not have permission to access this page."
 msgstr ""
 
-#: class-plugin.php:2088
+#: class-plugin.php:2069
 msgid "Setup Complete"
 msgstr ""
 
-#: class-plugin.php:2089
+#: class-plugin.php:2070
 msgid "Animation Addons is already set up"
 msgstr ""
 
-#: class-plugin.php:2090
+#: class-plugin.php:2071
 msgid "Your site is ready to go. Manage widgets, extensions, templates and settings anytime from the dashboard."
 msgstr ""
 
-#: class-plugin.php:2093
+#: class-plugin.php:2074
 msgid "Go to Dashboard"
 msgstr ""
 
-#: class-plugin.php:2097
+#: class-plugin.php:2078
 msgid "Browse Templates"
 msgstr ""
 
-#: class-plugin.php:2100
+#: class-plugin.php:2081
 msgid "Back to Plugins"
 msgstr ""
 
@@ -3682,7 +3684,6 @@ msgstr ""
 #: inc/Aaeaddon_Post_Query_Trait.php:312
 #: inc/class-custom-cpt.php:166
 #: inc/class-custom-cpt.php:314
-#: inc/CodeSnippet/listTables/CodeSnippetListTable.php:262
 #: inc/theme-builder/theme-builder-admin.php:103
 #: widgets/feature-posts.php:1807
 #: widgets/feature-posts.php:1823
@@ -3896,8 +3897,6 @@ msgstr ""
 #: inc/AtomicWidgets/Widgets/SocialShare/Parts/class-aae-a-social-share-item-title.php:37
 #: inc/AtomicWidgets/Widgets/Timeline/Parts/class-aae-a-timeline-title.php:78
 #: inc/AtomicWidgets/Widgets/ToggleSwitcher/Parts/class-aae-a-toggle-pane-title.php:83
-#: inc/CodeSnippet/listTables/CodeSnippetListTable.php:301
-#: inc/CodeSnippet/views/edit-code-snippet.php:273
 #: widgets/advance-accordion.php:167
 #: widgets/advance-accordion.php:458
 #: widgets/advance-pricing-table/advance-pricing-table.php:233
@@ -3986,7 +3985,6 @@ msgid "Menu Order"
 msgstr ""
 
 #: inc/Aaeaddon_Post_Query_Trait.php:343
-#: inc/CodeSnippet/listTables/CodeSnippetListTable.php:307
 #: widgets/feature-posts.php:1920
 #: widgets/feature-posts.php:2102
 #: widgets/video-posts-tab.php:1462
@@ -5650,19 +5648,19 @@ msgstr ""
 msgid "Invalid filters payload."
 msgstr ""
 
-#: inc/AtomicWidgets/class-atomic.php:2814
+#: inc/AtomicWidgets/class-atomic.php:2822
 msgid "AAE General"
 msgstr ""
 
-#: inc/AtomicWidgets/class-atomic.php:2819
+#: inc/AtomicWidgets/class-atomic.php:2827
 msgid "AAE Form"
 msgstr ""
 
-#: inc/AtomicWidgets/class-atomic.php:2824
+#: inc/AtomicWidgets/class-atomic.php:2832
 msgid "AAE Post"
 msgstr ""
 
-#: inc/AtomicWidgets/class-atomic.php:2835
+#: inc/AtomicWidgets/class-atomic.php:2843
 msgid "AAE WooCommerce"
 msgstr ""
 
@@ -6861,7 +6859,6 @@ msgstr ""
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form-input.php:299
 #: inc/AtomicWidgets/Widgets/SearchForm/class-aae-a-search-submit.php:71
 #: inc/class-custom-icon-admin.php:134
-#: inc/CodeSnippet/views/edit-code-snippet.php:274
 #: inc/dynamic-tags/site/internal-url-tag.php:150
 #: inc/dynamic-tags/site/lightbox-tag.php:83
 #: inc/theme-builder/theme-builder-admin.php:145
@@ -7372,7 +7369,6 @@ msgid "Set your Google Maps API key in Elementor > Settings > Integrations. With
 msgstr ""
 
 #: inc/AtomicWidgets/Widgets/GoogleMaps/class-aae-a-google-maps.php:195
-#: inc/CodeSnippet/views/edit-code-snippet.php:275
 #: widgets/weather.php:361
 #: src/modules/dashboard/components/widgets/settings/WeatherSettings.jsx:267
 msgid "Location"
@@ -8455,7 +8451,6 @@ msgid "Prefetch On Hover"
 msgstr ""
 
 #: inc/AtomicWidgets/Widgets/PostPagination/class-aae-a-post-pagination.php:340
-#: inc/CodeSnippet/views/edit-code-snippet.php:276
 msgid "Visibility"
 msgstr ""
 
@@ -9331,7 +9326,6 @@ msgstr ""
 
 #: inc/class-custom-fonts.php:550
 #: inc/class-custom-icon.php:156
-#: inc/CodeSnippet/CodeSnippet.php:119
 #: inc/theme-builder/theme-builder.php:1745
 msgid "Add New"
 msgstr ""
@@ -9808,499 +9802,6 @@ msgstr ""
 msgid "Character Animation"
 msgstr ""
 
-#: inc/CodeSnippet/CodeSnippet.php:110
-msgctxt "Post Type General Name"
-msgid "Code Snippet"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:111
-msgctxt "Post Type Singular Name"
-msgid "Code Snippet"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:112
-#: inc/CodeSnippet/CodeSnippet.php:113
-#: inc/CodeSnippet/CodeSnippet.php:140
-#: inc/CodeSnippet/CodeSnippet.php:194
-#: inc/CodeSnippet/CodeSnippet.php:195
-#: src/modules/dashboard/config/data/freeProComparisonList.js:414
-msgid "Code Snippet"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:114
-msgid "Code Snippet Archives"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:115
-msgid "Code Snippet Attributes"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:116
-#: inc/theme-builder/theme-builder.php:1742
-msgid "Parent Item:"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:117
-#: inc/CodeSnippet/views/code-snippet-list.php:46
-msgid "Code Snippets"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:118
-#: inc/CodeSnippet/views/code-snippet-list.php:48
-#: inc/CodeSnippet/views/edit-code-snippet.php:47
-#: inc/CodeSnippet/views/edit-code-snippet.php:65
-msgid "Add New Snippet"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:120
-msgid "New Snippet"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:121
-#: inc/CodeSnippet/views/edit-code-snippet.php:49
-msgid "Edit Snippet"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:122
-msgid "Update Snippet"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:123
-#: inc/CodeSnippet/CodeSnippet.php:124
-msgid "View Snippet"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:125
-msgid "Search Snippet"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:126
-#: inc/theme-builder/theme-builder.php:1752
-msgid "Not found"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:127
-#: inc/theme-builder/theme-builder.php:1753
-msgid "Not found in Trash"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:128
-#: inc/dynamic-tags/post/post-featured-image-tag.php:42
-#: inc/theme-builder/theme-builder.php:1754
-msgid "Featured Image"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:129
-#: inc/theme-builder/theme-builder.php:1755
-msgid "Set featured image"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:130
-#: inc/theme-builder/theme-builder.php:1756
-msgid "Remove featured image"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:131
-#: inc/theme-builder/theme-builder.php:1757
-msgid "Use as featured image"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:132
-msgid "Insert into snippet"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:133
-msgid "Uploaded to this Snippet"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:134
-msgid "Snippets list"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:135
-msgid "Snippets list navigation"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:136
-msgid "Filter from snippet list"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:141
-msgid "AAE Code Snippet"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:289
-msgid "Are you sure you want to delete this snippet?"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:290
-msgid "Are you sure you want to delete the selected snippets?"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:291
-#: src/modules/dashboard/layouts/MainLayout.jsx:151
-#: src/modules/dashboard/layouts/MainLayout.jsx:178
-msgid "Loading..."
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:292
-#: inc/CodeSnippet/views/code-snippet-list.php:32
-msgid "An error occurred. Please try again."
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:364
-msgid "You are not allowed to do this."
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:373
-msgid "Invalid code snippet type selected."
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:374
-msgid "Invalid Type"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:381
-msgid "PHP snippets are only available in Animation Addons Pro and require plugin editing capabilities."
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:382
-#: inc/CodeSnippet/CodeSnippet.php:395
-msgid "Permission denied"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:394
-msgid "You are not allowed to save HTML, JavaScript or PHP snippets."
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:410
-msgid "Invalid code snippet."
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:411
-msgid "Invalid Snippet"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:474
-msgid "Code Snippet Updated Successfully!"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:479
-msgid "Code Snippet Added Successfully!"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:500
-#: inc/CodeSnippet/CodeSnippetAjax.php:86
-msgid "You do not have permission to perform this action."
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:505
-msgid "Nonce Varification Failed!"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippet.php:570
-msgid "Some thing is wrong!"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippetAjax.php:80
-#: inc/hook.php:92
-#: inc/post-rating-handler.php:276
-#: widgets/loop-builder/class-ajax-handler.php:65
-#: widgets/loop-builder/class-ajax-handler.php:184
-msgid "Security check failed."
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippetAjax.php:251
-msgid "Invalid snippet ID."
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippetAjax.php:257
-#: inc/CodeSnippet/CodeSnippetAjax.php:387
-msgid "Invalid snippet."
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippetAjax.php:266
-msgid "Snippet deleted successfully."
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippetAjax.php:271
-msgid "Failed to delete snippet."
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippetAjax.php:291
-msgid "Invalid action or no snippets selected."
-msgstr ""
-
-#. translators: %d: Number of items deleted.
-#: inc/CodeSnippet/CodeSnippetAjax.php:309
-#, php-format
-msgid "%d snippet deleted."
-msgid_plural "%d snippets deleted."
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d: Number of items activated.
-#: inc/CodeSnippet/CodeSnippetAjax.php:325
-#, php-format
-msgid "%d snippet activated."
-msgid_plural "%d snippets activated."
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d: Number of items deactivated.
-#: inc/CodeSnippet/CodeSnippetAjax.php:341
-#, php-format
-msgid "%d snippet deactivated."
-msgid_plural "%d snippets deactivated."
-msgstr[0] ""
-msgstr[1] ""
-
-#: inc/CodeSnippet/CodeSnippetAjax.php:347
-msgid "Invalid bulk action."
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippetAjax.php:359
-msgid "No snippets were processed."
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippetAjax.php:381
-msgid "Invalid status."
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippetAjax.php:392
-msgid "You are not allowed to activate PHP snippets on this site."
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippetAjax.php:401
-#: src/modules/dashboard/components/shared/IntegrationCard.jsx:146
-#: src/modules/dashboard/components/shared/IntegrationCard.jsx:163
-msgid "Activated"
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippetAjax.php:401
-#: src/modules/dashboard/components/shared/IntegrationCard.jsx:154
-msgid "Deactivated"
-msgstr ""
-
-#. translators: %s: snippet status text.
-#: inc/CodeSnippet/CodeSnippetAjax.php:406
-#, php-format
-msgid "Snippet %s successfully."
-msgstr ""
-
-#: inc/CodeSnippet/CodeSnippetAjax.php:413
-msgid "Failed to update snippet status."
-msgstr ""
-
-#: inc/CodeSnippet/Helpers.php:78
-msgid "HTML"
-msgstr ""
-
-#: inc/CodeSnippet/Helpers.php:79
-msgid "CSS"
-msgstr ""
-
-#: inc/CodeSnippet/Helpers.php:80
-msgid "JavaScript"
-msgstr ""
-
-#: inc/CodeSnippet/Helpers.php:94
-msgid "Head Section"
-msgstr ""
-
-#: inc/CodeSnippet/Helpers.php:95
-#: inc/theme-builder/theme-builder.php:1349
-msgid "Footer"
-msgstr ""
-
-#: inc/CodeSnippet/Helpers.php:96
-msgid "After Body Open"
-msgstr ""
-
-#: inc/CodeSnippet/Helpers.php:97
-msgid "Before Content"
-msgstr ""
-
-#: inc/CodeSnippet/Helpers.php:98
-msgid "After Content"
-msgstr ""
-
-#: inc/CodeSnippet/listTables/AbstractListTable.php:129
-msgid "Items deleted successfully."
-msgstr ""
-
-#: inc/CodeSnippet/listTables/AbstractListTable.php:130
-msgid "Items activated successfully."
-msgstr ""
-
-#: inc/CodeSnippet/listTables/AbstractListTable.php:131
-msgid "Items deactivated successfully."
-msgstr ""
-
-#: inc/CodeSnippet/listTables/AbstractListTable.php:151
-msgid "No items found."
-msgstr ""
-
-#: inc/CodeSnippet/listTables/AbstractListTable.php:201
-msgid "Show more details"
-msgstr ""
-
-#: inc/CodeSnippet/listTables/CodeSnippetListTable.php:289
-msgid "No code snippets found."
-msgstr ""
-
-#: inc/CodeSnippet/listTables/CodeSnippetListTable.php:302
-#: inc/CodeSnippet/views/edit-code-snippet.php:176
-msgid "Code Type"
-msgstr ""
-
-#: inc/CodeSnippet/listTables/CodeSnippetListTable.php:303
-msgid "Visibility List"
-msgstr ""
-
-#: inc/CodeSnippet/listTables/CodeSnippetListTable.php:304
-#: inc/CodeSnippet/views/edit-code-snippet.php:149
-msgid "Load Location"
-msgstr ""
-
-#: inc/CodeSnippet/listTables/CodeSnippetListTable.php:305
-msgid "Priority"
-msgstr ""
-
-#: inc/CodeSnippet/listTables/CodeSnippetListTable.php:306
-#: src/modules/dashboard/pages/Submissions.jsx:486
-#: src/modules/dashboard/pages/Submissions.jsx:832
-msgid "Status"
-msgstr ""
-
-#: inc/CodeSnippet/listTables/CodeSnippetListTable.php:336
-#: inc/CodeSnippet/listTables/CodeSnippetListTable.php:403
-#: src/modules/dashboard/pages/Submissions.jsx:450
-msgid "Delete"
-msgstr ""
-
-#: inc/CodeSnippet/listTables/CodeSnippetListTable.php:338
-msgid "Deactivate"
-msgstr ""
-
-#: inc/CodeSnippet/listTables/CodeSnippetListTable.php:399
-msgid "Edit"
-msgstr ""
-
-#: inc/CodeSnippet/listTables/CodeSnippetListTable.php:410
-msgid "(no title)"
-msgstr ""
-
-#: inc/CodeSnippet/views/code-snippet-list.php:29
-msgid "Snippet(s) deleted successfully."
-msgstr ""
-
-#: inc/CodeSnippet/views/code-snippet-list.php:30
-msgid "Snippet(s) activated successfully."
-msgstr ""
-
-#: inc/CodeSnippet/views/code-snippet-list.php:31
-msgid "Snippet(s) deactivated successfully."
-msgstr ""
-
-#: inc/CodeSnippet/views/code-snippet-list.php:71
-msgid "Search Snippets"
-msgstr ""
-
-#: inc/CodeSnippet/views/edit-code-snippet.php:53
-msgid "Create and manage custom code snippets for your WordPress site"
-msgstr ""
-
-#: inc/CodeSnippet/views/edit-code-snippet.php:75
-msgid "Save Snippet"
-msgstr ""
-
-#: inc/CodeSnippet/views/edit-code-snippet.php:100
-msgid "Enable or disable this snippet"
-msgstr ""
-
-#: inc/CodeSnippet/views/edit-code-snippet.php:107
-msgid "Snippet Title"
-msgstr ""
-
-#: inc/CodeSnippet/views/edit-code-snippet.php:108
-msgid "Enter a descriptive title for your snippet"
-msgstr ""
-
-#: inc/CodeSnippet/views/edit-code-snippet.php:109
-msgid "Choose a clear, descriptive name to easily identify this snippet"
-msgstr ""
-
-#: inc/CodeSnippet/views/edit-code-snippet.php:115
-msgid "Where should this snippet appear?"
-msgstr ""
-
-#: inc/CodeSnippet/views/edit-code-snippet.php:127
-msgid "Select where this code snippet should be loaded"
-msgstr ""
-
-#: inc/CodeSnippet/views/edit-code-snippet.php:130
-msgid "Add Specific Pages"
-msgstr ""
-
-#: inc/CodeSnippet/views/edit-code-snippet.php:145
-msgid "Search and select pages to execute your snippet."
-msgstr ""
-
-#: inc/CodeSnippet/views/edit-code-snippet.php:151
-msgid "Select Location"
-msgstr ""
-
-#: inc/CodeSnippet/views/edit-code-snippet.php:158
-msgid "Select the page location where that will appear."
-msgstr ""
-
-#: inc/CodeSnippet/views/edit-code-snippet.php:164
-msgid "Execution Priority"
-msgstr ""
-
-#: inc/CodeSnippet/views/edit-code-snippet.php:169
-msgid "Higher numbers = higher priority"
-msgstr ""
-
-#: inc/CodeSnippet/views/edit-code-snippet.php:189
-msgid "Code Content"
-msgstr ""
-
-#: inc/CodeSnippet/views/edit-code-snippet.php:189
-msgid "Write your HTML, CSS, JavaScript, or PHP code. Use proper syntax for best results."
-msgstr ""
-
-#: inc/CodeSnippet/views/edit-code-snippet.php:193
-msgid "Dark Mode"
-msgstr ""
-
-#: inc/CodeSnippet/views/edit-code-snippet.php:232
-#: inc/CodeSnippet/views/edit-code-snippet.php:255
-#: inc/CodeSnippet/views/edit-code-snippet.php:257
-msgid "Describe it to AI"
-msgstr ""
-
-#: inc/CodeSnippet/views/edit-code-snippet.php:240
-msgid "Insert Example"
-msgstr ""
-
-#: inc/CodeSnippet/views/edit-code-snippet.php:261
-msgid "Describe the snippet, and the code, type and location will be proposed. Nothing is written until you review it below and press Save Snippet yourself."
-msgstr ""
-
-#: inc/CodeSnippet/views/edit-code-snippet.php:266
-msgid "e.g. A CSS snippet that hides the WordPress admin bar on the front end."
-msgstr ""
-
-#: inc/CodeSnippet/views/edit-code-snippet.php:268
-msgid "Generate"
-msgstr ""
-
-#: inc/CodeSnippet/views/edit-code-snippet.php:280
-msgid "Use this"
-msgstr ""
-
 #: inc/Compat/Migration.php:452
 msgid "Pro settings"
 msgstr ""
@@ -10309,76 +9810,77 @@ msgstr ""
 msgid "Menu settings and dismissed notices"
 msgstr ""
 
-#: inc/Compat/Migration.php:612
+#: inc/Compat/Migration.php:701
 msgid "That file is not an Animation Addons backup."
 msgstr ""
 
-#: inc/Compat/Migration.php:648
+#: inc/Compat/Migration.php:727
+#: inc/Moved_Feature_Notice.php:95
 msgid "You are not allowed to do that."
 msgstr ""
 
-#: inc/Compat/Migration.php:687
+#: inc/Compat/Migration.php:769
 msgid "The backup file is too large or unreadable."
 msgstr ""
 
-#: inc/Compat/Migration.php:739
+#: inc/Compat/Migration.php:822
 msgid "Animation Addons moved its settings to new storage names."
 msgstr ""
 
-#: inc/Compat/Migration.php:741
+#: inc/Compat/Migration.php:824
 msgid "Your site is working normally. One step needs your attention on the Migration screen."
 msgstr ""
 
-#: inc/Compat/Migration.php:742
+#: inc/Compat/Migration.php:825
 msgid "Your site is working normally. Nothing is copied until you start the migration; your current data is never changed or deleted."
 msgstr ""
 
-#: inc/Compat/Migration.php:744
-#: inc/Compat/Migration.php:808
+#: inc/Compat/Migration.php:827
+#: inc/Compat/Migration.php:891
 #: src/modules/dashboard/components/shared/MigrationPendingNotice.jsx:59
 msgid "Open migration"
 msgstr ""
 
-#: inc/Compat/Migration.php:746
+#: inc/Compat/Migration.php:829
 msgid "Remind me tomorrow"
 msgstr ""
 
 #. translators: 1: installed Pro version, 2: required Pro version
-#: inc/Compat/Migration.php:764
+#: inc/Compat/Migration.php:847
 #, php-format
 msgid "Animation Addons Pro %1$s is older than this version of Animation Addons expects (%2$s)."
 msgstr ""
 
-#: inc/Compat/Migration.php:769
+#: inc/Compat/Migration.php:852
 msgid "Your site works, but Pro is running through a compatibility layer. Update Pro to finish the move."
 msgstr ""
 
-#: inc/Compat/Migration.php:770
+#: inc/Compat/Migration.php:853
 msgid "Your site works, but Pro is running through a compatibility layer. Activate your Pro licence to receive the update."
 msgstr ""
 
-#: inc/Compat/Migration.php:772
+#: inc/Compat/Migration.php:855
 msgid "Update now"
 msgstr ""
 
-#: inc/Compat/Migration.php:772
+#: inc/Compat/Migration.php:855
 msgid "Open licence settings"
 msgstr ""
 
-#: inc/Compat/Migration.php:774
+#: inc/Compat/Migration.php:857
 msgid "Remind me in a week"
 msgstr ""
 
-#: inc/Compat/Migration.php:805
+#: inc/Compat/Migration.php:888
 msgid "Animation Addons: the storage-name migration needs your attention."
 msgstr ""
 
-#: inc/Compat/Migration.php:806
+#: inc/Compat/Migration.php:889
 msgid "Animation Addons: settings are ready to move to new storage names. Nothing changes until you start it."
 msgstr ""
 
 #. translators: %d: number of sites
-#: inc/Compat/Migration.php:837
+#: inc/Compat/Migration.php:920
 #, php-format
 msgid "Animation Addons: %d site still has its storage-name migration pending. It runs per site -- open that site's Animation Addons &rsaquo; Migration screen."
 msgid_plural "Animation Addons: %d sites still have their storage-name migration pending. It runs per site -- open each site's Animation Addons &rsaquo; Migration screen."
@@ -10765,6 +10267,11 @@ msgstr ""
 #: widgets/posts.php:297
 #: widgets/video-posts-tab.php:250
 msgid "Excerpt Length"
+msgstr ""
+
+#: inc/dynamic-tags/post/post-featured-image-tag.php:42
+#: inc/theme-builder/theme-builder.php:1754
+msgid "Featured Image"
 msgstr ""
 
 #: inc/dynamic-tags/post/post-featured-image-tag.php:72
@@ -12139,6 +11646,13 @@ msgstr ""
 msgid "404 - Page not found"
 msgstr ""
 
+#: inc/hook.php:92
+#: inc/post-rating-handler.php:276
+#: widgets/loop-builder/class-ajax-handler.php:65
+#: widgets/loop-builder/class-ajax-handler.php:184
+msgid "Security check failed."
+msgstr ""
+
 #: inc/hook.php:110
 msgid "Invalid network."
 msgstr ""
@@ -12169,6 +11683,27 @@ msgstr ""
 
 #: inc/library-source.php:16
 msgid "AAE Layout Manager"
+msgstr ""
+
+#. translators: %d: number of saved code snippets.
+#: inc/Moved_Feature_Notice.php:71
+#, php-format
+msgid "Animation Addons: Code Snippets is no longer part of the free plugin. Your %d saved snippet is kept, but it does not run now."
+msgid_plural "Animation Addons: Code Snippets is no longer part of the free plugin. Your %d saved snippets are kept, but they do not run now."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/Moved_Feature_Notice.php:80
+msgid "Update Animation Addons Pro to version 4.5.2 or newer to run them again."
+msgstr ""
+
+#: inc/Moved_Feature_Notice.php:81
+msgid "Animation Addons Pro 4.5.2 or newer runs them again. Nothing was deleted."
+msgstr ""
+
+#: inc/Moved_Feature_Notice.php:88
+#: src/modules/dashboard/components/shared/AtomicOptInNotice.jsx:282
+msgid "Dismiss"
 msgstr ""
 
 #: inc/post-rating-handler.php:34
@@ -12424,6 +11959,10 @@ msgstr ""
 msgid "Theme Builder"
 msgstr ""
 
+#: inc/theme-builder/theme-builder.php:1349
+msgid "Footer"
+msgstr ""
+
 #: inc/theme-builder/theme-builder.php:1353
 msgid "Archive/404/Search"
 msgstr ""
@@ -12534,6 +12073,10 @@ msgstr ""
 msgid "Template Attributes"
 msgstr ""
 
+#: inc/theme-builder/theme-builder.php:1742
+msgid "Parent Item:"
+msgstr ""
+
 #: inc/theme-builder/theme-builder.php:1743
 msgid "Templates"
 msgstr ""
@@ -12565,6 +12108,26 @@ msgstr ""
 
 #: inc/theme-builder/theme-builder.php:1751
 msgid "Search Templates"
+msgstr ""
+
+#: inc/theme-builder/theme-builder.php:1752
+msgid "Not found"
+msgstr ""
+
+#: inc/theme-builder/theme-builder.php:1753
+msgid "Not found in Trash"
+msgstr ""
+
+#: inc/theme-builder/theme-builder.php:1755
+msgid "Set featured image"
+msgstr ""
+
+#: inc/theme-builder/theme-builder.php:1756
+msgid "Remove featured image"
+msgstr ""
+
+#: inc/theme-builder/theme-builder.php:1757
+msgid "Use as featured image"
 msgstr ""
 
 #: inc/theme-builder/theme-builder.php:1758
@@ -19654,10 +19217,6 @@ msgstr ""
 msgid "Choose manually"
 msgstr ""
 
-#: src/modules/dashboard/components/shared/AtomicOptInNotice.jsx:282
-msgid "Dismiss"
-msgstr ""
-
 #: src/modules/dashboard/components/shared/AtomicUndoNotice.jsx:62
 msgid "Could not switch the atomic features back off."
 msgstr ""
@@ -19787,6 +19346,15 @@ msgstr ""
 #: src/modules/dashboard/components/shared/WidgetCard.jsx:222
 #: src/modules/dashboard/pages/Submissions.jsx:484
 msgid "Preview"
+msgstr ""
+
+#: src/modules/dashboard/components/shared/IntegrationCard.jsx:146
+#: src/modules/dashboard/components/shared/IntegrationCard.jsx:163
+msgid "Activated"
+msgstr ""
+
+#: src/modules/dashboard/components/shared/IntegrationCard.jsx:154
+msgid "Deactivated"
 msgstr ""
 
 #: src/modules/dashboard/components/shared/IntegrationCard.jsx:175
@@ -20334,6 +19902,10 @@ msgstr ""
 msgid "Elementor Extensions"
 msgstr ""
 
+#: src/modules/dashboard/config/data/freeProComparisonList.js:414
+msgid "Code Snippet"
+msgstr ""
+
 #: src/modules/dashboard/config/data/freeProComparisonList.js:426
 msgid "Header Builder"
 msgstr ""
@@ -20368,6 +19940,11 @@ msgstr ""
 
 #: src/modules/dashboard/config/data/freeProComparisonList.js:522
 msgid "Filterable Gallery"
+msgstr ""
+
+#: src/modules/dashboard/layouts/MainLayout.jsx:151
+#: src/modules/dashboard/layouts/MainLayout.jsx:178
+msgid "Loading..."
 msgstr ""
 
 #: src/modules/dashboard/pages/AiConfiguration.jsx:46
@@ -21121,12 +20698,21 @@ msgstr ""
 msgid "Export CSV"
 msgstr ""
 
+#: src/modules/dashboard/pages/Submissions.jsx:450
+msgid "Delete"
+msgstr ""
+
 #: src/modules/dashboard/pages/Submissions.jsx:458
 msgid "selected"
 msgstr ""
 
 #: src/modules/dashboard/pages/Submissions.jsx:464
 msgid "Clear selection"
+msgstr ""
+
+#: src/modules/dashboard/pages/Submissions.jsx:486
+#: src/modules/dashboard/pages/Submissions.jsx:832
+msgid "Status"
 msgstr ""
 
 #: src/modules/dashboard/pages/Submissions.jsx:502

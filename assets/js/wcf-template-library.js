@@ -1397,8 +1397,12 @@
     $content.html(
       wp.template("wcf-templates-single")({
         // The API ships template_demo_url HTML-escaped ("&amp;post="), and
-        // {{ }} escapes again — decode, or the iframe asks for "amp;post".
+        // {{ }} escapes again — decode, or the link asks for "amp;post".
+        // The demo is never framed here: the preview is the card's image,
+        // and the live demo opens in a new tab only when the user asks.
         template_link: decode($card.data("url") || ""),
+        thumbnail: $card.find(".thumbnail img").attr("src") || "",
+        title: $card.find(".title").text() || "",
         template_id: $card.data("id"),
         jurl: $card.attr("data-jurl") || "",
         builder: $card.attr("data-builder") || "v3",
@@ -1406,8 +1410,7 @@
         insert_disabled: $card.attr("data-insert-disabled") || "",
       })
     );
-    loading(true);
-    $("#wcf-template-library iframe").on("load", () => loading(false));
+    loading(false);
   });
 
   $(document).on("click", "#wcf-template-library-header-preview-back", function () {
