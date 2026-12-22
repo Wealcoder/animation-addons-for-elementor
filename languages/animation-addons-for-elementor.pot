@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T10:12:35+00:00\n"
+"POT-Creation-Date: 2026-12-22T11:21:01+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: animation-addons-for-elementor\n"
@@ -4654,7 +4654,7 @@ msgid "Thanks! Your feature request has been saved as #%d."
 msgstr ""
 
 #: inc/admin/Importer.php:245
-#: inc/admin/template-importer.php:215
+#: inc/admin/template-importer.php:212
 msgid "Content installing"
 msgstr ""
 
@@ -4698,7 +4698,7 @@ msgstr ""
 
 #: inc/admin/plugin-installer.php:129
 #: inc/admin/plugin-installer.php:141
-#: inc/admin/plugin-installer.php:175
+#: inc/admin/plugin-installer.php:185
 msgid "Not Installed"
 msgstr ""
 
@@ -4747,27 +4747,27 @@ msgstr ""
 msgid "Setup"
 msgstr ""
 
-#: inc/admin/st-init.php:397
+#: inc/admin/st-init.php:394
 msgid "Downloaded files"
 msgstr ""
 
-#: inc/admin/st-init.php:403
+#: inc/admin/st-init.php:400
 msgid "No import files specified!"
 msgstr ""
 
 #. translators: %d: number of media files that could not be downloaded
-#: inc/admin/st-init.php:518
+#: inc/admin/st-init.php:515
 #, php-format
 msgid "Content imported; %d media file could not be downloaded (see the notice on your dashboard)."
 msgid_plural "Content imported; %d media files could not be downloaded (see the notice on your dashboard)."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/admin/st-init.php:521
+#: inc/admin/st-init.php:518
 msgid "Congrats, your demo has been imported."
 msgstr ""
 
-#: inc/admin/st-init.php:535
+#: inc/admin/st-init.php:532
 msgid "No page was imported: the content file held nothing this site could import."
 msgstr ""
 
@@ -4823,94 +4823,94 @@ msgid "Provide wishlist data."
 msgstr ""
 
 #. translators: %s: name of the plugin being installed.
-#: inc/admin/template-importer.php:177
+#: inc/admin/template-importer.php:174
 #, php-format
 msgid "Installing %s"
 msgstr ""
 
-#: inc/admin/template-importer.php:186
+#: inc/admin/template-importer.php:183
 msgid "Plugin Installation Done"
 msgstr ""
 
-#: inc/admin/template-importer.php:187
+#: inc/admin/template-importer.php:184
 msgid "Required plugins were skipped -- install them manually."
 msgstr ""
 
-#: inc/admin/template-importer.php:195
+#: inc/admin/template-importer.php:192
 msgid "Content file Downloading"
 msgstr ""
 
-#: inc/admin/template-importer.php:205
+#: inc/admin/template-importer.php:202
 msgid "Invalid file"
 msgstr ""
 
-#: inc/admin/template-importer.php:221
+#: inc/admin/template-importer.php:218
 msgid "Missing Content file, contact author"
 msgstr ""
 
-#: inc/admin/template-importer.php:227
+#: inc/admin/template-importer.php:224
 msgid "Varifying Content Import"
 msgstr ""
 
-#: inc/admin/template-importer.php:285
+#: inc/admin/template-importer.php:282
 msgid "Theme ready"
 msgstr ""
 
 #. translators: %s: slug of the theme this starter template was designed for.
-#: inc/admin/template-importer.php:289
+#: inc/admin/template-importer.php:286
 #, php-format
 msgid "This template was designed for the \"%s\" theme. Your active theme has not been changed -- install and activate it yourself from Appearance > Themes."
 msgstr ""
 
 #. translators: 1: import mode, 2: classes, 3: variables, 4: posts
-#: inc/admin/template-importer.php:337
+#: inc/admin/template-importer.php:334
 #, php-format
 msgid "Design system imported (%1$s): %2$d classes, %3$d variables, %4$d posts updated"
 msgstr ""
 
 #. translators: 1: import mode, 2: classes, 3: variables, 4: posts
-#: inc/admin/template-importer.php:370
+#: inc/admin/template-importer.php:367
 #, php-format
 msgid "Page design imported (%1$s): %2$d classes, %3$d variables, %4$d posts updated"
 msgstr ""
 
-#: inc/admin/template-importer.php:394
+#: inc/admin/template-importer.php:391
 msgid "Copying images to the media library"
 msgstr ""
 
-#: inc/admin/template-importer.php:395
+#: inc/admin/template-importer.php:392
 msgid "Copying Lottie animations to the media library"
 msgstr ""
 
-#: inc/admin/template-importer.php:421
+#: inc/admin/template-importer.php:418
 msgid "Downloading Template"
 msgstr ""
 
-#: inc/admin/template-importer.php:435
+#: inc/admin/template-importer.php:432
 msgid "Template Demo Import fail"
 msgstr ""
 
-#: inc/admin/template-importer.php:452
+#: inc/admin/template-importer.php:449
 msgid "Checking Setup requirement"
 msgstr ""
 
-#: inc/admin/template-importer.php:682
+#: inc/admin/template-importer.php:679
 msgid "Kit Settings Update"
 msgstr ""
 
-#: inc/admin/template-importer.php:727
+#: inc/admin/template-importer.php:724
 msgid "Template Required"
 msgstr ""
 
-#: inc/admin/template-importer.php:751
+#: inc/admin/template-importer.php:748
 msgid "Failed to validate file from remote URL."
 msgstr ""
 
-#: inc/admin/template-importer.php:758
+#: inc/admin/template-importer.php:755
 msgid "Invalid file arguments. Please check the URL."
 msgstr ""
 
-#: inc/admin/template-importer.php:765
+#: inc/admin/template-importer.php:762
 msgid "The downloadable file is empty."
 msgstr ""
 
