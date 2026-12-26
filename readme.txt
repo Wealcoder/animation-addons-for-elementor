@@ -217,6 +217,10 @@ Vendored libraries:
 
 == Changelog ==
 
+= 4.2.21 – Unreleased =
+* Fixed: Dashboard on right-to-left sites (Persian, Arabic, Hebrew, Urdu): the notification panel and other side panels open from the left, so the WordPress menu no longer covers their title and close button.
+* Fixed: Animated Heading: Persian, Arabic and Urdu letters stay joined in character animations when Animation Addons Pro 4.5.3 or newer is active.
+
 = 4.2.20 =
 * Removed: Code Snippets is no longer part of the free plugin. Snippets you saved are kept, not deleted, and run again with Animation Addons Pro 4.5.2 or newer. Administrators of a site with saved snippets see a short notice that can be dismissed.
 * Changed: Template library in the editor: the preview shows a picture of the template, with a button that opens the live demo in a new tab. The demo site is no longer shown inside the editor.

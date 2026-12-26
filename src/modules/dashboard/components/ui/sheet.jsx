@@ -3,6 +3,7 @@ import * as SheetPrimitive from "@radix-ui/react-dialog";
 import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 import { X } from "lucide-react";
+import { isRTL } from "@wordpress/i18n";
 
 const Sheet = SheetPrimitive.Root;
 
@@ -43,23 +44,41 @@ const sheetVariants = cva(
   }
 );
 
+// On an RTL admin the WordPress menu sits on the right, above this sheet
+// (z-index 9990), so a right-hand sheet opens underneath it and its title and
+// close button are hidden. Open it from the free side instead: "right" means
+// the end side, which is the left in RTL. The width stays the same as the
+// right-hand variant. LTR is unchanged.
+const isRtlAdmin = () =>
+  isRTL() ||
+  (typeof document !== "undefined" && document.documentElement.dir === "rtl");
+const resolveSide = (side) => (side === "right" && isRtlAdmin() ? "left" : side);
+
 const SheetContent = React.forwardRef(
-  ({ side = "right", className, children, ...props }, ref) => (
+  ({ side = "right", className, children, ...props }, ref) => {
+    const resolved = resolveSide(side);
+    const flipped = resolved !== side;
+    return (
     <SheetPortal>
       <SheetOverlay />
       <SheetPrimitive.Content
         ref={ref}
-        className={cn(sheetVariants({ side }), className)}
+        className={cn(
+          sheetVariants({ side: resolved }),
+          flipped && "max-w-[483px] sm:max-w-[483px]",
+          className
+        )}
         {...props}
       >
-        <SheetPrimitive.Close className="absolute right-4 top-5 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none disabled:pointer-events-none bg-transparent cursor-pointer">
+        <SheetPrimitive.Close className="absolute end-4 top-5 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none disabled:pointer-events-none bg-transparent cursor-pointer">
           <X className="h-5 w-5" />
           <span className="sr-only">Close</span>
         </SheetPrimitive.Close>
         {children}
       </SheetPrimitive.Content>
     </SheetPortal>
-  )
+    );
+  }
 );
 SheetContent.displayName = SheetPrimitive.Content.displayName;
 
