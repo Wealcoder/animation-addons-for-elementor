@@ -155,7 +155,7 @@ const RequiredFeatures = () => {
                         </h3>
                         <p className="text-text-secondary">
                           {sprintf(
-                            /* translators: %d: number of plugins */
+                            /* translators: %d: number of plugins. */
                             _n( "%d Plugin", "%d Plugins", currenTemplate?.dependencies?.plugins?.length, "animation-addons-for-elementor" ),
                             currenTemplate?.dependencies?.plugins?.length
                           )}
@@ -220,7 +220,7 @@ const RequiredFeatures = () => {
                         </h3>
                         <p className="text-text-secondary">
                           {sprintf(
-                            /* translators: %d: number of themes */
+                            /* translators: %d: number of themes. */
                             _n( "%d Theme", "%d Themes", currenTemplate?.dependencies?.themes?.length, "animation-addons-for-elementor" ),
                             currenTemplate?.dependencies?.themes?.length
                           )}

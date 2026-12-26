@@ -153,7 +153,7 @@ const DemoImporting = () => {
         setProgress((prev) => Math.max(prev, totalProgress));
         setMsg(
           sprintf(
-            /* translators: 1: content import percentage, 2: items imported so far, 3: total items */
+            /* translators: 1: import progress percentage, 2: items imported so far, 3: total items. */
             __( "📦 Content Import: %1$s%% (%2$s of %3$s)", "animation-addons-for-elementor" ),
             contentProgress,
             importCount,

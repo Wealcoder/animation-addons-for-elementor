@@ -77,7 +77,7 @@ const FailImport = () => {
               <span className="font-semibold text-brand">
                 {template ? `${template} · ` : ""}
                 {sprintf(
-                  /* translators: %s: template ID */
+                  /* translators: %s: template ID. */
                   __( "ID %s", "animation-addons-for-elementor" ),
                   templateid
                 )}

@@ -2,36 +2,37 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-26T08:52:11+00:00\n"
 "Project-Id-Version: Animation Addons 4.2.20\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/animation-addons-for-elementor\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T11:21:01+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: animation-addons-for-elementor\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: animation-addons-for-elementor.php
+#: animation-addons-for-elementor.php:5
 msgid "Animation Addons"
 msgstr ""
 
 #. Plugin URI of the plugin
 #. Author URI of the plugin
-#: animation-addons-for-elementor.php
+#: animation-addons-for-elementor.php:9
+#: animation-addons-for-elementor.php:15
 msgid "https://animation-addons.com/"
 msgstr ""
 
 #. Description of the plugin
-#: animation-addons-for-elementor.php
+#: animation-addons-for-elementor.php:7
 msgid "Animation Addons for Elementor comes with GSAP Animation Builder, Customizable Widgets, Header Footer, Single Post, Archive Page Builder, and more."
 msgstr ""
 
 #. Author of the plugin
-#: animation-addons-for-elementor.php
+#: animation-addons-for-elementor.php:13
 msgid "Wealcoder"
 msgstr ""
 
@@ -80,6 +81,7 @@ msgstr ""
 #: class-plugin.php:484
 #: src/modules/atomic/element-controls/FormActionsControl.jsx:1329
 #: src/modules/atomic/element-controls/FormConditionsControl.jsx:429
+#: src/modules/cpt-builder/components/common/DeleteConfirmDialog.jsx:41
 #: src/modules/dashboard/components/animation-settings/FeaturePanel.jsx:429
 #: src/modules/dashboard/components/animation-settings/FeaturePanel.jsx:506
 #: src/modules/dashboard/components/extentions/settings/CustomFontSettings.jsx:102
@@ -95,6 +97,7 @@ msgstr ""
 #: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:327
 #: src/modules/dashboard/pages/Submissions.jsx:1175
 #: src/modules/dashboard/pages/Submissions.jsx:1334
+#: src/modules/page-import/components/shared/V4ImportDialog.jsx:184
 msgid "Cancel"
 msgstr ""
 
@@ -121,10 +124,13 @@ msgid "Load sections and pages from our servers?"
 msgstr ""
 
 #: class-plugin.php:439
+#: src/modules/dashboard/pages/wizards/steps/WizTemplates.jsx:23
+#: src/modules/shared/TemplateConsentGate.jsx:174
 msgid "Template library"
 msgstr ""
 
 #: class-plugin.php:440
+#: src/modules/shared/TemplateConsentGate.jsx:177
 msgid "When you browse"
 msgstr ""
 
@@ -141,6 +147,7 @@ msgid "This also allows the starter templates on themecrowdy.com. An import ther
 msgstr ""
 
 #: class-plugin.php:444
+#: src/modules/shared/TemplateConsentGate.jsx:189
 msgid "You decide"
 msgstr ""
 
@@ -149,6 +156,7 @@ msgid "Nothing is sent until you allow it. You can stop it here at any time."
 msgstr ""
 
 #: class-plugin.php:446
+#: src/modules/shared/TemplateConsentGate.jsx:113
 msgid "Privacy policy"
 msgstr ""
 
@@ -157,6 +165,7 @@ msgid "Allow and show the library"
 msgstr ""
 
 #: class-plugin.php:448
+#: src/modules/shared/TemplateConsentGate.jsx:196
 msgid "Ask an administrator of this site to allow it."
 msgstr ""
 
@@ -165,6 +174,7 @@ msgid "This site loads sections, pages and starter templates from our servers."
 msgstr ""
 
 #: class-plugin.php:450
+#: src/modules/shared/TemplateConsentGate.jsx:154
 msgid "Stop loading"
 msgstr ""
 
@@ -182,11 +192,12 @@ msgstr ""
 
 #: class-plugin.php:454
 #: src/modules/dashboard/components/template/right/TemplateShow.jsx:174
+#: src/modules/page-import/components/template/right/TemplateShow.jsx:180
 msgid "Animated"
 msgstr ""
 
 #: class-plugin.php:455
-#: class-plugin.php:1633
+#: class-plugin.php:1638
 msgid "Insert"
 msgstr ""
 
@@ -269,10 +280,14 @@ msgid "Switch on & insert"
 msgstr ""
 
 #: class-plugin.php:485
-#: class-plugin.php:1497
-#: class-plugin.php:1625
+#: class-plugin.php:1502
+#: class-plugin.php:1630
 #: widgets/post-rating-form.php:882
+#: src/modules/cpt-builder/components/ui/dialog.jsx:41
 #: src/modules/dashboard/components/performance/PerformanceWizard.jsx:566
+#: src/modules/dashboard/components/ui/dialog.jsx:53
+#: src/modules/page-import/components/ui/dialog.jsx:46
+#: src/modules/page-import/components/ui/sheet.jsx:58
 msgid "Close"
 msgstr ""
 
@@ -314,7 +329,7 @@ msgstr ""
 msgid "AAE Single"
 msgstr ""
 
-#: class-plugin.php:1514
+#: class-plugin.php:1519
 #: inc/AtomicWidgets/Widgets/PostPagination/Parts/class-aae-a-post-pagination-preview-category.php:41
 #: inc/AtomicWidgets/Widgets/PostPagination/Parts/class-aae-a-post-pagination-preview-category.php:103
 #: inc/theme-builder/theme-builder-admin.php:886
@@ -325,60 +340,64 @@ msgstr ""
 msgid "Category"
 msgstr ""
 
-#: class-plugin.php:1537
+#: class-plugin.php:1542
 msgid "All versions"
 msgstr ""
 
-#: class-plugin.php:1538
+#: class-plugin.php:1543
 #: src/modules/dashboard/pages/Extensions.jsx:136
 #: src/modules/dashboard/pages/Widgets.jsx:153
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:110
 msgid "Elementor V3"
 msgstr ""
 
-#: class-plugin.php:1539
+#: class-plugin.php:1544
 #: src/modules/dashboard/pages/Extensions.jsx:128
 #: src/modules/dashboard/pages/Widgets.jsx:145
 msgid "Elementor V4 (Atomic)"
 msgstr ""
 
-#: class-plugin.php:1546
+#: class-plugin.php:1551
 msgid "Search Templates:"
 msgstr ""
 
-#: class-plugin.php:1572
+#: class-plugin.php:1577
 msgid "Go Premium"
 msgstr ""
 
-#: class-plugin.php:1577
+#: class-plugin.php:1582
+#: src/modules/dashboard/components/shared/GetProButton.jsx:129
+#: src/modules/dashboard/components/shared/LicenseDialog.jsx:155
+#: src/modules/dashboard/components/shared/ProConfirmDialog.jsx:120
 msgid "Activate License"
 msgstr ""
 
-#: class-plugin.php:1582
+#: class-plugin.php:1587
 msgid "Activate"
 msgstr ""
 
-#: class-plugin.php:1606
-#: class-plugin.php:1667
+#: class-plugin.php:1611
+#: class-plugin.php:1672
 #: inc/AnimationSettings/class-animation-settings.php:867
 #: src/modules/dashboard/layouts/MainLayout.jsx:121
 msgid "Loading"
 msgstr ""
 
-#: class-plugin.php:1618
+#: class-plugin.php:1623
 msgid "Back to Library"
 msgstr ""
 
-#: class-plugin.php:1651
+#: class-plugin.php:1656
 msgid "Open live preview in a new tab"
 msgstr ""
 
-#: class-plugin.php:1690
+#: class-plugin.php:1695
 #: widgets/notification.php:373
 #: widgets/post-comment.php:1069
 msgid "Block"
 msgstr ""
 
-#: class-plugin.php:1693
+#: class-plugin.php:1698
 #: inc/Aaeaddon_Post_Handler_Legacy_Trait.php:697
 #: inc/Aaeaddon_Post_Handler_Trait.php:670
 #: inc/AtomicWidgets/Widgets/PostContent/class-aae-a-post-content.php:368
@@ -388,41 +407,42 @@ msgstr ""
 msgid "Page"
 msgstr ""
 
-#: class-plugin.php:1726
+#: class-plugin.php:1731
 #: widgets/advance-pricing-table/advance-pricing-table.php:53
 msgid "Advanced Pricing Table"
 msgstr ""
 
-#: class-plugin.php:2021
-#: class-plugin.php:2030
+#: class-plugin.php:2026
+#: class-plugin.php:2035
 msgid "Setup Complete — Animation Addons"
 msgstr ""
 
-#: class-plugin.php:2040
+#: class-plugin.php:2045
 msgid "You do not have permission to access this page."
 msgstr ""
 
-#: class-plugin.php:2069
+#: class-plugin.php:2074
 msgid "Setup Complete"
 msgstr ""
 
-#: class-plugin.php:2070
+#: class-plugin.php:2075
 msgid "Animation Addons is already set up"
 msgstr ""
 
-#: class-plugin.php:2071
+#: class-plugin.php:2076
 msgid "Your site is ready to go. Manage widgets, extensions, templates and settings anytime from the dashboard."
 msgstr ""
 
-#: class-plugin.php:2074
+#: class-plugin.php:2079
+#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:96
 msgid "Go to Dashboard"
 msgstr ""
 
-#: class-plugin.php:2078
+#: class-plugin.php:2083
 msgid "Browse Templates"
 msgstr ""
 
-#: class-plugin.php:2081
+#: class-plugin.php:2086
 msgid "Back to Plugins"
 msgstr ""
 
@@ -521,6 +541,7 @@ msgstr ""
 #: widgets/testimonial.php:377
 #: widgets/timeline.php:563
 #: widgets/timeline.php:971
+#: src/modules/dashboard/components/header/StarterTemplateFilter.jsx:206
 msgid "Default"
 msgstr ""
 
@@ -615,6 +636,7 @@ msgstr ""
 #: widgets/testimonial2.php:660
 #: widgets/testimonial3.php:693
 #: widgets/timeline.php:972
+#: src/modules/dashboard/pages/wizards/steps/WizGoPro.jsx:16
 msgid "None"
 msgstr ""
 
@@ -2314,6 +2336,7 @@ msgstr ""
 #: widgets/testimonial.php:1070
 #: widgets/testimonial2.php:902
 #: widgets/testimonial3.php:900
+#: src/modules/cpt-builder/components/postTypes/AdvanceURLsPostType.jsx:111
 msgid "Pagination"
 msgstr ""
 
@@ -3589,6 +3612,7 @@ msgid "Custom"
 msgstr ""
 
 #: inc/Aaeaddon_Post_Query_Trait.php:107
+#: src/modules/cpt-builder/components/postTypes/AdvanceURLsPostType.jsx:124
 msgid "Archive"
 msgstr ""
 
@@ -3664,6 +3688,7 @@ msgstr ""
 #: widgets/post-timeline.php:2176
 #: widgets/posts.php:1274
 #: widgets/posts.php:1664
+#: src/modules/cpt-builder/components/postTypes/AdvanceGeneralPostType.jsx:15
 msgid "Author"
 msgstr ""
 
@@ -3697,6 +3722,10 @@ msgstr ""
 #: widgets/filterable-slider.php:398
 #: widgets/nav-menu/nav-menu.php:268
 #: src/modules/dashboard/components/extentions/ShowAtomicExtensions.jsx:118
+#: src/modules/dashboard/components/header/StarterTemplateFilter.jsx:77
+#: src/modules/dashboard/components/header/StarterTemplateFilter.jsx:120
+#: src/modules/dashboard/components/header/StarterTemplateFilter.jsx:163
+#: src/modules/dashboard/components/header/StarterTemplateFilter.jsx:252
 #: src/modules/dashboard/components/widgets/ShowAtomicWidgets.jsx:147
 #: src/modules/dashboard/components/widgets/ShowWidgets.jsx:170
 msgid "All"
@@ -3971,6 +4000,9 @@ msgstr ""
 #: widgets/toggle-switcher.php:457
 #: widgets/video-posts-tab.php:691
 #: widgets/video-posts-tab.php:1460
+#: src/modules/cpt-builder/components/postTypes/AdvanceGeneralPostType.jsx:10
+#: src/modules/cpt-builder/pages/postTypes/ShowAllPostType.jsx:114
+#: src/modules/cpt-builder/pages/taxonomy/ShowAllTaxonomy.jsx:114
 msgid "Title"
 msgstr ""
 
@@ -4500,12 +4532,14 @@ msgstr ""
 #: widgets/weather.php:154
 #: src/modules/dashboard/components/extentions/ExtensionGsapSettings.jsx:37
 #: src/modules/dashboard/components/shared/SettingsQuickLink.jsx:60
+#: src/modules/dashboard/config/nav/main-nav.jsx:53
 #: src/modules/dashboard/pages/AnimationSettings.jsx:162
 msgid "Settings"
 msgstr ""
 
 #: inc/admin/dashboard.php:397
 #: inc/admin/dashboard.php:398
+#: src/modules/dashboard/config/nav/main-nav.jsx:98
 #: src/modules/dashboard/pages/AiConfiguration.jsx:567
 msgid "AI Configuration"
 msgstr ""
@@ -4520,6 +4554,9 @@ msgid "Upgrade to Pro"
 msgstr ""
 
 #: inc/admin/dashboard.php:440
+#: src/modules/dashboard/components/shared/GlobalSearch.jsx:37
+#: src/modules/dashboard/components/shared/GlobalSearch.jsx:185
+#: src/modules/dashboard/config/nav/main-nav.jsx:14
 msgid "Dashboard"
 msgstr ""
 
@@ -4528,6 +4565,7 @@ msgid "AI & MCP"
 msgstr ""
 
 #: inc/admin/dashboard.php:441
+#: src/modules/dashboard/components/header/StarterTemplateFilter.jsx:224
 msgid "New"
 msgstr ""
 
@@ -4682,6 +4720,11 @@ msgstr ""
 msgid "AAE Imported"
 msgstr ""
 
+#: inc/admin/page-import.php:122
+#: inc/admin/page-import.php:123
+msgid "Page Import"
+msgstr ""
+
 #: inc/admin/page-import.php:182
 msgid "Import Page"
 msgstr ""
@@ -4711,10 +4754,12 @@ msgstr ""
 #: src/modules/dashboard/components/dashboard/Documentation.jsx:35
 #: src/modules/dashboard/components/shared/IntegrationCard.jsx:123
 #: src/modules/dashboard/components/shared/WidgetCard.jsx:203
+#: src/modules/dashboard/config/dashboardSearchContent.jsx:13
 msgid "Documentation"
 msgstr ""
 
 #: inc/admin/row-actions.php:52
+#: src/modules/dashboard/pages/wizards/steps/WizGoPro.jsx:22
 msgid "Support"
 msgstr ""
 
@@ -5001,6 +5046,7 @@ msgstr ""
 
 #: inc/AnimationSettings/class-animation-settings.php:964
 #: inc/AnimationSettings/class-animation-settings.php:971
+#: src/modules/dashboard/pages/AnimationSettings.jsx:36
 msgid "Smooth Scroll"
 msgstr ""
 
@@ -5030,6 +5076,7 @@ msgstr ""
 
 #: inc/AnimationSettings/class-animation-settings.php:1014
 #: inc/AnimationSettings/class-animation-settings.php:1016
+#: src/modules/dashboard/pages/AnimationSettings.jsx:37
 msgid "Preloader"
 msgstr ""
 
@@ -5130,6 +5177,7 @@ msgstr ""
 
 #: inc/AnimationSettings/class-animation-settings.php:1025
 #: inc/AnimationSettings/class-animation-settings.php:1027
+#: src/modules/dashboard/pages/AnimationSettings.jsx:38
 msgid "Cursor"
 msgstr ""
 
@@ -5173,6 +5221,7 @@ msgstr ""
 
 #: inc/AnimationSettings/class-animation-settings.php:1038
 #: inc/AnimationSettings/class-animation-settings.php:1059
+#: src/modules/dashboard/pages/AnimationSettings.jsx:39
 msgid "Scroll to Top"
 msgstr ""
 
@@ -5215,6 +5264,7 @@ msgstr ""
 
 #: inc/AnimationSettings/class-animation-settings.php:1103
 #: inc/AnimationSettings/class-animation-settings.php:1105
+#: src/modules/dashboard/pages/AnimationSettings.jsx:40
 msgid "Scroll Indicator"
 msgstr ""
 
@@ -5367,10 +5417,12 @@ msgstr ""
 #: inc/AnimationSettings/class-animation-settings.php:1268
 #: inc/AtomicWidgets/Widgets/AdvancePortfolio/class-aae-a-advance-portfolio.php:236
 #: widgets/floating-elements.php:370
+#: src/modules/dashboard/config/data/deviceList.js:5
 msgid "Desktop"
 msgstr ""
 
 #: inc/AnimationSettings/class-animation-settings.php:1269
+#: src/modules/dashboard/config/data/deviceList.js:10
 msgid "Laptop"
 msgstr ""
 
@@ -5378,6 +5430,7 @@ msgstr ""
 #: inc/AnimationSettings/class-animation-settings.php:1492
 #: inc/AtomicWidgets/Widgets/AdvancePortfolio/class-aae-a-advance-portfolio.php:235
 #: inc/AtomicWidgets/Widgets/Nav/class-aae-a-nav.php:220
+#: src/modules/dashboard/config/data/deviceList.js:15
 msgid "Tablet"
 msgstr ""
 
@@ -5385,6 +5438,7 @@ msgstr ""
 #: inc/AnimationSettings/class-animation-settings.php:1491
 #: inc/AtomicWidgets/Widgets/AdvancePortfolio/class-aae-a-advance-portfolio.php:234
 #: inc/AtomicWidgets/Widgets/Nav/class-aae-a-nav.php:219
+#: src/modules/dashboard/config/data/deviceList.js:20
 msgid "Mobile"
 msgstr ""
 
@@ -6039,6 +6093,7 @@ msgstr ""
 #: inc/AtomicWidgets/Widgets/Video/Parts/class-aae-a-video-playbtn.php:104
 #: inc/AtomicWidgets/Widgets/Video/Parts/class-aae-a-video-player.php:82
 #: inc/AtomicWidgets/Widgets/VideoMask/class-aae-a-video-mask.php:130
+#: src/modules/dashboard/pages/Submissions.jsx:483
 msgid "ID"
 msgstr ""
 
@@ -6294,6 +6349,8 @@ msgstr ""
 #: widgets/team.php:698
 #: widgets/timeline.php:796
 #: widgets/weather.php:597
+#: src/modules/cpt-builder/components/postTypes/AdvanceGeneralPostType.jsx:131
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceGeneralTaxonomy.jsx:40
 msgid "Description"
 msgstr ""
 
@@ -6927,6 +6984,8 @@ msgstr ""
 #: widgets/loop-grid.php:372
 #: widgets/post-paginate.php:141
 #: widgets/post-timeline.php:2580
+#: src/modules/cpt-builder/pages/postTypes/ShowAllPostType.jsx:318
+#: src/modules/cpt-builder/pages/taxonomy/ShowAllTaxonomy.jsx:318
 #: src/modules/dashboard/pages/Submissions.jsx:142
 msgid "Next"
 msgstr ""
@@ -7009,6 +7068,8 @@ msgstr ""
 #: widgets/loop-grid.php:330
 #: widgets/post-paginate.php:96
 #: widgets/post-timeline.php:2538
+#: src/modules/cpt-builder/pages/postTypes/ShowAllPostType.jsx:310
+#: src/modules/cpt-builder/pages/taxonomy/ShowAllTaxonomy.jsx:310
 msgid "Previous"
 msgstr ""
 
@@ -7230,6 +7291,7 @@ msgstr ""
 #: inc/AtomicWidgets/Widgets/Form/class-aae-a-form.php:96
 #: widgets/mailchimp/mailchimp.php:248
 #: widgets/post-rating-form.php:184
+#: src/modules/dashboard/config/data/documentList.js:8
 #: src/modules/dashboard/pages/Submissions.jsx:485
 #: src/modules/dashboard/pages/Submissions.jsx:636
 #: src/modules/dashboard/pages/Submissions.jsx:708
@@ -7597,6 +7659,7 @@ msgid "Categories & Tags"
 msgstr ""
 
 #: inc/AtomicWidgets/Widgets/LoopGrid/class-aae-a-loop-grid.php:450
+#: src/modules/page-import/components/template/left/TemplateLeftFilter.jsx:167
 msgid "Categories"
 msgstr ""
 
@@ -7871,6 +7934,10 @@ msgstr ""
 #: inc/AtomicWidgets/Widgets/Menu/class-aae-a-menu.php:491
 #: inc/AtomicWidgets/Widgets/SiteLogo/class-aae-a-site-logo.php:148
 #: widgets/site-logo.php:64
+#: src/modules/cpt-builder/components/header/LargeLogo.jsx:7
+#: src/modules/cpt-builder/components/header/ShortLogo.jsx:7
+#: src/modules/dashboard/components/header/LargeLogo.jsx:7
+#: src/modules/dashboard/components/header/ShortLogo.jsx:7
 msgid "Logo"
 msgstr ""
 
@@ -8450,6 +8517,8 @@ msgid "Prefetch On Hover"
 msgstr ""
 
 #: inc/AtomicWidgets/Widgets/PostPagination/class-aae-a-post-pagination.php:340
+#: src/modules/cpt-builder/pages/postTypes/EditPostType.jsx:324
+#: src/modules/cpt-builder/pages/taxonomy/EditTaxonomy.jsx:324
 msgid "Visibility"
 msgstr ""
 
@@ -8518,6 +8587,7 @@ msgstr ""
 #: widgets/posts.php:768
 #: widgets/posts.php:1589
 #: widgets/video-posts-tab.php:792
+#: src/modules/cpt-builder/components/postTypes/AdvanceGeneralPostType.jsx:35
 msgid "Excerpt"
 msgstr ""
 
@@ -8574,6 +8644,8 @@ msgstr ""
 #: widgets/loop-grid.php:190
 #: widgets/posts.php:157
 #: widgets/video-posts-tab.php:1308
+#: src/modules/cpt-builder/pages/postTypes/ShowAllPostType.jsx:220
+#: src/modules/cpt-builder/pages/taxonomy/ShowAllTaxonomy.jsx:220
 msgid "Columns"
 msgstr ""
 
@@ -8617,6 +8689,7 @@ msgstr ""
 
 #: inc/AtomicWidgets/Widgets/Posts/class-aae-a-posts.php:137
 #: widgets/loop-builder/class-template-manager.php:103
+#: src/modules/dashboard/components/template/right/TemplateShow.jsx:337
 msgid "Pages"
 msgstr ""
 
@@ -8929,6 +9002,7 @@ msgstr ""
 #: widgets/timeline.php:51
 #: widgets/timeline.php:227
 #: widgets/timeline.php:376
+#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:87
 msgid "Timeline"
 msgstr ""
 
@@ -9326,6 +9400,9 @@ msgstr ""
 #: inc/class-custom-fonts.php:550
 #: inc/class-custom-icon.php:156
 #: inc/theme-builder/theme-builder.php:1745
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:54
+#: src/modules/cpt-builder/pages/postTypes/index.jsx:63
+#: src/modules/cpt-builder/pages/taxonomy/index.jsx:51
 msgid "Add New"
 msgstr ""
 
@@ -9431,6 +9508,10 @@ msgstr ""
 #: widgets/nav-menu/nav-menu.php:493
 #: widgets/nav-menu/nav-menu.php:746
 #: widgets/one-page-nav.php:520
+#: src/modules/cpt-builder/pages/postTypes/EditPostType.jsx:287
+#: src/modules/cpt-builder/pages/postTypes/ShowAllPostType.jsx:147
+#: src/modules/cpt-builder/pages/taxonomy/EditTaxonomy.jsx:287
+#: src/modules/cpt-builder/pages/taxonomy/ShowAllTaxonomy.jsx:147
 msgid "Active"
 msgstr ""
 
@@ -10073,6 +10154,8 @@ msgstr ""
 #: inc/dynamic-tags/contact/contact-skype-tag.php:85
 #: src/modules/atomic/element-controls/FormConditionsControl.jsx:337
 #: src/modules/atomic/element-controls/FormConditionsControl.jsx:340
+#: src/modules/cpt-builder/pages/postTypes/ShowAllPostType.jsx:155
+#: src/modules/cpt-builder/pages/taxonomy/ShowAllTaxonomy.jsx:155
 #: src/modules/dashboard/pages/Submissions.jsx:831
 msgid "Action"
 msgstr ""
@@ -10270,6 +10353,7 @@ msgstr ""
 
 #: inc/dynamic-tags/post/post-featured-image-tag.php:42
 #: inc/theme-builder/theme-builder.php:1754
+#: src/modules/cpt-builder/components/postTypes/AdvanceGeneralPostType.jsx:50
 msgid "Featured Image"
 msgstr ""
 
@@ -10313,6 +10397,9 @@ msgstr ""
 #: widgets/posts.php:407
 #: widgets/posts.php:819
 #: widgets/posts.php:1616
+#: src/modules/cpt-builder/config/nav/main-nav.jsx:11
+#: src/modules/cpt-builder/pages/taxonomy/EditTaxonomy.jsx:191
+#: src/modules/cpt-builder/pages/taxonomy/index.jsx:48
 msgid "Taxonomy"
 msgstr ""
 
@@ -12077,6 +12164,9 @@ msgid "Parent Item:"
 msgstr ""
 
 #: inc/theme-builder/theme-builder.php:1743
+#: src/modules/dashboard/components/shared/GlobalSearch.jsx:54
+#: src/modules/dashboard/config/nav/wiz-nav.js:14
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:46
 msgid "Templates"
 msgstr ""
 
@@ -12850,6 +12940,7 @@ msgstr ""
 #: widgets/feature-posts.php:1003
 #: widgets/grid-hover-posts.php:1478
 #: widgets/post-timeline.php:1930
+#: src/modules/cpt-builder/components/postTypes/AdvanceGeneralPostType.jsx:20
 msgid "Comments"
 msgstr ""
 
@@ -13363,6 +13454,8 @@ msgid "Ribbon"
 msgstr ""
 
 #: widgets/advance-pricing-table/advance-pricing-table.php:1080
+#: src/modules/dashboard/components/header/StarterTemplateFilter.jsx:215
+#: src/modules/page-import/components/template/right/TemplateTopBar.jsx:61
 msgid "Popular"
 msgstr ""
 
@@ -13401,6 +13494,7 @@ msgstr ""
 
 #: widgets/advance-pricing-table/skins/skin-pricing-table-1.php:232
 #: src/modules/dashboard/components/freePro/ComparisonTable.jsx:19
+#: src/modules/dashboard/pages/wizards/steps/WizGoPro.jsx:82
 msgid "Feature"
 msgstr ""
 
@@ -13470,6 +13564,7 @@ msgstr ""
 #: widgets/advanced-testimonial.php:218
 #: widgets/advanced-testimonial.php:505
 #: src/modules/dashboard/components/dashboard/ConnectWithUs.jsx:85
+#: src/modules/dashboard/config/dashboardSearchContent.jsx:28
 msgid "Feedback"
 msgstr ""
 
@@ -14819,6 +14914,7 @@ msgid "Menu URL"
 msgstr ""
 
 #: widgets/clickdrop.php:133
+#: src/modules/cpt-builder/components/postTypes/AdvanceVisibilityPostType.jsx:68
 msgid "Menu Icon"
 msgstr ""
 
@@ -14973,6 +15069,8 @@ msgid "Set the due date and time"
 msgstr ""
 
 #: widgets/countdown.php:170
+#: src/modules/cpt-builder/pages/postTypes/EditPostType.jsx:323
+#: src/modules/cpt-builder/pages/taxonomy/EditTaxonomy.jsx:323
 msgid "Labels"
 msgstr ""
 
@@ -15006,6 +15104,8 @@ msgstr ""
 
 #: widgets/countdown.php:537
 #: src/modules/atomic/element-controls/FormActionsControl.jsx:542
+#: src/modules/cpt-builder/pages/postTypes/EditPostType.jsx:322
+#: src/modules/cpt-builder/pages/taxonomy/EditTaxonomy.jsx:322
 msgid "General"
 msgstr ""
 
@@ -15218,7 +15318,9 @@ msgstr ""
 #: widgets/filterable-slider.php:377
 #: widgets/filterable-slider.php:460
 #: src/modules/dashboard/components/extentions/ExtensionTopBar.jsx:98
+#: src/modules/dashboard/components/header/StarterTemplateFilter.jsx:46
 #: src/modules/dashboard/components/widgets/WidgetTopBar.jsx:121
+#: src/modules/page-import/components/template/right/TemplateTopBar.jsx:57
 msgid "Filter"
 msgstr ""
 
@@ -15239,6 +15341,7 @@ msgid "Filter Item"
 msgstr ""
 
 #: widgets/filterable-slider.php:441
+#: src/modules/dashboard/components/header/StarterTemplateFilter.jsx:50
 msgid "Filter Items"
 msgstr ""
 
@@ -16613,6 +16716,16 @@ msgid "none"
 msgstr ""
 
 #: widgets/post-comment.php:1291
+#: src/modules/cpt-builder/components/postTypes/AdvanceURLsPostType.jsx:64
+#: src/modules/cpt-builder/components/postTypes/AdvanceURLsPostType.jsx:161
+#: src/modules/cpt-builder/components/Taxonomy/AdvancePermissionTaxonomy.jsx:22
+#: src/modules/cpt-builder/components/Taxonomy/AdvancePermissionTaxonomy.jsx:34
+#: src/modules/cpt-builder/components/Taxonomy/AdvancePermissionTaxonomy.jsx:46
+#: src/modules/cpt-builder/components/Taxonomy/AdvancePermissionTaxonomy.jsx:58
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceURLsTaxonomy.jsx:64
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceURLsTaxonomy.jsx:127
+#: src/modules/cpt-builder/pages/postTypes/EditPostType.jsx:254
+#: src/modules/cpt-builder/pages/taxonomy/EditTaxonomy.jsx:254
 #: src/modules/dashboard/components/animation-settings/FeaturePanel.jsx:172
 msgid "Select"
 msgstr ""
@@ -18114,7 +18227,11 @@ msgstr ""
 
 #: src/modules/atomic/element-controls/FormActionsControl.jsx:841
 #: src/modules/dashboard/components/extentions/ExtensionTopBar.jsx:104
+#: src/modules/dashboard/components/template/right/TemplateShow.jsx:150
 #: src/modules/dashboard/components/widgets/WidgetTopBar.jsx:127
+#: src/modules/dashboard/pages/RequiredFeatures.jsx:205
+#: src/modules/dashboard/pages/RequiredFeatures.jsx:277
+#: src/modules/dashboard/pages/wizards/steps/WizGoPro.jsx:84
 msgid "Pro"
 msgstr ""
 
@@ -18471,6 +18588,1172 @@ msgstr ""
 msgid "Save Conditions"
 msgstr ""
 
+#: src/modules/cpt-builder/components/AiDescribeModal.jsx:98
+msgid "The AI did not answer."
+msgstr ""
+
+#: src/modules/cpt-builder/components/AiDescribeModal.jsx:105
+msgid "Something went wrong talking to the AI."
+msgstr ""
+
+#: src/modules/cpt-builder/components/AiDescribeModal.jsx:144
+msgid "Could not create the post type."
+msgstr ""
+
+#: src/modules/cpt-builder/components/AiDescribeModal.jsx:153
+#: src/modules/cpt-builder/pages/postTypes/index.jsx:58
+msgid "Describe it to AI"
+msgstr ""
+
+#: src/modules/cpt-builder/components/AiDescribeModal.jsx:155
+msgid "Describe the content, and a post type will be proposed. Nothing is created until you press \"Use this\"."
+msgstr ""
+
+#: src/modules/cpt-builder/components/AiDescribeModal.jsx:164
+msgid "This needs Animation Addons Pro, active, with an AI provider configured."
+msgstr ""
+
+#: src/modules/cpt-builder/components/AiDescribeModal.jsx:168
+msgid "Add an API key first."
+msgstr ""
+
+#: src/modules/cpt-builder/components/AiDescribeModal.jsx:173
+msgid "Open AI & Connections"
+msgstr ""
+
+#: src/modules/cpt-builder/components/AiDescribeModal.jsx:182
+msgid "e.g. A portfolio of client case studies with a project date and an industry category."
+msgstr ""
+
+#: src/modules/cpt-builder/components/AiDescribeModal.jsx:190
+msgid "Thinking…"
+msgstr ""
+
+#: src/modules/cpt-builder/components/AiDescribeModal.jsx:190
+msgid "Generate"
+msgstr ""
+
+#: src/modules/cpt-builder/components/AiDescribeModal.jsx:198
+msgid "Plural label"
+msgstr ""
+
+#: src/modules/cpt-builder/components/AiDescribeModal.jsx:207
+msgid "Singular label"
+msgstr ""
+
+#: src/modules/cpt-builder/components/AiDescribeModal.jsx:217
+msgid "Post type key"
+msgstr ""
+
+#: src/modules/cpt-builder/components/AiDescribeModal.jsx:228
+msgid "That post type key already exists - change it before continuing."
+msgstr ""
+
+#: src/modules/cpt-builder/components/AiDescribeModal.jsx:233
+#: src/modules/cpt-builder/components/postTypes/AdvanceGeneralPostType.jsx:96
+#: src/modules/dashboard/config/data/freeProComparisonList.js:474
+msgid "Supports"
+msgstr ""
+
+#. translators: %s: suggested taxonomy name
+#: src/modules/cpt-builder/components/AiDescribeModal.jsx:259
+#: src/modules/cpt-builder/components/TemplatesModal.jsx:68
+#, js-format
+msgid "Suggested taxonomy: %s (create it separately in the Taxonomy Builder)"
+msgstr ""
+
+#: src/modules/cpt-builder/components/AiDescribeModal.jsx:273
+#: src/modules/cpt-builder/components/TemplatesModal.jsx:78
+#: src/modules/dashboard/pages/AiConfiguration.jsx:372
+#: src/modules/dashboard/pages/AiConfiguration.jsx:433
+msgid "Creating…"
+msgstr ""
+
+#: src/modules/cpt-builder/components/AiDescribeModal.jsx:273
+msgid "Use this"
+msgstr ""
+
+#: src/modules/cpt-builder/components/common/DeleteConfirmDialog.jsx:32
+msgid "Do you want to delete this"
+msgstr ""
+
+#: src/modules/cpt-builder/components/common/DeleteConfirmDialog.jsx:37
+msgid "Confirm"
+msgstr ""
+
+#: src/modules/cpt-builder/components/common/selectWithSearch.jsx:28
+msgid "Select an item..."
+msgstr ""
+
+#. translators: %s: field label
+#: src/modules/cpt-builder/components/common/selectWithSearch.jsx:66
+#, js-format
+msgid "Search %s..."
+msgstr ""
+
+#: src/modules/cpt-builder/components/common/selectWithSearch.jsx:67
+#: src/modules/dashboard/pages/Submissions.jsx:121
+msgid "items"
+msgstr ""
+
+#: src/modules/cpt-builder/components/common/selectWithSearch.jsx:71
+msgid "No items found."
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceGeneralPostType.jsx:25
+msgid "Trackbacks"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceGeneralPostType.jsx:30
+msgid "Editor"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceGeneralPostType.jsx:40
+msgid "Revisions"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceGeneralPostType.jsx:45
+msgid "Page Attributes"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceGeneralPostType.jsx:55
+msgid "Custom Fields"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceGeneralPostType.jsx:60
+msgid "Post Formats"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceGeneralPostType.jsx:98
+msgid "Enable various features in the content editor."
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceGeneralPostType.jsx:132
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceGeneralTaxonomy.jsx:41
+msgid "Enter Description"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceLabelsPostType.jsx:32
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceLabelsTaxonomy.jsx:62
+#: src/modules/dashboard/pages/Submissions.jsx:430
+msgid "Clear"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvancePermissionsPostType.jsx:17
+msgid "Rename Capabilities"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvancePermissionsPostType.jsx:19
+msgid "By default the capabilities of the post type will inherit the 'Post' capability names, eg. edit_post, delete_posts. Enable to use post type specific capabilities, eg. edit_{singular}, delete_{plural}."
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvancePermissionsPostType.jsx:29
+msgid "Singular Capability Name"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvancePermissionsPostType.jsx:32
+msgid "Choose another post type to base the capabilities for this post type."
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvancePermissionsPostType.jsx:40
+msgid "Plural Capability Name"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvancePermissionsPostType.jsx:43
+msgid "Optionally provide a plural to be used in capabilities."
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvancePermissionsPostType.jsx:53
+msgid "Can Export"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvancePermissionsPostType.jsx:55
+msgid "Allow the post type to be exported from 'Tools' > 'Export'."
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvancePermissionsPostType.jsx:63
+msgid "Delete With User"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvancePermissionsPostType.jsx:64
+msgid "Delete items by a user when that user is deleted."
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceRestApiPostType.jsx:18
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceRestApiTaxonomy.jsx:17
+msgid "Show In REST API"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceRestApiPostType.jsx:20
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceRestApiTaxonomy.jsx:19
+msgid "Exposes this post type in the REST API. Required to use the block editor."
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceRestApiPostType.jsx:30
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceRestApiTaxonomy.jsx:29
+msgid "Base URL"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceRestApiPostType.jsx:32
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceRestApiTaxonomy.jsx:31
+msgid "The base URL for the post type REST API URLs."
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceRestApiPostType.jsx:39
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceRestApiTaxonomy.jsx:38
+msgid "Namespace Route"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceRestApiPostType.jsx:41
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceRestApiTaxonomy.jsx:40
+msgid "The namespace part of the REST API URL."
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceRestApiPostType.jsx:48
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceRestApiTaxonomy.jsx:47
+msgid "Controller Class"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceRestApiPostType.jsx:51
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceRestApiTaxonomy.jsx:50
+msgid "Optional custom controller to use instead of `WP_REST_Posts_Controller`."
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceRestApiPostType.jsx:59
+#: src/modules/dashboard/pages/FailImport.jsx:74
+#: src/modules/page-import/pages/FailImport.jsx:76
+msgid "Template"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceRestApiPostType.jsx:65
+msgid "JSON String of blocks to use as the default initial state for an editor session. Each item should be an JSON containing block name and optional attributes."
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceURLsPostType.jsx:10
+#: src/modules/cpt-builder/components/postTypes/AdvanceURLsPostType.jsx:25
+msgid "Post Type Key (default)"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceURLsPostType.jsx:14
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceURLsTaxonomy.jsx:14
+msgid "Custom Permalink"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceURLsPostType.jsx:18
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceURLsTaxonomy.jsx:18
+msgid "No Permalink (prevent URL rewriting)"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceURLsPostType.jsx:29
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceURLsTaxonomy.jsx:29
+msgid "Custom Query Variable"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceURLsPostType.jsx:33
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceURLsTaxonomy.jsx:33
+msgid "No Query Variable Support"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceURLsPostType.jsx:63
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceURLsTaxonomy.jsx:63
+msgid "Permalink Rewrite"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceURLsPostType.jsx:75
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceURLsTaxonomy.jsx:75
+msgid "URL Slug"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceURLsPostType.jsx:77
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceURLsTaxonomy.jsx:77
+msgid "Customize the slug used in the URL."
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceURLsPostType.jsx:87
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceURLsTaxonomy.jsx:87
+msgid "Front URL Prefix"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceURLsPostType.jsx:89
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceURLsTaxonomy.jsx:89
+msgid "Alters the permalink structure to add the `WP_Rewrite::$front` prefix to URLs."
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceURLsPostType.jsx:100
+msgid "Feed URL"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceURLsPostType.jsx:101
+msgid "RSS feed URL for the post type items."
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceURLsPostType.jsx:113
+msgid "Pagination support for the items URLs such as the archives."
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceURLsPostType.jsx:126
+msgid "Has an item archive that can be customized with an archive template file in your theme."
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceURLsPostType.jsx:135
+msgid "Archive Slug"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceURLsPostType.jsx:137
+msgid "Custom slug for the Archive URL."
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceURLsPostType.jsx:147
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceURLsTaxonomy.jsx:113
+msgid "Publicly Queryable"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceURLsPostType.jsx:149
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceURLsTaxonomy.jsx:115
+msgid "URLs for an item and items can be accessed with a query string."
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceURLsPostType.jsx:160
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceURLsTaxonomy.jsx:126
+msgid "Query Variable Support"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceURLsPostType.jsx:164
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceURLsTaxonomy.jsx:130
+msgid "Items can be accessed using the non-pretty permalink, eg. {post_type}={post_slug}."
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceURLsPostType.jsx:174
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceURLsTaxonomy.jsx:140
+msgid "Query Variable"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceURLsPostType.jsx:176
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceURLsTaxonomy.jsx:142
+msgid "Customize the query variable name."
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceVisibilityPostType.jsx:18
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceVisibilityTaxonomy.jsx:17
+msgid "Show In UI"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceVisibilityPostType.jsx:20
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceVisibilityTaxonomy.jsx:19
+msgid "Items can be edited and managed in the admin dashboard."
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceVisibilityPostType.jsx:29
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceVisibilityTaxonomy.jsx:28
+msgid "Show In Admin Menu"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceVisibilityPostType.jsx:30
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceVisibilityTaxonomy.jsx:29
+msgid "Admin editor navigation in the sidebar menu."
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceVisibilityPostType.jsx:40
+msgid "Admin Menu Parent"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceVisibilityPostType.jsx:43
+msgid "By default the post type will get a new top level item in the admin menu. If an existing top level item is supplied here, the post type will be added as a submenu item under it."
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceVisibilityPostType.jsx:54
+msgid "Menu Position"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceVisibilityPostType.jsx:55
+msgid "Enter Menu Position"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceVisibilityPostType.jsx:57
+msgid "The position in the sidebar menu in the admin dashboard."
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceVisibilityPostType.jsx:69
+msgid "Enter Menu Icon Class Name"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceVisibilityPostType.jsx:79
+msgid "Custom Meta Box Callback"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceVisibilityPostType.jsx:80
+msgid "Enter Custom Meta Box Callback"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceVisibilityPostType.jsx:82
+msgid "A PHP function name to be called when setting up the meta boxes for the edit screen. For security, this callback will be executed in a special context without access to any superglobals like $_POST or $_GET."
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceVisibilityPostType.jsx:94
+msgid "Show In Admin Bar"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceVisibilityPostType.jsx:96
+msgid "Appears as an item in the 'New' menu in the admin bar."
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceVisibilityPostType.jsx:105
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceVisibilityTaxonomy.jsx:39
+msgid "Appearance Menus Support"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceVisibilityPostType.jsx:107
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceVisibilityTaxonomy.jsx:41
+msgid "Allow items to be added to menus in the 'Appearance' > 'Menus' screen. Must be turned on in 'Screen options'."
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceVisibilityPostType.jsx:115
+msgid "Exclude From Search"
+msgstr ""
+
+#: src/modules/cpt-builder/components/postTypes/AdvanceVisibilityPostType.jsx:117
+msgid "Sets whether posts should be excluded from search results and taxonomy archive pages."
+msgstr ""
+
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceGeneralTaxonomy.jsx:18
+msgid "Sort Terms"
+msgstr ""
+
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceGeneralTaxonomy.jsx:20
+msgid "Whether terms in this taxonomy should be sorted in the order they are provided to `wp_set_object_terms()`."
+msgstr ""
+
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceGeneralTaxonomy.jsx:28
+msgid "Default Term"
+msgstr ""
+
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceGeneralTaxonomy.jsx:30
+msgid "Create a term for the taxonomy that cannot be deleted. It will not be selected for posts by default."
+msgstr ""
+
+#: src/modules/cpt-builder/components/Taxonomy/AdvancePermissionTaxonomy.jsx:21
+msgid "Manage Terms Capability"
+msgstr ""
+
+#: src/modules/cpt-builder/components/Taxonomy/AdvancePermissionTaxonomy.jsx:24
+msgid "The capability name for managing terms of this taxonomy."
+msgstr ""
+
+#: src/modules/cpt-builder/components/Taxonomy/AdvancePermissionTaxonomy.jsx:33
+msgid "Edit Terms Capability"
+msgstr ""
+
+#: src/modules/cpt-builder/components/Taxonomy/AdvancePermissionTaxonomy.jsx:36
+msgid "The capability name for editing terms of this taxonomy."
+msgstr ""
+
+#: src/modules/cpt-builder/components/Taxonomy/AdvancePermissionTaxonomy.jsx:45
+msgid "Delete Terms Capability"
+msgstr ""
+
+#: src/modules/cpt-builder/components/Taxonomy/AdvancePermissionTaxonomy.jsx:48
+msgid "The capability name for deleting terms of this taxonomy."
+msgstr ""
+
+#: src/modules/cpt-builder/components/Taxonomy/AdvancePermissionTaxonomy.jsx:57
+msgid "Assign Terms Capability"
+msgstr ""
+
+#: src/modules/cpt-builder/components/Taxonomy/AdvancePermissionTaxonomy.jsx:60
+msgid "The capability name for assigning terms of this taxonomy."
+msgstr ""
+
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceURLsTaxonomy.jsx:10
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceURLsTaxonomy.jsx:25
+msgid "Taxonomy Key (default)"
+msgstr ""
+
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceURLsTaxonomy.jsx:100
+#: src/modules/cpt-builder/pages/postTypes/EditPostType.jsx:277
+#: src/modules/cpt-builder/pages/taxonomy/EditTaxonomy.jsx:277
+msgid "Hierarchical"
+msgstr ""
+
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceURLsTaxonomy.jsx:101
+msgid "Parent-child terms in URLs for hierarchical taxonomies."
+msgstr ""
+
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceVisibilityTaxonomy.jsx:49
+msgid "Tag Cloud"
+msgstr ""
+
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceVisibilityTaxonomy.jsx:50
+msgid "List the taxonomy in the Tag Cloud Widget controls."
+msgstr ""
+
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceVisibilityTaxonomy.jsx:57
+msgid "Quick Edit"
+msgstr ""
+
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceVisibilityTaxonomy.jsx:58
+msgid "Show the taxonomy in the quick/bulk edit panel."
+msgstr ""
+
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceVisibilityTaxonomy.jsx:66
+msgid "Show Admin Column"
+msgstr ""
+
+#: src/modules/cpt-builder/components/Taxonomy/AdvanceVisibilityTaxonomy.jsx:68
+msgid "Display a column for the taxonomy on post type listing screens."
+msgstr ""
+
+#: src/modules/cpt-builder/components/TemplatesModal.jsx:42
+#: src/modules/cpt-builder/pages/postTypes/index.jsx:61
+msgid "Start from a template"
+msgstr ""
+
+#: src/modules/cpt-builder/components/TemplatesModal.jsx:44
+msgid "Pick a ready-made post type. You can still change anything afterwards in the edit screen."
+msgstr ""
+
+#: src/modules/cpt-builder/components/TemplatesModal.jsx:78
+msgid "Use this template"
+msgstr ""
+
+#: src/modules/cpt-builder/components/ui/breadcrumb.jsx:84
+msgid "More"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:5
+msgid "Menu Name"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:7
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:15
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:23
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:31
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:39
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:48
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:56
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:64
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:72
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:80
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:88
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:97
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:106
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:115
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:124
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:133
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:141
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:149
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:157
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:165
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:173
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:182
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:191
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:200
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:209
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:217
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:225
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:233
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:241
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:249
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:257
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:7
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:15
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:23
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:31
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:39
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:47
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:55
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:63
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:71
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:80
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:89
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:98
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:107
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:115
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:124
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:133
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:141
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:150
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:158
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:166
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:174
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:183
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:192
+msgid "Enter Text"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:8
+msgid "Admin menu name for the post type."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:13
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:13
+msgid "All Items"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:16
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:57
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:65
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:16
+msgid "In the post type submenu in the admin dashboard."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:21
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:21
+msgid "Edit Item"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:24
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:24
+msgid "At the top of the editor screen when editing an item."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:29
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:29
+msgid "View Item"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:32
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:32
+msgid "In the admin bar to view item when editing it."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:37
+msgid "View Items"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:41
+msgid "Appears in the admin bar in the 'All Posts' view, provided the post type supports archives and the home page is not an archive of that post type."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:46
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:45
+msgid "Add New Item"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:49
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:48
+msgid "At the top of the editor screen when adding a new item."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:62
+msgid "New Item"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:70
+msgid "Parent Item Prefix"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:73
+msgid "For hierarchical types in the post type list screen."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:78
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:61
+msgid "Search Items"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:81
+msgid "At the top of the items screen when searching for an item."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:86
+msgid "No Items Found"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:90
+msgid "At the top of the post type list screen when there are no posts to display."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:95
+msgid "No Items Found in Trash"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:99
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:108
+msgid "At the top of the post type list screen when there are no posts in the trash."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:104
+msgid "Archives Nav Menu"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:113
+msgid "Attributes Meta Box"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:117
+msgid "In the editor used for the title of the post attributes meta box."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:122
+msgid "Featured Image Meta Box"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:126
+msgid "In the editor used for the title of the featured image meta box."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:131
+msgid "Set Featured Image"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:134
+msgid "As the button label when setting the featured image."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:139
+msgid "Remove Featured Image"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:142
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:150
+msgid "As the button label when removing the featured image."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:147
+msgid "Use Featured Image"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:155
+msgid "Insert Into Media Button"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:158
+msgid "As the button label when adding media to content."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:163
+msgid "Uploaded To This Item"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:166
+msgid "In the media modal showing all media uploaded to this item."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:171
+msgid "Filter Items List"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:175
+msgid "Used by screen readers for the filter links heading on the post type list screen."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:180
+msgid "Filter Items By Date"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:184
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:193
+msgid "Used by screen readers for the filter by date heading on the post type list screen."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:189
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:156
+msgid "Items List Navigation"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:198
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:164
+msgid "Items List"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:202
+msgid "Used by screen readers for the items list on the post type list screen."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:207
+msgid "Item Published"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:210
+msgid "In the editor notice after publishing an item."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:215
+msgid "Item Published Privately"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:218
+msgid "In the editor notice after publishing a private item."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:223
+msgid "Item Reverted To Draft"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:226
+msgid "In the editor notice after reverting an item to draft."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:231
+msgid "Item Scheduled"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:234
+msgid "In the editor notice after scheduling an item."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:239
+msgid "Item Updated"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:242
+msgid "In the editor notice after an item is updated."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:247
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:181
+msgid "Item Link"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:250
+msgid "Title for a navigation link block variation."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:255
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:190
+msgid "Item Link Description"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CPTALabelConfig.jsx:258
+msgid "Description for a navigation link block variation."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:5
+msgid "Menu Label"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:8
+msgid "Assigns the menu name text."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:37
+msgid "Update Item"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:40
+msgid "Assigns the update item text."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:53
+msgid "New Item Name"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:56
+msgid "Assigns the new item name text."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:64
+msgid "Assigns search items text."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:69
+msgid "Popular Items"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:73
+msgid "Assigns popular items text. Only used for non-hierarchical taxonomies."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:78
+msgid "Separate Items With Commas"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:82
+msgid "Assigns the separate item with commas text used in the taxonomy meta box. Only used on non-hierarchical taxonomies."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:87
+msgid "Add Or Remove Items"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:91
+msgid "Assigns the add or remove items text used in the meta box when JavaScript is disabled. Only used on non-hierarchical taxonomies"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:96
+msgid "Choose From Most Used"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:100
+msgid "Assigns the 'choose from most used' text used in the meta box when JavaScript is disabled. Only used on non-hierarchical taxonomies."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:105
+msgid "Most Used"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:108
+msgid "Assigns text to the Title field of the Most Used tab."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:113
+msgid "Not Found"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:117
+msgid "Assigns the text displayed when clicking the 'choose from most used' text in the taxonomy meta box when no tags are available, and assigns the text used in the terms list table when there are no items for a taxonomy."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:122
+msgid "No Terms"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:126
+msgid "Assigns the text displayed in the posts and media list tables when no tags or categories are available."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:131
+msgid "Name Field Description"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:134
+msgid "Describes the Name field on the Edit Tags screen."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:139
+msgid "Slug Field Description"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:142
+msgid "Describes the Slug field on the Edit Tags screen."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:148
+msgid "Description Field Description"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:151
+msgid "Describes the Description field on the Edit Tags screen."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:159
+msgid "Assigns text to the table pagination hidden heading."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:167
+msgid "Assigns text to the table hidden heading."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:172
+msgid "Back To Items"
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:176
+msgid "Assigns the text used to link back to the main index after updating a term."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:185
+msgid "Assigns a title for navigation link block variation used in the block editor."
+msgstr ""
+
+#: src/modules/cpt-builder/config/CTALabelConfig.jsx:194
+msgid "Describes a navigation link block variation used in the block editor."
+msgstr ""
+
+#: src/modules/cpt-builder/config/nav/main-nav.jsx:6
+#: src/modules/cpt-builder/pages/postTypes/EditPostType.jsx:189
+#: src/modules/cpt-builder/pages/postTypes/index.jsx:54
+#: src/modules/cpt-builder/pages/taxonomy/EditTaxonomy.jsx:253
+#: src/modules/cpt-builder/pages/taxonomy/ShowAllTaxonomy.jsx:130
+msgid "Post Types"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/EditPostType.jsx:123
+msgid "Post Type Key Already Exist"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/EditPostType.jsx:177
+msgid "Save Post Type"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/EditPostType.jsx:195
+msgid "Update Post Type"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/EditPostType.jsx:205
+#: src/modules/cpt-builder/pages/taxonomy/EditTaxonomy.jsx:207
+msgid "Plural Label"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/EditPostType.jsx:206
+#: src/modules/cpt-builder/pages/taxonomy/EditTaxonomy.jsx:208
+msgid "Enter Plural Label"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/EditPostType.jsx:214
+#: src/modules/cpt-builder/pages/taxonomy/EditTaxonomy.jsx:216
+msgid "Singular Label"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/EditPostType.jsx:215
+#: src/modules/cpt-builder/pages/taxonomy/EditTaxonomy.jsx:217
+msgid "Enter Singular Label"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/EditPostType.jsx:222
+msgid "Post Type Key"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/EditPostType.jsx:225
+msgid "Enter Post Type Key"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/EditPostType.jsx:232
+#: src/modules/cpt-builder/pages/taxonomy/EditTaxonomy.jsx:234
+msgid "Spaces are not allowed."
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/EditPostType.jsx:246
+#: src/modules/cpt-builder/pages/taxonomy/EditTaxonomy.jsx:246
+msgid "Lower case letters, underscores and dashes only, Max 20 characters."
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/EditPostType.jsx:253
+msgid "Taxonomies"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/EditPostType.jsx:257
+msgid "Select existing taxonomies to classify items of the post type."
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/EditPostType.jsx:267
+#: src/modules/cpt-builder/pages/taxonomy/EditTaxonomy.jsx:267
+msgid "Public"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/EditPostType.jsx:269
+#: src/modules/cpt-builder/pages/taxonomy/EditTaxonomy.jsx:269
+msgid "Visible on the frontend and in the admin dashboard."
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/EditPostType.jsx:279
+#: src/modules/cpt-builder/pages/taxonomy/EditTaxonomy.jsx:279
+msgid "Hierarchical post types can have descendants (like pages)."
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/EditPostType.jsx:289
+#: src/modules/cpt-builder/pages/taxonomy/EditTaxonomy.jsx:289
+msgid "Active post types are enabled and registered with WordPress."
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/EditPostType.jsx:299
+#: src/modules/cpt-builder/pages/taxonomy/EditTaxonomy.jsx:299
+msgid "Advance Configuration"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/EditPostType.jsx:300
+#: src/modules/cpt-builder/pages/taxonomy/EditTaxonomy.jsx:300
+msgid "I know what I'm doing, show me all the options."
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/EditPostType.jsx:317
+#: src/modules/cpt-builder/pages/taxonomy/EditTaxonomy.jsx:317
+msgid "Advance Settings"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/EditPostType.jsx:325
+#: src/modules/cpt-builder/pages/taxonomy/EditTaxonomy.jsx:325
+msgid "URLs"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/EditPostType.jsx:326
+#: src/modules/cpt-builder/pages/taxonomy/EditTaxonomy.jsx:326
+msgid "Permissions"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/EditPostType.jsx:327
+#: src/modules/cpt-builder/pages/taxonomy/EditTaxonomy.jsx:327
+msgid "REST API"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/ShowAllPostType.jsx:91
+#: src/modules/cpt-builder/pages/taxonomy/ShowAllTaxonomy.jsx:91
+msgid "Select all"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/ShowAllPostType.jsx:98
+#: src/modules/cpt-builder/pages/taxonomy/ShowAllTaxonomy.jsx:98
+msgid "Select row"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/ShowAllPostType.jsx:130
+msgid "taxonomies"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/ShowAllPostType.jsx:144
+#: src/modules/cpt-builder/pages/taxonomy/ShowAllTaxonomy.jsx:144
+#: src/modules/dashboard/pages/Submissions.jsx:486
+#: src/modules/dashboard/pages/Submissions.jsx:832
+msgid "Status"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/ShowAllPostType.jsx:147
+#: src/modules/cpt-builder/pages/taxonomy/ShowAllTaxonomy.jsx:147
+msgid "Inactive"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/ShowAllPostType.jsx:161
+#: src/modules/cpt-builder/pages/taxonomy/ShowAllTaxonomy.jsx:161
+msgid "Open menu"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/ShowAllPostType.jsx:169
+msgid "Edit Post Title"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/ShowAllPostType.jsx:177
+msgid "Delete Post"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/ShowAllPostType.jsx:210
+#: src/modules/cpt-builder/pages/taxonomy/ShowAllTaxonomy.jsx:210
+msgid "Filter Post Title..."
+msgstr ""
+
+#: src/modules/cpt-builder/pages/postTypes/ShowAllPostType.jsx:287
+#: src/modules/cpt-builder/pages/taxonomy/ShowAllTaxonomy.jsx:287
+msgid "No results."
+msgstr ""
+
+#. translators: 1: number of selected rows, 2: total number of rows
+#: src/modules/cpt-builder/pages/postTypes/ShowAllPostType.jsx:298
+#: src/modules/cpt-builder/pages/taxonomy/ShowAllTaxonomy.jsx:298
+#, js-format
+msgid "%1$s of %2$s row(s) selected."
+msgstr ""
+
+#: src/modules/cpt-builder/pages/taxonomy/EditTaxonomy.jsx:125
+msgid "Taxonomy Key Already Exist"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/taxonomy/EditTaxonomy.jsx:179
+msgid "Save Taxonomy"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/taxonomy/EditTaxonomy.jsx:197
+msgid "Update Taxonomy"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/taxonomy/EditTaxonomy.jsx:224
+msgid "Taxonomy Key"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/taxonomy/EditTaxonomy.jsx:227
+msgid "Enter Taxonomy Key"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/taxonomy/EditTaxonomy.jsx:257
+msgid "One or many post types that can be classified with this taxonomy."
+msgstr ""
+
+#: src/modules/cpt-builder/pages/taxonomy/ShowAllTaxonomy.jsx:169
+msgid "Edit Taxonomy Title"
+msgstr ""
+
+#: src/modules/cpt-builder/pages/taxonomy/ShowAllTaxonomy.jsx:177
+msgid "Delete Taxonomy"
+msgstr ""
+
 #: src/modules/dashboard/components/animation-settings/ColorField.jsx:61
 msgid "Custom Color"
 msgstr ""
@@ -18513,12 +19796,16 @@ msgstr ""
 #: src/modules/dashboard/components/integrations/ShowIntegrationsLibrary.jsx:175
 #: src/modules/dashboard/components/shared/IntegrationCard.jsx:112
 #: src/modules/dashboard/components/shared/WidgetCard.jsx:140
-#: src/modules/dashboard/pages/Performance.jsx:316
+#: src/modules/dashboard/components/wizards/ShowWizExtension.jsx:107
+#: src/modules/dashboard/components/wizards/WizShared.jsx:39
+#: src/modules/dashboard/pages/Performance.jsx:320
+#: src/modules/dashboard/pages/wizards/steps/WizGoPro.jsx:34
 msgid "PRO"
 msgstr ""
 
 #: src/modules/dashboard/components/animation-settings/FeaturePanel.jsx:438
 #: src/modules/dashboard/components/animation-settings/FeaturePanel.jsx:515
+#: src/modules/dashboard/layouts/WizardLayout.jsx:262
 msgid "Saving…"
 msgstr ""
 
@@ -18550,6 +19837,7 @@ msgid "Join Now"
 msgstr ""
 
 #: src/modules/dashboard/components/dashboard/ConnectWithUs.jsx:29
+#: src/modules/dashboard/config/dashboardSearchContent.jsx:23
 msgid "Help & Support"
 msgstr ""
 
@@ -18582,6 +19870,7 @@ msgid "Give your feedback"
 msgstr ""
 
 #: src/modules/dashboard/components/dashboard/ConnectWithUs.jsx:130
+#: src/modules/dashboard/config/dashboardSearchContent.jsx:33
 msgid "Join Community"
 msgstr ""
 
@@ -18610,6 +19899,7 @@ msgid "Ver."
 msgstr ""
 
 #: src/modules/dashboard/components/dashboard/LatestBlog-old.jsx:27
+#: src/modules/dashboard/config/dashboardSearchContent.jsx:38
 msgid "Latest Blogs & Articles"
 msgstr ""
 
@@ -18642,6 +19932,7 @@ msgid "Upload Custom fonts"
 msgstr ""
 
 #: src/modules/dashboard/components/dashboard/QuickAccess.jsx:40
+#: src/modules/dashboard/pages/AnimationSettings.jsx:41
 msgid "Popup"
 msgstr ""
 
@@ -18654,6 +19945,8 @@ msgid "Upload custom icons"
 msgstr ""
 
 #: src/modules/dashboard/components/dashboard/RecoPlugins.jsx:26
+#: src/modules/dashboard/pages/RequiredFeatures.jsx:223
+#: src/modules/page-import/pages/RequiredFeatures.jsx:219
 msgid "Recommended Themes"
 msgstr ""
 
@@ -18706,10 +19999,13 @@ msgid "View Change log"
 msgstr ""
 
 #: src/modules/dashboard/components/extentions/ExtensionTopBar.jsx:69
+#: src/modules/dashboard/lib/atomicExtensionService.js:62
 msgid "Atomic Extensions"
 msgstr ""
 
 #: src/modules/dashboard/components/extentions/ExtensionTopBar.jsx:70
+#: src/modules/dashboard/config/nav/main-nav.jsx:26
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:47
 msgid "Extensions"
 msgstr ""
 
@@ -18727,6 +20023,11 @@ msgstr ""
 #: src/modules/dashboard/components/integrations/ShowIntegrationsLibrary.jsx:219
 #: src/modules/dashboard/components/shared/WidgetCategoryGrid.jsx:76
 #: src/modules/dashboard/components/widgets/WidgetTopBar.jsx:97
+#: src/modules/dashboard/components/wizards/ShowWizAtomicExtensions.jsx:63
+#: src/modules/dashboard/components/wizards/ShowWizAtomicWidgets.jsx:62
+#: src/modules/dashboard/components/wizards/ShowWizExtension.jsx:80
+#: src/modules/dashboard/components/wizards/ShowWizExtension.jsx:243
+#: src/modules/dashboard/components/wizards/ShowWizWidgets.jsx:49
 msgid "Enable All"
 msgstr ""
 
@@ -18736,7 +20037,11 @@ msgid "Free + Pro"
 msgstr ""
 
 #: src/modules/dashboard/components/extentions/ExtensionTopBar.jsx:103
+#: src/modules/dashboard/components/header/StarterTemplateFilter.jsx:138
+#: src/modules/dashboard/components/template/right/TemplateShow.jsx:150
 #: src/modules/dashboard/components/widgets/WidgetTopBar.jsx:126
+#: src/modules/dashboard/pages/wizards/steps/WizGoPro.jsx:83
+#: src/modules/page-import/components/template/left/TemplateLeftFilter.jsx:124
 msgid "Free"
 msgstr ""
 
@@ -18762,6 +20067,10 @@ msgstr ""
 
 #: src/modules/dashboard/components/extentions/settings/ModuleSettings.jsx:206
 msgid "Pages that use these will show nothing from them until you switch them back on. Nothing is deleted."
+msgstr ""
+
+#: src/modules/dashboard/components/extentions/settings/ScrollSmootherSettings.jsx:62
+msgid "Smooth must be a number"
 msgstr ""
 
 #: src/modules/dashboard/components/extentions/settings/ScrollSmootherSettings.jsx:187
@@ -18829,11 +20138,13 @@ msgstr ""
 #: src/modules/dashboard/components/extentions/ShowExtensions.jsx:218
 #: src/modules/dashboard/components/integrations/ShowIntegrationsLibrary.jsx:193
 #: src/modules/dashboard/components/shared/QuickAccessCard.jsx:84
+#: src/modules/dashboard/components/wizards/ShowWizExtension.jsx:126
 msgid "COMING SOON!"
 msgstr ""
 
 #: src/modules/dashboard/components/extentions/ShowExtensions.jsx:317
 #: src/modules/dashboard/components/integrations/ShowIntegrationsLibrary.jsx:340
+#: src/modules/dashboard/components/wizards/ShowWizExtension.jsx:220
 msgid "Coming soon..."
 msgstr ""
 
@@ -18845,19 +20156,59 @@ msgstr ""
 msgid "Pro Sites"
 msgstr ""
 
+#: src/modules/dashboard/components/header/StarterTemplateFilter.jsx:59
+msgid "By Type"
+msgstr ""
+
+#: src/modules/dashboard/components/header/StarterTemplateFilter.jsx:86
+msgid "Dark"
+msgstr ""
+
+#: src/modules/dashboard/components/header/StarterTemplateFilter.jsx:95
+msgid "Light"
+msgstr ""
+
+#: src/modules/dashboard/components/header/StarterTemplateFilter.jsx:102
+msgid "By Mode"
+msgstr ""
+
+#: src/modules/dashboard/components/header/StarterTemplateFilter.jsx:129
+msgid "Premium"
+msgstr ""
+
+#: src/modules/dashboard/components/header/StarterTemplateFilter.jsx:145
+msgid "By Direction"
+msgstr ""
+
+#: src/modules/dashboard/components/header/StarterTemplateFilter.jsx:188
+msgid "By order"
+msgstr ""
+
+#: src/modules/dashboard/components/header/StarterTemplateFilter.jsx:231
+msgid "By Version"
+msgstr ""
+
+#: src/modules/dashboard/components/header/StaterTemplateHeader.jsx:128
+msgid "uncheck All"
+msgstr ""
+
+#: src/modules/dashboard/components/header/StaterTemplateHeader.jsx:133
+msgid "Selected Services"
+msgstr ""
+
 #: src/modules/dashboard/components/integrations/IntegrationTopBar.jsx:57
 msgid "Total Integrations"
 msgstr ""
 
 #: src/modules/dashboard/components/integrations/ShowIntegrationsLibrary.jsx:93
 #: src/modules/dashboard/pages/AnimationSettings.jsx:132
-#: src/modules/dashboard/pages/Performance.jsx:398
+#: src/modules/dashboard/pages/Performance.jsx:402
 msgid "Settings saved"
 msgstr ""
 
 #: src/modules/dashboard/components/integrations/ShowIntegrationsLibrary.jsx:97
 #: src/modules/dashboard/pages/AnimationSettings.jsx:137
-#: src/modules/dashboard/pages/Performance.jsx:403
+#: src/modules/dashboard/pages/Performance.jsx:407
 msgid "Could not save settings"
 msgstr ""
 
@@ -18883,6 +20234,21 @@ msgstr ""
 
 #: src/modules/dashboard/components/integrations/ShowIntegrationsLibrary.jsx:401
 msgid "Apply"
+msgstr ""
+
+#: src/modules/dashboard/components/notification/index.jsx:34
+#: src/modules/dashboard/components/shared/GetProButton.jsx:81
+#: src/modules/dashboard/components/shared/ProConfirmDialog.jsx:103
+#: src/modules/dashboard/pages/wizards/steps/WizGoPro.jsx:65
+msgid "Get Pro Version"
+msgstr ""
+
+#: src/modules/dashboard/components/notification/index.jsx:60
+msgid "Updates"
+msgstr ""
+
+#: src/modules/dashboard/components/notification/index.jsx:73
+msgid "No Notification Found"
 msgstr ""
 
 #: src/modules/dashboard/components/performance/PerformanceWizard.jsx:73
@@ -19088,10 +20454,12 @@ msgid "If a page looks wrong, re-run this wizard and turn the matching switch ba
 msgstr ""
 
 #: src/modules/dashboard/components/performance/PerformanceWizard.jsx:571
+#: src/modules/dashboard/config/nav/wiz-nav.js:18
 msgid "Finish"
 msgstr ""
 
 #: src/modules/dashboard/components/performance/PerformanceWizard.jsx:575
+#: src/modules/dashboard/layouts/WizardLayout.jsx:263
 msgid "Continue"
 msgstr ""
 
@@ -19300,6 +20668,52 @@ msgstr ""
 msgid "Turn off extensions"
 msgstr ""
 
+#: src/modules/dashboard/components/shared/ExtensionMissingDialog.jsx:22
+#: src/modules/dashboard/components/shared/ProConfirmDialog.jsx:63
+#: src/modules/page-import/components/shared/ProConfirmDialog.jsx:24
+msgid "pro dialog"
+msgstr ""
+
+#: src/modules/dashboard/components/shared/ExtensionMissingDialog.jsx:25
+msgid "Please Activate Extension Plugin"
+msgstr ""
+
+#: src/modules/dashboard/components/shared/ExtensionMissingDialog.jsx:35
+msgid "Activate Extension"
+msgstr ""
+
+#: src/modules/dashboard/components/shared/GetProButton.jsx:111
+#: src/modules/dashboard/components/shared/ProConfirmDialog.jsx:87
+msgid "Active Plugin"
+msgstr ""
+
+#: src/modules/dashboard/components/shared/GetProButton.jsx:128
+#: src/modules/dashboard/components/shared/ProConfirmDialog.jsx:119
+msgid "Deactivate License"
+msgstr ""
+
+#: src/modules/dashboard/components/shared/GlobalSearch.jsx:51
+#: src/modules/dashboard/config/nav/main-nav.jsx:82
+msgid "Starter Template"
+msgstr ""
+
+#: src/modules/dashboard/components/shared/GlobalSearch.jsx:124
+msgid "Search Anything"
+msgstr ""
+
+#: src/modules/dashboard/components/shared/GlobalSearch.jsx:176
+msgid "No results found."
+msgstr ""
+
+#: src/modules/dashboard/components/shared/GlobalSearch.jsx:200
+#: src/modules/dashboard/components/widgets/WidgetTopBar.jsx:75
+#: src/modules/dashboard/config/data/freeProComparisonList.js:246
+#: src/modules/dashboard/config/nav/main-nav.jsx:20
+#: src/modules/dashboard/lib/utils.js:202
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:45
+msgid "Widgets"
+msgstr ""
+
 #: src/modules/dashboard/components/shared/InfoToggle.jsx:43
 msgid "Show description"
 msgstr ""
@@ -19319,7 +20733,9 @@ msgstr ""
 
 #: src/modules/dashboard/components/shared/IntegrationCard.jsx:134
 #: src/modules/dashboard/components/shared/WidgetCard.jsx:222
+#: src/modules/dashboard/components/template/right/TemplateShow.jsx:206
 #: src/modules/dashboard/pages/Submissions.jsx:484
+#: src/modules/page-import/components/template/right/TemplateShow.jsx:194
 msgid "Preview"
 msgstr ""
 
@@ -19344,12 +20760,74 @@ msgstr ""
 msgid "Legacy (V3)"
 msgstr ""
 
+#: src/modules/dashboard/components/shared/LicenseDialog.jsx:38
+msgid "Please enter your license"
+msgstr ""
+
+#: src/modules/dashboard/components/shared/LicenseDialog.jsx:92
+msgid "Activate Successful"
+msgstr ""
+
+#: src/modules/dashboard/components/shared/LicenseDialog.jsx:98
+msgid "License activation update"
+msgstr ""
+
+#: src/modules/dashboard/components/shared/LicenseDialog.jsx:100
+msgid "Your license has been successfully activated. You can now enjoy all the features of the plugin. Thank you for choosing our plugin!"
+msgstr ""
+
+#: src/modules/dashboard/components/shared/LicenseDialog.jsx:113
+msgid "Deactivate Successful"
+msgstr ""
+
+#: src/modules/dashboard/components/shared/LicenseDialog.jsx:119
+msgid "License Deactivation update"
+msgstr ""
+
+#: src/modules/dashboard/components/shared/LicenseDialog.jsx:121
+msgid "Your license has been successfully deactivated. Thank you for using our plugin!"
+msgstr ""
+
+#: src/modules/dashboard/components/shared/LicenseDialog.jsx:158
+msgid "Enter your license key to activate Animation Addons Pro. If you need guidance please go to the instructions guideline for help."
+msgstr ""
+
+#: src/modules/dashboard/components/shared/LicenseDialog.jsx:191
+msgid "License Key"
+msgstr ""
+
+#: src/modules/dashboard/components/shared/LicenseDialog.jsx:202
+msgid "Copy the license key given in your downloaded file and paste it below."
+msgstr ""
+
+#: src/modules/dashboard/components/shared/LicenseDialog.jsx:213
+msgid "Enter your license key here"
+msgstr ""
+
+#: src/modules/dashboard/components/shared/LicenseDialog.jsx:242
+msgid "Deactivate your license"
+msgstr ""
+
+#: src/modules/dashboard/components/shared/LicenseDialog.jsx:243
+msgid "Activate your license"
+msgstr ""
+
 #: src/modules/dashboard/components/shared/MigrationPendingNotice.jsx:45
 msgid "The storage-name migration needs your attention. Your site is working normally."
 msgstr ""
 
 #: src/modules/dashboard/components/shared/MigrationPendingNotice.jsx:49
 msgid "Animation Addons moved its settings to new storage names. Your site is working normally — nothing is copied until you start the migration, and nothing is deleted."
+msgstr ""
+
+#: src/modules/dashboard/components/shared/ProConfirmDialog.jsx:68
+#: src/modules/page-import/components/shared/ProConfirmDialog.jsx:28
+msgid "This is part of Animation Addons Pro"
+msgstr ""
+
+#: src/modules/dashboard/components/shared/ProConfirmDialog.jsx:73
+#: src/modules/page-import/components/shared/ProConfirmDialog.jsx:31
+msgid "It comes with the separate Pro plugin. Everything in the free plugin works without it."
 msgstr ""
 
 #: src/modules/dashboard/components/shared/SettingsQuickLink.jsx:53
@@ -19389,6 +20867,7 @@ msgid "Some pages on this site still use Elementor V3 widgets."
 msgstr ""
 
 #: src/modules/dashboard/components/shared/V4ImportDialog.jsx:81
+#: src/modules/page-import/components/shared/V4ImportDialog.jsx:76
 msgid "This site already uses Elementor V4"
 msgstr ""
 
@@ -19425,6 +20904,7 @@ msgid "If a class name is already taken here, the imported copy is renamed with 
 msgstr ""
 
 #: src/modules/dashboard/components/shared/V4ImportDialog.jsx:154
+#: src/modules/page-import/components/shared/V4ImportDialog.jsx:162
 msgid "Copy the images into my Media Library"
 msgstr ""
 
@@ -19441,6 +20921,7 @@ msgid "Elementor V3 widgets, extensions and site features are switched off once 
 msgstr ""
 
 #: src/modules/dashboard/components/shared/V4ImportDialog.jsx:199
+#: src/modules/page-import/components/shared/V4ImportDialog.jsx:193
 msgid "Continue import"
 msgstr ""
 
@@ -19474,6 +20955,7 @@ msgstr[1] ""
 
 #: src/modules/dashboard/components/shared/WidgetCard.jsx:281
 #: src/modules/dashboard/components/template/right/TemplateShow.jsx:254
+#: src/modules/page-import/components/template/right/TemplateShow.jsx:228
 msgid "Get Pro"
 msgstr ""
 
@@ -19486,15 +20968,59 @@ msgid "Built-in elements of this widget. They turn on and off with it and have n
 msgstr ""
 
 #: src/modules/dashboard/components/template/right/TemplateShow.jsx:170
+#: src/modules/page-import/components/template/right/TemplateShow.jsx:176
 msgid "Built with Animation Addons effects"
 msgstr ""
 
 #: src/modules/dashboard/components/template/right/TemplateShow.jsx:255
+#: src/modules/page-import/components/template/right/TemplateShow.jsx:228
 msgid "Import"
 msgstr ""
 
 #: src/modules/dashboard/components/template/right/TemplateShow.jsx:262
+#: src/modules/page-import/components/template/right/TemplateShow.jsx:234
 msgid "Needs Elementor V4 (Atomic) switched on"
+msgstr ""
+
+#: src/modules/dashboard/components/template/right/TemplateShow.jsx:272
+#: src/modules/dashboard/components/template/right/TemplateShow.jsx:293
+#: src/modules/dashboard/pages/StaterTemplate.jsx:229
+#: src/modules/dashboard/pages/StaterTemplate.jsx:265
+#: src/modules/page-import/components/template/left/TemplateLeftFilter.jsx:83
+msgid "Wishlist"
+msgstr ""
+
+#: src/modules/dashboard/components/template/right/TemplateShow.jsx:388
+#: src/modules/page-import/components/template/right/TemplateShow.jsx:280
+msgid "No Item Found"
+msgstr ""
+
+#: src/modules/dashboard/components/template/TemplateSearch.jsx:172
+msgid "Clear search"
+msgstr ""
+
+#: src/modules/dashboard/components/template/TemplateSearch.jsx:183
+msgid "Search Templates...."
+msgstr ""
+
+#: src/modules/dashboard/components/ui/pagination.jsx:12
+#: src/modules/page-import/components/ui/pagination.jsx:12
+msgid "pagination"
+msgstr ""
+
+#: src/modules/dashboard/components/ui/pagination.jsx:50
+#: src/modules/page-import/components/ui/pagination.jsx:50
+msgid "Go to previous page"
+msgstr ""
+
+#: src/modules/dashboard/components/ui/pagination.jsx:62
+#: src/modules/page-import/components/ui/pagination.jsx:62
+msgid "Go to next page"
+msgstr ""
+
+#: src/modules/dashboard/components/ui/pagination.jsx:79
+#: src/modules/page-import/components/ui/pagination.jsx:79
+msgid "More pages"
 msgstr ""
 
 #: src/modules/dashboard/components/widgets/settings/LoopGridSettings.jsx:34
@@ -19534,6 +21060,7 @@ msgid "Date Key"
 msgstr ""
 
 #: src/modules/dashboard/components/widgets/settings/LoopGridSettings.jsx:121
+#: src/modules/dashboard/pages/Performance.jsx:474
 msgid "Done."
 msgstr ""
 
@@ -19605,6 +21132,10 @@ msgstr ""
 msgid "Prefix (optional)"
 msgstr ""
 
+#: src/modules/dashboard/components/widgets/settings/LoopGridSettings.jsx:252
+msgid "e.g. f"
+msgstr ""
+
 #: src/modules/dashboard/components/widgets/settings/LoopGridSettings.jsx:282
 msgid "Remembered Taxonomies"
 msgstr ""
@@ -19619,6 +21150,12 @@ msgstr ""
 
 #: src/modules/dashboard/components/widgets/settings/LoopGridSettings.jsx:302
 msgid "Forget Unused"
+msgstr ""
+
+#: src/modules/dashboard/components/widgets/settings/MailchimpSettings.jsx:20
+#: src/modules/dashboard/components/widgets/settings/WeatherSettings.jsx:30
+#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:23
+msgid "API key is required"
 msgstr ""
 
 #: src/modules/dashboard/components/widgets/settings/MailchimpSettings.jsx:92
@@ -19668,6 +21205,32 @@ msgstr ""
 msgid "Open ID"
 msgstr ""
 
+#: src/modules/dashboard/components/widgets/settings/WeatherSettings.jsx:31
+msgid "Location is required"
+msgstr ""
+
+#: src/modules/dashboard/components/widgets/settings/WeatherSettings.jsx:72
+#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:79
+msgid "Invalid API key"
+msgstr ""
+
+#: src/modules/dashboard/components/widgets/settings/WeatherSettings.jsx:82
+#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:89
+msgid "API validation failed"
+msgstr ""
+
+#: src/modules/dashboard/components/widgets/settings/WeatherSettings.jsx:97
+msgid "Please enter a valid API key"
+msgstr ""
+
+#: src/modules/dashboard/components/widgets/settings/WeatherSettings.jsx:112
+msgid "Invalid Location or not accessible with this API key"
+msgstr ""
+
+#: src/modules/dashboard/components/widgets/settings/WeatherSettings.jsx:122
+msgid "Location validation failed"
+msgstr ""
+
 #: src/modules/dashboard/components/widgets/settings/WeatherSettings.jsx:228
 msgid "Add credentials to your Weather"
 msgstr ""
@@ -19707,6 +21270,18 @@ msgstr ""
 
 #: src/modules/dashboard/components/widgets/settings/WeatherSettings.jsx:311
 msgid "Select the unit of measurement for temperature."
+msgstr ""
+
+#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:104
+msgid "Please enter a valid API key first"
+msgstr ""
+
+#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:126
+msgid "Invalid Playlist ID or not accessible with this API key"
+msgstr ""
+
+#: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:136
+msgid "Playlist validation failed"
 msgstr ""
 
 #: src/modules/dashboard/components/widgets/settings/YoutubeVideoSettings.jsx:236
@@ -19760,12 +21335,8 @@ msgid "Your widget settings have been successfully updated in the following time
 msgstr ""
 
 #: src/modules/dashboard/components/widgets/WidgetTopBar.jsx:74
+#: src/modules/dashboard/lib/atomicWidgetService.js:192
 msgid "Atomic Widgets"
-msgstr ""
-
-#: src/modules/dashboard/components/widgets/WidgetTopBar.jsx:75
-#: src/modules/dashboard/config/data/freeProComparisonList.js:246
-msgid "Widgets"
 msgstr ""
 
 #: src/modules/dashboard/components/widgets/WidgetTopBar.jsx:80
@@ -19777,7 +21348,32 @@ msgid "Active Widgets"
 msgstr ""
 
 #: src/modules/dashboard/components/widgets/WidgetTopBar.jsx:105
+#: src/modules/page-import/components/template/right/TemplateTopBar.jsx:35
 msgid "Search Widgets"
+msgstr ""
+
+#: src/modules/dashboard/config/dashboardSearchContent.jsx:18
+msgid "Recommended Plugins"
+msgstr ""
+
+#: src/modules/dashboard/config/data/documentList.js:10
+msgid "Build contact and multi-step forms with the Atomic (V4) Form..."
+msgstr ""
+
+#: src/modules/dashboard/config/data/documentList.js:15
+msgid "Connect ChatGPT or Claude (MCP)"
+msgstr ""
+
+#: src/modules/dashboard/config/data/documentList.js:17
+msgid "With Pro: build pages by chatting with your AI app..."
+msgstr ""
+
+#: src/modules/dashboard/config/data/documentList.js:22
+msgid "Calculation"
+msgstr ""
+
+#: src/modules/dashboard/config/data/documentList.js:24
+msgid "Show a price or a total in a form that updates while visitors type..."
 msgstr ""
 
 #: src/modules/dashboard/config/data/freeProComparisonList.js:6
@@ -19897,10 +21493,6 @@ msgstr ""
 msgid "Live Copy Paste"
 msgstr ""
 
-#: src/modules/dashboard/config/data/freeProComparisonList.js:474
-msgid "Supports"
-msgstr ""
-
 #: src/modules/dashboard/config/data/freeProComparisonList.js:481
 msgid "24/7 Support"
 msgstr ""
@@ -19917,9 +21509,170 @@ msgstr ""
 msgid "Filterable Gallery"
 msgstr ""
 
+#: src/modules/dashboard/config/data/recoPluginsList.js:10
+msgid "Creative Digital Agency Theme"
+msgstr ""
+
+#: src/modules/dashboard/config/data/recoPluginsList.js:16
+msgid "SaaS, AI & Tech Startup Theme"
+msgstr ""
+
+#: src/modules/dashboard/config/data/recoPluginsList.js:22
+msgid "Business Consulting Theme"
+msgstr ""
+
+#: src/modules/dashboard/config/data/recoPluginsList.js:28
+msgid "Architecture Construction WordPress Theme"
+msgstr ""
+
+#: src/modules/dashboard/config/nav/main-nav.jsx:65
+msgid "Migration"
+msgstr ""
+
+#: src/modules/dashboard/config/nav/wiz-nav.js:12
+msgid "Welcome"
+msgstr ""
+
+#: src/modules/dashboard/config/nav/wiz-nav.js:13
+msgid "Widgets & Extensions"
+msgstr ""
+
+#: src/modules/dashboard/config/nav/wiz-nav.js:15
+msgid "Elementor MCP"
+msgstr ""
+
+#: src/modules/dashboard/config/nav/wiz-nav.js:16
+msgid "Go Pro"
+msgstr ""
+
 #: src/modules/dashboard/layouts/MainLayout.jsx:151
 #: src/modules/dashboard/layouts/MainLayout.jsx:178
+#: src/modules/dashboard/pages/RequiredFeatures.jsx:130
+#: src/modules/dashboard/pages/StaterTemplate.jsx:296
+#: src/modules/dashboard/pages/StaterTemplate.jsx:307
+#: src/modules/page-import/layouts/MainLayout.jsx:26
+#: src/modules/page-import/layouts/MainLayout.jsx:53
+#: src/modules/page-import/layouts/MainLayout.jsx:81
+#: src/modules/page-import/pages/RequiredFeatures.jsx:129
+#: src/modules/page-import/pages/StaterTemplate.jsx:221
+#: src/modules/page-import/pages/StaterTemplate.jsx:236
 msgid "Loading..."
+msgstr ""
+
+#: src/modules/dashboard/layouts/WizardLayout.jsx:61
+msgid "Setup steps"
+msgstr ""
+
+#: src/modules/dashboard/layouts/WizardLayout.jsx:204
+#: src/modules/dashboard/layouts/WizardLayout.jsx:214
+msgid "MotionKit could not be installed automatically. You can install it from Plugins > Add New."
+msgstr ""
+
+#: src/modules/dashboard/layouts/WizardLayout.jsx:259
+msgid "Installing MotionKit…"
+msgstr ""
+
+#: src/modules/dashboard/layouts/WizardLayout.jsx:260
+msgid "Install MotionKit & Continue"
+msgstr ""
+
+#: src/modules/dashboard/layouts/WizardLayout.jsx:285
+msgid "Skip setup and go to dashboard"
+msgstr ""
+
+#: src/modules/dashboard/layouts/WizardLayout.jsx:289
+#: src/modules/dashboard/layouts/WizardLayout.jsx:316
+msgid "Go back"
+msgstr ""
+
+#: src/modules/dashboard/layouts/WizardLayout.jsx:295
+msgid "Maybe later"
+msgstr ""
+
+#: src/modules/dashboard/layouts/WizardLayout.jsx:300
+msgid "Skip for now"
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: src/modules/dashboard/lib/aiApi.js:37
+#, js-format
+msgid "Request failed (%d)"
+msgstr ""
+
+#: src/modules/dashboard/lib/atomicExtensionService.js:7
+msgid "Animation Extensions"
+msgstr ""
+
+#: src/modules/dashboard/lib/atomicExtensionService.js:8
+msgid "Interaction Extensions"
+msgstr ""
+
+#: src/modules/dashboard/lib/atomicExtensionService.js:9
+msgid "Form Extensions"
+msgstr ""
+
+#: src/modules/dashboard/lib/atomicExtensionService.js:10
+msgid "Utility Extensions"
+msgstr ""
+
+#: src/modules/dashboard/lib/atomicWidgetService.js:7
+msgid "General Widgets"
+msgstr ""
+
+#: src/modules/dashboard/lib/atomicWidgetService.js:8
+msgid "Form Widgets"
+msgstr ""
+
+#: src/modules/dashboard/lib/atomicWidgetService.js:9
+msgid "Dynamic Widgets"
+msgstr ""
+
+#: src/modules/dashboard/lib/atomicWidgetService.js:14
+msgid "Blog Widgets"
+msgstr ""
+
+#: src/modules/dashboard/lib/atomicWidgetService.js:15
+msgid "Single Post Widgets"
+msgstr ""
+
+#: src/modules/dashboard/lib/atomicWidgetService.js:16
+msgid "Archive Widgets"
+msgstr ""
+
+#: src/modules/dashboard/lib/atomicWidgetService.js:17
+msgid "Header & Footer Widgets"
+msgstr ""
+
+#: src/modules/dashboard/lib/atomicWidgetService.js:18
+msgid "Slider Widgets"
+msgstr ""
+
+#: src/modules/dashboard/lib/atomicWidgetService.js:19
+msgid "Video Widgets"
+msgstr ""
+
+#: src/modules/dashboard/lib/atomicWidgetService.js:20
+msgid "Animation Widgets"
+msgstr ""
+
+#: src/modules/dashboard/lib/atomicWidgetService.js:21
+msgid "WooCommerce Widgets"
+msgstr ""
+
+#: src/modules/dashboard/lib/atomicWidgetService.js:25
+msgid "Interaction Widgets"
+msgstr ""
+
+#: src/modules/dashboard/lib/atomicWidgetService.js:26
+msgid "Utility Widgets"
+msgstr ""
+
+#: src/modules/dashboard/lib/utils.js:224
+msgid "GSAP Extension"
+msgstr ""
+
+#: src/modules/dashboard/lib/utils.js:244
+msgid "General Extension"
 msgstr ""
 
 #: src/modules/dashboard/pages/AiConfiguration.jsx:46
@@ -20136,11 +21889,6 @@ msgstr ""
 msgid "MCP URL"
 msgstr ""
 
-#: src/modules/dashboard/pages/AiConfiguration.jsx:372
-#: src/modules/dashboard/pages/AiConfiguration.jsx:433
-msgid "Creating…"
-msgstr ""
-
 #: src/modules/dashboard/pages/AiConfiguration.jsx:380
 msgid "What to enter in each field"
 msgstr ""
@@ -20303,6 +22051,16 @@ msgstr ""
 msgid "What is MCP?"
 msgstr ""
 
+#: src/modules/dashboard/pages/AnimationSettings.jsx:42
+#: src/modules/dashboard/pages/Performance.jsx:496
+#: src/modules/dashboard/pages/Performance.jsx:516
+msgid "Performance"
+msgstr ""
+
+#: src/modules/dashboard/pages/AnimationSettings.jsx:50
+msgid "Library"
+msgstr ""
+
 #: src/modules/dashboard/pages/AnimationSettings.jsx:66
 msgid "AAE Popup"
 msgstr ""
@@ -20327,12 +22085,91 @@ msgstr ""
 msgid "Turning this off only hides them. Pages that already use an older widget keep rendering exactly as before, and anything configured in those tabs keeps working — nothing is deleted or switched off."
 msgstr ""
 
+#: src/modules/dashboard/pages/CompleteImport.jsx:31
+#: src/modules/page-import/pages/CompleteImport.jsx:67
+msgid "Congratulations!!! 🎉"
+msgstr ""
+
+#: src/modules/dashboard/pages/CompleteImport.jsx:33
+msgid "Your website is now imported and ready to use."
+msgstr ""
+
+#: src/modules/dashboard/pages/CompleteImport.jsx:40
+#: src/modules/dashboard/pages/DemoImporting.jsx:294
+#: src/modules/dashboard/pages/FailImport.jsx:90
+#: src/modules/page-import/pages/CompleteImport.jsx:76
+#: src/modules/page-import/pages/DemoImporting.jsx:297
+#: src/modules/page-import/pages/FailImport.jsx:92
+msgid "demo importing"
+msgstr ""
+
+#: src/modules/dashboard/pages/CompleteImport.jsx:48
+msgid "Visit your website"
+msgstr ""
+
+#: src/modules/dashboard/pages/CompleteImport.jsx:55
+#: src/modules/dashboard/pages/FailImport.jsx:105
+msgid "Go to dashboard"
+msgstr ""
+
 #: src/modules/dashboard/pages/Dashboard-old.jsx:53
 msgid "Ver"
 msgstr ""
 
+#. translators: 1: import progress percentage, 2: items imported so far, 3: total items.
+#: src/modules/dashboard/pages/DemoImporting.jsx:156
+#: src/modules/page-import/pages/DemoImporting.jsx:157
+#, js-format
+msgid "📦 Content Import: %1$s%% (%2$s of %3$s)"
+msgstr ""
+
+#: src/modules/dashboard/pages/DemoImporting.jsx:278
+msgid "Template finding....."
+msgstr ""
+
+#: src/modules/dashboard/pages/DemoImporting.jsx:279
+msgid "Creating your website..."
+msgstr ""
+
+#: src/modules/dashboard/pages/DemoImporting.jsx:282
+msgid "Please wait, your website is being created. It will take few minute. Do not reload."
+msgstr ""
+
+#: src/modules/dashboard/pages/DemoImporting.jsx:310
+#: src/modules/page-import/pages/DemoImporting.jsx:313
+msgid "Completed"
+msgstr ""
+
 #: src/modules/dashboard/pages/Extensions.jsx:81
 msgid "Could not scan extension usage."
+msgstr ""
+
+#: src/modules/dashboard/pages/FailImport.jsx:63
+#: src/modules/page-import/pages/FailImport.jsx:65
+msgid "Fail to Import"
+msgstr ""
+
+#: src/modules/dashboard/pages/FailImport.jsx:67
+msgid "An issue occurred while importing :"
+msgstr ""
+
+#: src/modules/dashboard/pages/FailImport.jsx:69
+#: src/modules/page-import/pages/FailImport.jsx:69
+#: src/modules/page-import/pages/FailImport.jsx:71
+msgid "An issue occurred while importing"
+msgstr ""
+
+#. translators: %s: template ID.
+#: src/modules/dashboard/pages/FailImport.jsx:79
+#: src/modules/page-import/pages/FailImport.jsx:81
+#, js-format
+msgid "ID %s"
+msgstr ""
+
+#: src/modules/dashboard/pages/FailImport.jsx:98
+#: src/modules/dashboard/pages/Submissions.jsx:880
+#: src/modules/page-import/pages/FailImport.jsx:100
+msgid "Retry"
 msgstr ""
 
 #: src/modules/dashboard/pages/FreePro.jsx:15
@@ -20580,45 +22417,115 @@ msgstr ""
 msgid "On a page Elementor paints end to end, the theme's own CSS, fonts and jQuery render nothing — this stops them being loaded there. Only offered while the companion theme is active, and only where you allow it: exclude anything the theme still lays out itself, such as the blog, archives and search."
 msgstr ""
 
-#: src/modules/dashboard/pages/Performance.jsx:325
+#: src/modules/dashboard/pages/Performance.jsx:236
+msgid "Flushing…"
+msgstr ""
+
+#: src/modules/dashboard/pages/Performance.jsx:237
+msgid "Flush compiled code cache"
+msgstr ""
+
+#: src/modules/dashboard/pages/Performance.jsx:240
+msgid "Only useful right after deploying code. On shared PHP-FPM this clears the cache for every site in the pool, and they all recompile."
+msgstr ""
+
+#: src/modules/dashboard/pages/Performance.jsx:329
 msgid "Available with Animation Addons Pro."
 msgstr ""
 
-#: src/modules/dashboard/pages/Performance.jsx:492
-#: src/modules/dashboard/pages/Performance.jsx:512
-msgid "Performance"
+#: src/modules/dashboard/pages/Performance.jsx:474
+msgid "Could not flush."
 msgstr ""
 
-#: src/modules/dashboard/pages/Performance.jsx:502
+#: src/modules/dashboard/pages/Performance.jsx:477
+msgid "Could not reach the server."
+msgstr ""
+
+#: src/modules/dashboard/pages/Performance.jsx:506
 msgid "Everything here is off by default, because it changes when scripts run on a live site. Nothing removes an animation you have set up — it only changes when the code behind it is fetched."
 msgstr ""
 
-#: src/modules/dashboard/pages/Performance.jsx:607
+#: src/modules/dashboard/pages/Performance.jsx:611
 msgid "Diagnostics"
 msgstr ""
 
-#: src/modules/dashboard/pages/Performance.jsx:648
+#: src/modules/dashboard/pages/Performance.jsx:652
 msgid "Performance setup"
 msgstr ""
 
-#: src/modules/dashboard/pages/Performance.jsx:649
+#: src/modules/dashboard/pages/Performance.jsx:653
 msgid "Set up performance in a few steps"
 msgstr ""
 
-#: src/modules/dashboard/pages/Performance.jsx:655
+#: src/modules/dashboard/pages/Performance.jsx:659
 msgid "A guided walk-through: turn off the legacy layer, silence the theme's assets, trim WordPress, and set up caching. Every change is reversible."
 msgstr ""
 
-#: src/modules/dashboard/pages/Performance.jsx:668
+#: src/modules/dashboard/pages/Performance.jsx:672
 msgid "Re-run setup"
 msgstr ""
 
-#: src/modules/dashboard/pages/Performance.jsx:669
+#: src/modules/dashboard/pages/Performance.jsx:673
 msgid "Start setup"
 msgstr ""
 
-#: src/modules/dashboard/pages/Submissions.jsx:121
-msgid "items"
+#: src/modules/dashboard/pages/RequiredFeatures.jsx:136
+#: src/modules/page-import/pages/RequiredFeatures.jsx:135
+msgid "Required Features"
+msgstr ""
+
+#: src/modules/dashboard/pages/RequiredFeatures.jsx:138
+msgid "Pick what the import should install. Nothing is installed, activated or switched on unless you tick it."
+msgstr ""
+
+#: src/modules/dashboard/pages/RequiredFeatures.jsx:158
+#: src/modules/page-import/pages/RequiredFeatures.jsx:154
+msgid "Required Plugins"
+msgstr ""
+
+#. translators: %d: number of plugins.
+#: src/modules/dashboard/pages/RequiredFeatures.jsx:163
+#: src/modules/page-import/pages/RequiredFeatures.jsx:159
+#, js-format
+msgid "%d Plugin"
+msgid_plural "%d Plugins"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of themes.
+#: src/modules/dashboard/pages/RequiredFeatures.jsx:228
+#: src/modules/page-import/pages/RequiredFeatures.jsx:224
+#, js-format
+msgid "%d Theme"
+msgid_plural "%d Themes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/modules/dashboard/pages/RequiredFeatures.jsx:285
+msgid "The template was designed against this theme. Tick it to install and switch to it as part of the import; leave it and your active theme is untouched -- you can always do it later from"
+msgstr ""
+
+#: src/modules/dashboard/pages/RequiredFeatures.jsx:292
+msgid "The template was designed against this theme. Your active theme is not changed by the import -- install and activate it yourself from"
+msgstr ""
+
+#: src/modules/dashboard/pages/RequiredFeatures.jsx:302
+msgid "Appearance > Themes"
+msgstr ""
+
+#: src/modules/dashboard/pages/RequiredFeatures.jsx:323
+#: src/modules/page-import/pages/RequiredFeatures.jsx:283
+msgid "Import demo with attachments (recommended)"
+msgstr ""
+
+#: src/modules/dashboard/pages/RequiredFeatures.jsx:332
+#: src/modules/page-import/pages/RequiredFeatures.jsx:292
+msgid "Go Back"
+msgstr ""
+
+#: src/modules/dashboard/pages/RequiredFeatures.jsx:335
+#: src/modules/page-import/pages/RequiredFeatures.jsx:295
+msgid "Continue to next"
 msgstr ""
 
 #: src/modules/dashboard/pages/Submissions.jsx:179
@@ -20665,10 +22572,6 @@ msgstr ""
 msgid "Search values (e.g. an email)…"
 msgstr ""
 
-#: src/modules/dashboard/pages/Submissions.jsx:430
-msgid "Clear"
-msgstr ""
-
 #: src/modules/dashboard/pages/Submissions.jsx:441
 msgid "Export CSV"
 msgstr ""
@@ -20683,11 +22586,6 @@ msgstr ""
 
 #: src/modules/dashboard/pages/Submissions.jsx:464
 msgid "Clear selection"
-msgstr ""
-
-#: src/modules/dashboard/pages/Submissions.jsx:486
-#: src/modules/dashboard/pages/Submissions.jsx:832
-msgid "Status"
 msgstr ""
 
 #: src/modules/dashboard/pages/Submissions.jsx:502
@@ -20769,8 +22667,16 @@ msgstr ""
 msgid "No action jobs yet."
 msgstr ""
 
-#: src/modules/dashboard/pages/Submissions.jsx:880
-msgid "Retry"
+#: src/modules/dashboard/pages/Submissions.jsx:900
+msgid "No active schema"
+msgstr ""
+
+#: src/modules/dashboard/pages/Submissions.jsx:901
+msgid "Page missing/trashed"
+msgstr ""
+
+#: src/modules/dashboard/pages/Submissions.jsx:902
+msgid "Failed jobs"
 msgstr ""
 
 #: src/modules/dashboard/pages/Submissions.jsx:923
@@ -20870,4 +22776,557 @@ msgstr ""
 
 #: src/modules/dashboard/pages/Widgets.jsx:97
 msgid "Could not scan widget usage."
+msgstr ""
+
+#. translators: %d: number of widgets.
+#: src/modules/dashboard/pages/wizards/steps/WizFeatures.jsx:57
+#, js-format
+msgid "Widgets (%d)"
+msgstr ""
+
+#. translators: %d: number of extensions.
+#: src/modules/dashboard/pages/wizards/steps/WizFeatures.jsx:62
+#, js-format
+msgid "Extensions (%d)"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizFeatures.jsx:74
+msgid "Turn on what you need"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizFeatures.jsx:78
+msgid "Showing items for"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizFeatures.jsx:82
+msgid ". You can change any of these later from the Animation Addons dashboard."
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizFeatures.jsx:90
+msgid "Feature type"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:54
+msgid "You're all set!"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:57
+msgid "Your setup is complete. Before you start building, come say hello in our community."
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:69
+msgid "Animation Addons Facebook Group"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:70
+msgid "Community"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:71
+msgid "Ask questions, share your animated pages and hear about new widgets and templates first."
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:72
+msgid "Join the Facebook Group"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:83
+msgid "Animation Addons on YouTube"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:85
+msgid "Watch tutorials on GSAP animations, templates and the Elementor MCP."
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:86
+msgid "Subscribe on YouTube"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:93
+msgid "Create a new page"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizGoPro.jsx:5
+msgid "Every GSAP animation effect, plus Lottie and the preset library"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizGoPro.jsx:6
+msgid "50 atomic elements and 29 V4 extensions"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizGoPro.jsx:7
+msgid "Conditional form fields, extra validation, Brevo, Mailchimp and Create User"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizGoPro.jsx:8
+msgid "Popups, Custom Fields and Code Snippets"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizGoPro.jsx:9
+msgid "400+ website templates, 10,000+ sections and new templates every month"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizGoPro.jsx:10
+msgid "Priority help desk, usually within one business day"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizGoPro.jsx:14
+msgid "V4 atomic elements"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizGoPro.jsx:15
+msgid "V4 extensions"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizGoPro.jsx:16
+msgid "GSAP animation"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizGoPro.jsx:16
+msgid "Every effect"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizGoPro.jsx:17
+msgid "Classic widgets"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizGoPro.jsx:18
+msgid "Classic extensions"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizGoPro.jsx:19
+msgid "Classic starter templates"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizGoPro.jsx:20
+msgid "V4 website templates"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizGoPro.jsx:20
+#: src/modules/dashboard/pages/wizards/steps/WizGoPro.jsx:21
+msgid "Free selection"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizGoPro.jsx:21
+msgid "V4 section templates"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizGoPro.jsx:22
+msgid "WordPress.org forum"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizGoPro.jsx:22
+msgid "Priority help desk"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizGoPro.jsx:37
+msgid "What Pro adds"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizGoPro.jsx:40
+msgid "A separate plugin with more widgets, animation extensions and templates. The free plugin works without it."
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizGoPro.jsx:46
+msgid "What Pro includes"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizGoPro.jsx:77
+msgid "Free vs Pro"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:5
+msgid "Builds full pages and whole websites from 10,000+ section templates"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:6
+msgid "Adds GSAP animation such as split text, parallax and pinning when you ask"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:7
+msgid "Creates real Elementor widgets you can edit in the Style tab"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:8
+msgid "Uses your global Classes and Variables, so pages match your design"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:9
+msgid "Uses your own Claude or ChatGPT plan, with secure sign-in and no password in the chat"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:13
+msgid "Install and activate Animation Addons Pro, then open AI Configuration in the dashboard."
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:14
+msgid "In Claude or ChatGPT, add a custom connector with your website address."
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:15
+msgid "Sign in with your WordPress account and approve the connection."
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:16
+msgid "Start a new chat and describe the page or animation you want."
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:33
+msgid "Build Elementor websites by chatting with Claude or ChatGPT"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:36
+msgid "Connect your AI to your site once. Then describe the page or animation you want, and it builds it for you."
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:50
+msgid "Set up AI & Connections"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:59
+msgid "See how it works"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:68
+msgid "Read the setup guide"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:89
+msgid "AI chat"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:91
+msgid "Connected to your site"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:95
+msgid "Build a landing page for my coffee shop with a parallax hero and a menu section."
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:98
+msgid "Done. I built a 6-section page from Animation Addons sections and added a parallax effect to the hero. Every part is a normal Elementor widget you can edit."
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:118
+msgid "Connect in 4 steps"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:6
+msgid "Visual timeline to sequence every element"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:7
+msgid "110+ ready-made animation presets"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:8
+msgid "ScrollTrigger controls: pin, scrub and triggers"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:9
+msgid "Text reveals by line, word or character"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:10
+msgid "Works with Elementor, Bricks, Gutenberg and 20+ builders"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:14
+msgid "Heading · Text reveal"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:15
+msgid "Subtext · Fade up"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:16
+msgid "Button · Scale in"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:17
+msgid "Section · Pin"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:29
+msgid "From the team behind Animation Addons"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:31
+msgid "Animate visually with MotionKit"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:34
+msgid "MotionKit is a no-code GSAP animation editor for WordPress. Build scroll, text, hover and page-load animations on a visual timeline, then publish them to your live site."
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:45
+msgid "Install MotionKit (free plan: 1 site, 1 page, 10 animations)"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:49
+msgid "Installed from WordPress.org only if ticked. Remove it any time from Plugins."
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:58
+msgid "View on WordPress.org"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:66
+msgid "Learn more at motionkit.io"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizTemplates.jsx:25
+msgid "Explore 400+ pre-built websites"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizTemplates.jsx:28
+msgid "Start from a ready-made website instead of a blank page. Pick a full site or a single section and import it with one click."
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizTemplates.jsx:35
+msgid "Instant setup with one-click demo import"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizTemplates.jsx:36
+msgid "Includes 100+ Elementor 4 websites"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizTemplates.jsx:37
+msgid "Ready-made header and footer sections"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizTemplates.jsx:46
+msgid "Browse templates"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:48
+msgid "Installations"
+msgstr ""
+
+#. translators: %s: plugin version number.
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:59
+#, js-format
+msgid "Version %s"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:66
+msgid "Welcome to Animation Addons"
+msgstr ""
+
+#. translators: %d: number of setup steps.
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:71
+#, js-format
+msgid "Thanks for choosing Animation Addons for Elementor. Set up your widgets, extensions and templates in %d quick step."
+msgid_plural "Thanks for choosing Animation Addons for Elementor. Set up your widgets, extensions and templates in %d quick steps."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:85
+msgid "Which Elementor version do you build with?"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:88
+msgid "We pre-selected the version on your site"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:94
+msgid "Elementor V4"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:95
+msgid "For sites built with the new V4 editor. We turn on the widgets, extensions and templates made for V4."
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:102
+msgid "Needs Elementor 4 with the V4 editor turned on."
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:111
+msgid "For sites built with the classic V3 editor. We turn on the widgets, extensions and templates made for V3."
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:136
+msgid "Share anonymous usage data to help us improve Animation Addons. Nothing is sent unless you tick this."
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:146
+msgid "What we collect"
+msgstr ""
+
+#: src/modules/page-import/components/header/LargeLogo.jsx:8
+#: src/modules/page-import/components/header/TemplateHeader.jsx:22
+msgid "Back to page"
+msgstr ""
+
+#: src/modules/page-import/components/shared/V4ImportDialog.jsx:77
+msgid "Import an Elementor V4 page"
+msgstr ""
+
+#. translators: %s: the page's title
+#: src/modules/page-import/components/shared/V4ImportDialog.jsx:84
+#, js-format
+msgid "Choose how the design of “%s” should meet what is already here."
+msgstr ""
+
+#: src/modules/page-import/components/shared/V4ImportDialog.jsx:87
+msgid "Choose how this page's design should meet what is already here."
+msgstr ""
+
+#. translators: %s: the page's title
+#: src/modules/page-import/components/shared/V4ImportDialog.jsx:91
+#, js-format
+msgid "“%s” is built with Elementor V4 (atomic). The page and the global classes and variables it uses will be imported."
+msgstr ""
+
+#: src/modules/page-import/components/shared/V4ImportDialog.jsx:94
+msgid "This page is built with Elementor V4 (atomic). The page and the global classes and variables it uses will be imported."
+msgstr ""
+
+#: src/modules/page-import/components/shared/V4ImportDialog.jsx:120
+msgid "Keep the page's original design (recommended)"
+msgstr ""
+
+#: src/modules/page-import/components/shared/V4ImportDialog.jsx:123
+msgid "Its classes and variables are added as new entries. A name already taken here is imported with a “DUP_” prefix, so both keep their styling."
+msgstr ""
+
+#: src/modules/page-import/components/shared/V4ImportDialog.jsx:138
+msgid "Match my site's design"
+msgstr ""
+
+#: src/modules/page-import/components/shared/V4ImportDialog.jsx:141
+msgid "Where a class or variable with the same name already exists here, the page uses yours instead of its own."
+msgstr ""
+
+#: src/modules/page-import/components/shared/V4ImportDialog.jsx:165
+msgid "The page's images are linked from the demo server and display from there. Tick this to download them into your own library, so you can edit them and the page does not depend on another host. The import takes longer. Lottie animation files are always copied: a browser will not load one from another site."
+msgstr ""
+
+#: src/modules/page-import/components/shared/V4ImportDialog.jsx:174
+msgid "Either way, your existing classes, variables and pages are not changed."
+msgstr ""
+
+#: src/modules/page-import/components/template/left/TemplateLeftFilter.jsx:48
+msgid "Filter Settings"
+msgstr ""
+
+#: src/modules/page-import/components/template/left/TemplateLeftFilter.jsx:63
+msgid "Types"
+msgstr ""
+
+#: src/modules/page-import/components/template/left/TemplateLeftFilter.jsx:79
+msgid "Toggle wish list"
+msgstr ""
+
+#: src/modules/page-import/components/template/left/TemplateLeftFilter.jsx:98
+msgid "License"
+msgstr ""
+
+#: src/modules/page-import/components/template/left/TemplateLeftFilter.jsx:114
+msgid "Toggle pro"
+msgstr ""
+
+#: src/modules/page-import/components/template/left/TemplateLeftFilter.jsx:122
+msgid "Toggle free"
+msgstr ""
+
+#: src/modules/page-import/components/template/left/TemplateLeftFilter.jsx:131
+msgid "Elementor Version"
+msgstr ""
+
+#: src/modules/page-import/components/template/left/TemplateLeftFilter.jsx:150
+msgid "Toggle Elementor V3"
+msgstr ""
+
+#: src/modules/page-import/components/template/left/TemplateLeftFilter.jsx:158
+msgid "Toggle Elementor V4"
+msgstr ""
+
+#: src/modules/page-import/components/template/left/TemplateLeftFilter.jsx:184
+msgid "Toggle category"
+msgstr ""
+
+#: src/modules/page-import/components/template/right/TemplateShow.jsx:259
+msgid "Imports"
+msgstr ""
+
+#: src/modules/page-import/components/template/right/TemplateShow.jsx:266
+msgid "Toggle bold"
+msgstr ""
+
+#: src/modules/page-import/components/template/right/TemplateTopBar.jsx:24
+msgid "All Pages"
+msgstr ""
+
+#: src/modules/page-import/components/template/right/TemplateTopBar.jsx:62
+msgid "Latest"
+msgstr ""
+
+#: src/modules/page-import/pages/CompleteImport.jsx:69
+msgid "Your page is now imported and ready to use."
+msgstr ""
+
+#: src/modules/page-import/pages/CompleteImport.jsx:84
+#: src/modules/page-import/pages/FailImport.jsx:106
+msgid "Go to page"
+msgstr ""
+
+#: src/modules/page-import/pages/CompleteImport.jsx:91
+msgid "Go to page library"
+msgstr ""
+
+#: src/modules/page-import/pages/DemoImporting.jsx:282
+msgid "Page finding....."
+msgstr ""
+
+#: src/modules/page-import/pages/DemoImporting.jsx:283
+msgid "Creating your page..."
+msgstr ""
+
+#: src/modules/page-import/pages/DemoImporting.jsx:286
+msgid "Please wait, your page is being created. It will take few minute. Do not reload."
+msgstr ""
+
+#: src/modules/page-import/pages/RequiredFeatures.jsx:137
+msgid "Pick the plugins to install. Themes are listed for reference only -- this plugin never installs or switches your theme."
+msgstr ""
+
+#: src/modules/page-import/pages/RequiredFeatures.jsx:255
+msgid "The template was designed against this theme. Your active theme is not changed by the import -- install and activate it yourself from <a>Appearance > Themes</a>."
+msgstr ""
+
+#: src/modules/shared/TemplateConsentGate.jsx:141
+msgid "Could not save your choice. Reload the page and try again."
+msgstr ""
+
+#: src/modules/shared/TemplateConsentGate.jsx:151
+msgid "This site loads templates from our servers."
+msgstr ""
+
+#: src/modules/shared/TemplateConsentGate.jsx:175
+msgid "Load templates from our servers?"
+msgstr ""
+
+#: src/modules/shared/TemplateConsentGate.jsx:178
+msgid "Your browser sends its IP address and your search or filter to themecrowdy.com and, for the library in the editor, to block.animation-addons.com."
+msgstr ""
+
+#: src/modules/shared/TemplateConsentGate.jsx:183
+msgid "When you import"
+msgstr ""
+
+#: src/modules/shared/TemplateConsentGate.jsx:184
+msgid "Your site address is sent too, and the files of the template you chose are downloaded."
+msgstr ""
+
+#: src/modules/shared/TemplateConsentGate.jsx:190
+msgid "Nothing is sent until you allow it, and you can stop it at any time."
+msgstr ""
+
+#: src/modules/shared/TemplateConsentGate.jsx:207
+msgid "Allow and show templates"
+msgstr ""
+
+#: src/modules/shared/TemplateConsentGate.jsx:214
+msgid "Back to the dashboard"
 msgstr ""
