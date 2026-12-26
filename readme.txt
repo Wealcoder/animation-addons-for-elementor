@@ -218,6 +218,7 @@ Vendored libraries:
 == Changelog ==
 
 = 4.2.21 – Unreleased =
+* Fixed: Translations: the dashboard, setup wizard, Page Import and CPT Builder screens can now be translated. Their text was hardcoded in English, and translations made with Loco Translate or on translate.wordpress.org were not loaded for these screens.
 * Fixed: Dashboard on right-to-left sites (Persian, Arabic, Hebrew, Urdu): the notification panel and other side panels open from the left, so the WordPress menu no longer covers their title and close button.
 * Fixed: Animated Heading: Persian, Arabic and Urdu letters stay joined in character animations when Animation Addons Pro 4.5.3 or newer is active.
 

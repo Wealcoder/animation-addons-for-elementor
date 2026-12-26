@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import { useState } from "react";
 import { Button } from "S/components/ui/button";
 import { usePostType, useTab } from "S/hooks/app.hooks";
@@ -50,16 +51,16 @@ const PostTypes = () => {
       <div className="pb-6 border-b">
         <div className="flex gap-11 justify-between items-center">
           <div className="flex items-center">
-            <h2 className="text-[18px] font-medium ">Post Types</h2>
+            <h2 className="text-[18px] font-medium ">{__("Post Types", "animation-addons-for-elementor")}</h2>
           </div>
           <div className="flex gap-2">
             <Button variant="secondary" onClick={() => setAiOpen(true)}>
-              Describe it to AI
+              {__("Describe it to AI", "animation-addons-for-elementor")}
             </Button>
             <Button variant="secondary" onClick={() => setTemplatesOpen(true)}>
-              Start from a template
+              {__("Start from a template", "animation-addons-for-elementor")}
             </Button>
-            <Button onClick={() => createPostType()}>Add New</Button>
+            <Button onClick={() => createPostType()}>{__("Add New", "animation-addons-for-elementor")}</Button>
           </div>
         </div>
       </div>

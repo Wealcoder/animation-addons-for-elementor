@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import { useState } from "react";
 import InputLabelDesc from "../common/InputLabelDesc";
 import SelectLabelDesc from "../common/SelectLabelDesc";
@@ -6,30 +7,30 @@ import SwitchLabelDesc from "../common/SwitchLabelDesc";
 const PermalinkReWriteItems = [
   {
     key: "post_type_key",
-    name: "Post Type Key (default)",
+    name: __("Post Type Key (default)", "animation-addons-for-elementor"),
   },
   {
     key: "custom_permalink",
-    name: "Custom Permalink",
+    name: __("Custom Permalink", "animation-addons-for-elementor"),
   },
   {
     key: "no_permalink",
-    name: "No Permalink (prevent URL rewriting)",
+    name: __("No Permalink (prevent URL rewriting)", "animation-addons-for-elementor"),
   },
 ];
 
 const QueryVariableItems = [
   {
     key: "post_type_key",
-    name: "Post Type Key (default)",
+    name: __("Post Type Key (default)", "animation-addons-for-elementor"),
   },
   {
     key: "custom_query_variable",
-    name: "Custom Query Variable",
+    name: __("Custom Query Variable", "animation-addons-for-elementor"),
   },
   {
     key: "no_query_variable_support",
-    name: "No Query Variable Support",
+    name: __("No Query Variable Support", "animation-addons-for-elementor"),
   },
 ];
 
@@ -59,8 +60,8 @@ const AdvanceURLsPostType = ({ postTypeData, setPostTypeData }) => {
       <div className="flex flex-col gap-7 py-8">
         <SelectLabelDesc
           uniqId={"wcf-cpt-permalink-rewrite-select"}
-          label={"Permalink Rewrite"}
-          placeholder={"Select"}
+          label={__("Permalink Rewrite", "animation-addons-for-elementor")}
+          placeholder={__("Select", "animation-addons-for-elementor")}
           selectItems={PermalinkReWriteItems}
           value={
             postTypeRewrite["permalink_type"] ?? PermalinkReWriteItems[0].key
@@ -71,9 +72,9 @@ const AdvanceURLsPostType = ({ postTypeData, setPostTypeData }) => {
         {postTypeRewrite.permalink_type === "custom_permalink" && (
           <InputLabelDesc
             uniqId={"wcf-cpt-url-slug"}
-            label={"URL Slug"}
+            label={__("URL Slug", "animation-addons-for-elementor")}
             placeholder={""}
-            description={"Customize the slug used in the URL."}
+            description={__("Customize the slug used in the URL.", "animation-addons-for-elementor")}
             value={postTypeRewrite["slug"] ?? ""}
             valueChange={updatePostTypeRewrite}
             changeableValueName="slug"
@@ -83,9 +84,9 @@ const AdvanceURLsPostType = ({ postTypeData, setPostTypeData }) => {
         {postTypeRewrite.permalink_type !== "no_permalink" && (
           <SwitchLabelDesc
             uniqId={"wcf-cpt-front-url-prefix-switch"}
-            label={"Front URL Prefix"}
+            label={__("Front URL Prefix", "animation-addons-for-elementor")}
             description={
-              "Alters the permalink structure to add the `WP_Rewrite::$front` prefix to URLs."
+              __("Alters the permalink structure to add the `WP_Rewrite::$front` prefix to URLs.", "animation-addons-for-elementor")
             }
             value={postTypeRewrite["with_front"] ?? ""}
             valueChange={updatePostTypeRewrite}
@@ -96,8 +97,8 @@ const AdvanceURLsPostType = ({ postTypeData, setPostTypeData }) => {
         {postTypeRewrite.permalink_type !== "no_permalink" && (
           <SwitchLabelDesc
             uniqId={"wcf-cpt-feed-url-switch"}
-            label={"Feed URL"}
-            description={"RSS feed URL for the post type items."}
+            label={__("Feed URL", "animation-addons-for-elementor")}
+            description={__("RSS feed URL for the post type items.", "animation-addons-for-elementor")}
             value={postTypeRewrite["feeds"] ?? ""}
             valueChange={updatePostTypeRewrite}
             changeableValueName="feeds"
@@ -107,9 +108,9 @@ const AdvanceURLsPostType = ({ postTypeData, setPostTypeData }) => {
         {postTypeRewrite.permalink_type !== "no_permalink" && (
           <SwitchLabelDesc
             uniqId={"wcf-cpt-pagination-switch"}
-            label={"Pagination"}
+            label={__("Pagination", "animation-addons-for-elementor")}
             description={
-              "Pagination support for the items URLs such as the archives."
+              __("Pagination support for the items URLs such as the archives.", "animation-addons-for-elementor")
             }
             value={postTypeRewrite["pages"] ?? ""}
             valueChange={updatePostTypeRewrite}
@@ -120,9 +121,9 @@ const AdvanceURLsPostType = ({ postTypeData, setPostTypeData }) => {
       <div className="flex flex-col gap-7 py-8 border-t border-border">
         <SwitchLabelDesc
           uniqId={"wcf-cpt-archive-switch"}
-          label={"Archive"}
+          label={__("Archive", "animation-addons-for-elementor")}
           description={
-            "Has an item archive that can be customized with an archive template file in your theme."
+            __("Has an item archive that can be customized with an archive template file in your theme.", "animation-addons-for-elementor")
           }
           value={postTypeData.has_archive}
           valueChange={updatePostTypeData}
@@ -131,9 +132,9 @@ const AdvanceURLsPostType = ({ postTypeData, setPostTypeData }) => {
         {postTypeData.has_archive && (
           <InputLabelDesc
             uniqId={"wcf-cpt-archive-slug"}
-            label={"Archive Slug"}
+            label={__("Archive Slug", "animation-addons-for-elementor")}
             placeholder={""}
-            description={"Custom slug for the Archive URL."}
+            description={__("Custom slug for the Archive URL.", "animation-addons-for-elementor")}
             value={postTypeData.has_archive_slug ?? ""}
             valueChange={updatePostTypeData}
             changeableValueName="has_archive_slug"
@@ -143,9 +144,9 @@ const AdvanceURLsPostType = ({ postTypeData, setPostTypeData }) => {
       <div className="flex flex-col gap-7 py-8 border-t border-border">
         <SwitchLabelDesc
           uniqId={"wcf-cpt-publicly-queryable-switch"}
-          label={"Publicly Queryable"}
+          label={__("Publicly Queryable", "animation-addons-for-elementor")}
           description={
-            "URLs for an item and items can be accessed with a query string."
+            __("URLs for an item and items can be accessed with a query string.", "animation-addons-for-elementor")
           }
           value={postTypeData.publicly_queryable}
           valueChange={updatePostTypeData}
@@ -156,11 +157,11 @@ const AdvanceURLsPostType = ({ postTypeData, setPostTypeData }) => {
         <div className="flex flex-col gap-7 py-8 border-t border-border">
           <SelectLabelDesc
             uniqId={"wcf-cpt-query-variable-support-select"}
-            label={"Query Variable Support"}
-            placeholder={"Select"}
+            label={__("Query Variable Support", "animation-addons-for-elementor")}
+            placeholder={__("Select", "animation-addons-for-elementor")}
             selectItems={QueryVariableItems}
             description={
-              "Items can be accessed using the non-pretty permalink, eg. {post_type}={post_slug}."
+              __("Items can be accessed using the non-pretty permalink, eg. {post_type}={post_slug}.", "animation-addons-for-elementor")
             }
             value={postTypeData.query_var ?? QueryVariableItems[0].key}
             valueChange={updatePostTypeData}
@@ -170,9 +171,9 @@ const AdvanceURLsPostType = ({ postTypeData, setPostTypeData }) => {
           {postTypeData.query_var === "custom_query_variable" && (
             <InputLabelDesc
               uniqId={"wcf-cpt-query-variable-support-variable"}
-              label={"Query Variable"}
+              label={__("Query Variable", "animation-addons-for-elementor")}
               placeholder={""}
-              description={"Customize the query variable name."}
+              description={__("Customize the query variable name.", "animation-addons-for-elementor")}
               value={postTypeData.query_var_data ?? ""}
               valueChange={updatePostTypeData}
               changeableValueName="query_var_data"

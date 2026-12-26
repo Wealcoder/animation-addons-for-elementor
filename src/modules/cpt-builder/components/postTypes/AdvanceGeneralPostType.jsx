@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import { Checkbox } from "../ui/checkbox";
 import { Label } from "../ui/label";
 import TextAreaDesc from "../common/TextAreaDesc";
@@ -6,57 +7,57 @@ import { useEffect, useState } from "react";
 const items = [
   {
     id: "wcf-title",
-    label: "Title",
+    label: __("Title", "animation-addons-for-elementor"),
     value: "title",
   },
   {
     id: "wcf-author",
-    label: "Author",
+    label: __("Author", "animation-addons-for-elementor"),
     value: "author",
   },
   {
     id: "wcf-comments",
-    label: "Comments",
+    label: __("Comments", "animation-addons-for-elementor"),
     value: "comments",
   },
   {
     id: "wcf-trackbacks",
-    label: "Trackbacks",
+    label: __("Trackbacks", "animation-addons-for-elementor"),
     value: "trackbacks",
   },
   {
     id: "wcf-editor",
-    label: "Editor",
+    label: __("Editor", "animation-addons-for-elementor"),
     value: "editor",
   },
   {
     id: "wcf-excerpt",
-    label: "Excerpt",
+    label: __("Excerpt", "animation-addons-for-elementor"),
     value: "excerpt",
   },
   {
     id: "wcf-revisions",
-    label: "Revisions",
+    label: __("Revisions", "animation-addons-for-elementor"),
     value: "revisions",
   },
   {
     id: "wcf-page-attributes",
-    label: "Page Attributes",
+    label: __("Page Attributes", "animation-addons-for-elementor"),
     value: "page-attributes",
   },
   {
     id: "wcf-featured-image",
-    label: "Featured Image",
+    label: __("Featured Image", "animation-addons-for-elementor"),
     value: "thumbnail",
   },
   {
     id: "wcf-custom-fields",
-    label: "Custom Fields",
+    label: __("Custom Fields", "animation-addons-for-elementor"),
     value: "custom-fields",
   },
   {
     id: "wcf-post-formats",
-    label: "Post Formats",
+    label: __("Post Formats", "animation-addons-for-elementor"),
     value: "post-formats",
   },
 ];
@@ -92,9 +93,9 @@ const AdvanceGeneralPostType = ({ postTypeData, setPostTypeData }) => {
     <div>
       <div className="py-8">
         <div className="mb-4">
-          <h3 className="text-base">Supports</h3>
+          <h3 className="text-base">{__("Supports", "animation-addons-for-elementor")}</h3>
           <p className="text-xs mt-1">
-            Enable various features in the content editor.
+            {__("Enable various features in the content editor.", "animation-addons-for-elementor")}
           </p>
         </div>
         <div className="grid grid-cols-5 gap-y-2 gap-x-6">
@@ -127,8 +128,8 @@ const AdvanceGeneralPostType = ({ postTypeData, setPostTypeData }) => {
       <div className="py-8 border-t">
         <TextAreaDesc
           uniqId={"wcf-cpt-advanceConfig-description"}
-          label={"Description"}
-          placeholder={"Enter Description"}
+          label={__("Description", "animation-addons-for-elementor")}
+          placeholder={__("Enter Description", "animation-addons-for-elementor")}
           value={postTypeData.description}
           valueChange={updatePostTypeData}
           changeableValueName="description"

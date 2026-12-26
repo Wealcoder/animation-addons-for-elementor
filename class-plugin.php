@@ -1335,6 +1335,11 @@ class Plugin
 				add_action( 'admin_menu', array( $this, 'register_setup_complete_page' ), 999 );
 			}
 			require_once AAEADDON_PATH . 'inc/admin/dashboard.php';
+
+			// JS translations of the admin React screens: finds the per-source
+			// JSON files that translate.wordpress.org and Loco Translate write.
+			require_once AAEADDON_PATH . 'inc/admin/class-script-translations.php';
+			\Wealcoder\AnimationAddons\Admin\Aaeaddon_Script_Translations::init();
 		}
 
 		// Only load theme builder when needed. added this condition at v-2.6.0

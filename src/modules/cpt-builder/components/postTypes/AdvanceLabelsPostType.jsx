@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import { CPTALabelConfig } from "S/config/CPTALabelConfig";
 import InputLabelDesc from "../common/InputLabelDesc";
 import { Button } from "../ui/button";
@@ -28,7 +29,7 @@ const AdvanceLabelsPostType = ({ postTypeData, setPostTypeData }) => {
             }));
           }}
         >
-          Clear
+          {__("Clear", "animation-addons-for-elementor")}
         </Button>
       </div>
       <div className="flex flex-col gap-5 py-8">

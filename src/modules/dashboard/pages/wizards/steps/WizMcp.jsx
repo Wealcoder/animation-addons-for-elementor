@@ -1,18 +1,19 @@
 import { BTN, CheckList, Pill, ProTag, STAGE_BG, UTM, adminUrl } from "@/components/wizards/WizShared";
+import { __ } from "@wordpress/i18n";
 
 const FEATURES = [
-  "Builds full pages and whole websites from 10,000+ section templates",
-  "Adds GSAP animation such as split text, parallax and pinning when you ask",
-  "Creates real Elementor widgets you can edit in the Style tab",
-  "Uses your global Classes and Variables, so pages match your design",
-  "Uses your own Claude or ChatGPT plan, with secure sign-in and no password in the chat",
+  __("Builds full pages and whole websites from 10,000+ section templates", "animation-addons-for-elementor"),
+  __("Adds GSAP animation such as split text, parallax and pinning when you ask", "animation-addons-for-elementor"),
+  __("Creates real Elementor widgets you can edit in the Style tab", "animation-addons-for-elementor"),
+  __("Uses your global Classes and Variables, so pages match your design", "animation-addons-for-elementor"),
+  __("Uses your own Claude or ChatGPT plan, with secure sign-in and no password in the chat", "animation-addons-for-elementor"),
 ];
 
 const HOW_TO = [
-  "Install and activate Animation Addons Pro, then open AI Configuration in the dashboard.",
-  "In Claude or ChatGPT, add a custom connector with your website address.",
-  "Sign in with your WordPress account and approve the connection.",
-  "Start a new chat and describe the page or animation you want.",
+  __("Install and activate Animation Addons Pro, then open AI Configuration in the dashboard.", "animation-addons-for-elementor"),
+  __("In Claude or ChatGPT, add a custom connector with your website address.", "animation-addons-for-elementor"),
+  __("Sign in with your WordPress account and approve the connection.", "animation-addons-for-elementor"),
+  __("Start a new chat and describe the page or animation you want.", "animation-addons-for-elementor"),
 ];
 
 const WizMcp = () => {
@@ -29,11 +30,13 @@ const WizMcp = () => {
           <ProTag />
         </div>
         <h1 className="overflow-visible m-0 p-0 text-[30px] leading-tight font-bold tracking-[-0.02em] text-[#020202]">
-          Build Elementor websites by chatting with Claude or ChatGPT
+          {__("Build Elementor websites by chatting with Claude or ChatGPT", "animation-addons-for-elementor")}
         </h1>
         <p className="m-0 text-base leading-relaxed text-[#4A4A55]">
-          Connect your AI to your site once. Then describe the page or animation
-          you want, and it builds it for you.
+          {__(
+            "Connect your AI to your site once. Then describe the page or animation you want, and it builds it for you.",
+            "animation-addons-for-elementor"
+          )}
         </p>
         <CheckList items={FEATURES} gap="gap-[9px]" />
         <div className="flex items-center gap-4 mt-1 flex-wrap">
@@ -44,7 +47,7 @@ const WizMcp = () => {
               rel="noopener noreferrer"
               className={BTN.soft}
             >
-              Set up AI &amp; Connections
+              {__("Set up AI & Connections", "animation-addons-for-elementor")}
             </a>
           ) : (
             <a
@@ -53,7 +56,7 @@ const WizMcp = () => {
               rel="noopener noreferrer"
               className={BTN.soft}
             >
-              See how it works
+              {__("See how it works", "animation-addons-for-elementor")}
             </a>
           )}
           <a
@@ -62,7 +65,7 @@ const WizMcp = () => {
             rel="noopener noreferrer"
             className="text-sm leading-none font-medium text-[#E5502D] hover:text-[#A93718] underline"
           >
-            Read the setup guide
+            {__("Read the setup guide", "animation-addons-for-elementor")}
           </a>
         </div>
       </div>
@@ -83,17 +86,19 @@ const WizMcp = () => {
                 />
               </svg>
             </span>
-            <span className="text-[13px] leading-none font-semibold">AI chat</span>
+            <span className="text-[13px] leading-none font-semibold">{__("AI chat", "animation-addons-for-elementor")}</span>
             <span className="ml-auto text-[11px] leading-none font-semibold text-[#1E7A4C] bg-[#E3F6EC] px-2 py-[3px] rounded-full">
-              Connected to your site
+              {__("Connected to your site", "animation-addons-for-elementor")}
             </span>
           </div>
           <div className="self-end max-w-[380px] px-3.5 py-2.5 bg-[#020202] text-white rounded-[14px_14px_4px_14px] text-[13px] leading-normal">
-            Build a landing page for my coffee shop with a parallax hero and a menu section.
+            {__("Build a landing page for my coffee shop with a parallax hero and a menu section.", "animation-addons-for-elementor")}
           </div>
           <div className="self-start max-w-[420px] px-3.5 py-2.5 bg-[#F4F4F6] text-[#26262E] rounded-[14px_14px_14px_4px] text-[13px] leading-normal">
-            Done. I built a 6-section page from Animation Addons sections and added a
-            parallax effect to the hero. Every part is a normal Elementor widget you can edit.
+            {__(
+              "Done. I built a 6-section page from Animation Addons sections and added a parallax effect to the hero. Every part is a normal Elementor widget you can edit.",
+              "animation-addons-for-elementor"
+            )}
           </div>
           <div className="flex gap-2 p-2.5 bg-[#FFF4F0] rounded-[10px]">
             <div className="flex-[2] h-16 rounded-md bg-[#F99F34]" />
@@ -110,7 +115,7 @@ const WizMcp = () => {
           className="flex flex-col gap-2.5 px-[18px] py-4 bg-white border border-solid border-[#E4E4E9] rounded-[14px]"
         >
           <h2 id="aae-wiz-mcp-steps" className="overflow-visible m-0 p-0 text-sm leading-snug font-semibold text-[#020202]">
-            Connect in 4 steps
+            {__("Connect in 4 steps", "animation-addons-for-elementor")}
           </h2>
           <ol className="m-0 p-0 list-none flex flex-col gap-2">
             {HOW_TO.map((text, i) => (

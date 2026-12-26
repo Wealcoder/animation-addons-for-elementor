@@ -1,3 +1,5 @@
+import { __, _n, sprintf } from "@wordpress/i18n";
+import { createInterpolateElement } from "@wordpress/element";
 import {
   Accordion,
   AccordionContent,
@@ -124,17 +126,15 @@ const RequiredFeatures = () => {
     <div className="bg-background w-[692px] rounded-2xl p-1.5 shadow-auth-card">
       {loading ? (
         <div className="flex justify-center items-center h-[10vh]">
-          <p className="text-lg font-semibold">Loading...</p>
+          <p className="text-lg font-semibold">{__( "Loading...", "animation-addons-for-elementor" )}</p>
         </div>
       ) : (
         <div className="border border-border-secondary rounded-xl">
           <div className="border-b border-border-secondary p-8 pb-6">
             <div className="mb-7">
-              <h3 className="text-2xl font-medium">Required Features</h3>
+              <h3 className="text-2xl font-medium">{__( "Required Features", "animation-addons-for-elementor" )}</h3>
               <p className="mt-1.5 text-text-secondary">
-                Pick the plugins to install. Themes are listed for
-                reference only -- this plugin never installs or switches your
-                theme.
+                {__( "Pick the plugins to install. Themes are listed for reference only -- this plugin never installs or switches your theme.", "animation-addons-for-elementor" )}
               </p>
             </div>
             <div>
@@ -151,11 +151,14 @@ const RequiredFeatures = () => {
                     <AccordionTrigger>
                       <div className="flex justify-between items-center gap-4 w-full mr-2.5">
                         <h3 className="text-lg text-medium">
-                          Required Plugins
+                          {__( "Required Plugins", "animation-addons-for-elementor" )}
                         </h3>
                         <p className="text-text-secondary">
-                          {currenTemplate?.dependencies?.plugins?.length}{" "}
-                          Plugins
+                          {sprintf(
+                            /* translators: %d: number of plugins */
+                            _n( "%d Plugin", "%d Plugins", currenTemplate?.dependencies?.plugins?.length, "animation-addons-for-elementor" ),
+                            currenTemplate?.dependencies?.plugins?.length
+                          )}
                         </p>
                       </div>
                     </AccordionTrigger>
@@ -213,10 +216,14 @@ const RequiredFeatures = () => {
                     <AccordionTrigger>
                       <div className="flex justify-between items-center gap-4 w-full mr-2.5">
                         <h3 className="text-lg text-medium">
-                          Recommended Themes
+                          {__( "Recommended Themes", "animation-addons-for-elementor" )}
                         </h3>
                         <p className="text-text-secondary">
-                          {currenTemplate?.dependencies?.themes?.length} Themes
+                          {sprintf(
+                            /* translators: %d: number of themes */
+                            _n( "%d Theme", "%d Themes", currenTemplate?.dependencies?.themes?.length, "animation-addons-for-elementor" ),
+                            currenTemplate?.dependencies?.themes?.length
+                          )}
                         </p>
                       </div>
                     </AccordionTrigger>
@@ -244,16 +251,17 @@ const RequiredFeatures = () => {
                         </div>
                       ))}
                       <p className="text-sm text-text-secondary">
-                        The template was designed against this theme. Your
-                        active theme is not changed by the import -- install
-                        and activate it yourself from{" "}
-                        <a
-                          className="underline"
-                          href={`${WCF_ADDONS_ADMIN.adminURL || ""}themes.php`}
-                        >
-                          Appearance &gt; Themes
-                        </a>
-                        .
+                        {createInterpolateElement(
+                          __( "The template was designed against this theme. Your active theme is not changed by the import -- install and activate it yourself from <a>Appearance > Themes</a>.", "animation-addons-for-elementor" ),
+                          {
+                            a: (
+                              <a
+                                className="underline"
+                                href={`${WCF_ADDONS_ADMIN.adminURL || ""}themes.php`}
+                              />
+                            ),
+                          }
+                        )}
                       </p>
                     </AccordionContent>
                   </AccordionItem>
@@ -272,7 +280,7 @@ const RequiredFeatures = () => {
                 htmlFor={`demo-import-attachment`}
                 className="text-base font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
               >
-                Import demo with attachments (recommended)
+                {__( "Import demo with attachments (recommended)", "animation-addons-for-elementor" )}
               </label>
             </div>
           </div>
@@ -281,10 +289,10 @@ const RequiredFeatures = () => {
               variant="secondary"
               onClick={() => changeRoute("stater-template")}
             >
-              Go Back
+              {__( "Go Back", "animation-addons-for-elementor" )}
             </Button>
             <Button onClick={() => changeRoute("demo-importing")}>
-              Continue to next
+              {__( "Continue to next", "animation-addons-for-elementor" )}
             </Button>
           </div>
         </div>

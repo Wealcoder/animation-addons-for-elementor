@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import { Input } from "C/components/ui/input";
 import { RiCloseLine, RiFilterLine, RiSearchLine } from "react-icons/ri";
 import {
@@ -20,7 +21,7 @@ const TemplateTopBar = ({
 }) => {
   return (
     <div className="flex justify-between items-center gap-5">
-      <h3 className="text-xl font-medium">All Pages</h3>
+      <h3 className="text-xl font-medium">{__( "All Pages", "animation-addons-for-elementor" )}</h3>
       <div className="flex justify-end items-center gap-2">
         <div className="ml-6">
           <div className="relative">
@@ -31,7 +32,7 @@ const TemplateTopBar = ({
                 setSearchKey(e.target.value);
                 setPageNum(1);
               }}
-              placeholder="Search Widgets"
+              placeholder={__( "Search Widgets", "animation-addons-for-elementor" )}
               className="px-9"
             />
             {searchKey ? (
@@ -53,12 +54,12 @@ const TemplateTopBar = ({
             }}
           >
             <SelectTrigger className="w-[119px] rounded-[10px] h-10">
-              <SelectValue placeholder="Filter" />
+              <SelectValue placeholder={__( "Filter", "animation-addons-for-elementor" )} />
             </SelectTrigger>
             <SelectContent className="w-[119px] rounded-[10px]" align="end">
               <SelectGroup>
-                <SelectItem value="popular">Popular</SelectItem>
-                <SelectItem value="latest">Latest</SelectItem>
+                <SelectItem value="popular">{__( "Popular", "animation-addons-for-elementor" )}</SelectItem>
+                <SelectItem value="latest">{__( "Latest", "animation-addons-for-elementor" )}</SelectItem>
               </SelectGroup>
             </SelectContent>
           </Select>

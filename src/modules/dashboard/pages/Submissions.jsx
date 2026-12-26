@@ -480,7 +480,7 @@ const SubmissionsTab = ({ presetFormKey }) => {
                 }
               />
             </TableHead>
-            <TableHead>ID</TableHead>
+            <TableHead>{__("ID", "animation-addons-for-elementor")}</TableHead>
             <TableHead>{__("Preview", "animation-addons-for-elementor")}</TableHead>
             <TableHead>{__("Form", "animation-addons-for-elementor")}</TableHead>
             <TableHead>{__("Status", "animation-addons-for-elementor")}</TableHead>
@@ -897,9 +897,9 @@ const JobsTab = () => {
 /* ------------------------------------------------------------------ */
 
 const ISSUE_LABELS = {
-  no_active_schema: "No active schema",
-  page_missing: "Page missing/trashed",
-  failed_jobs: "Failed jobs",
+  no_active_schema: __("No active schema", "animation-addons-for-elementor"),
+  page_missing: __("Page missing/trashed", "animation-addons-for-elementor"),
+  failed_jobs: __("Failed jobs", "animation-addons-for-elementor"),
 };
 
 const HealthTab = ({ onViewSubmissions }) => {

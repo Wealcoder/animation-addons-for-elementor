@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import {
   RiFileTextLine,
   RiGift2Line,
@@ -44,7 +45,7 @@ const TemplateLeftFilter = ({
       <div>
         <div className="flex gap-2 items-center pb-5">
           <RiFileTextLine size={20} className="text-icon-secondary" />
-          <h3 className="font-medium">Filter Settings</h3>
+          <h3 className="font-medium">{__( "Filter Settings", "animation-addons-for-elementor" )}</h3>
         </div>
         <ScrollArea
           className="h-[calc(100vh-180px)]"
@@ -59,7 +60,7 @@ const TemplateLeftFilter = ({
             >
               <AccordionItem value="types" className="border-b-0 border-t">
                 <AccordionTrigger className="pt-5 pb-5 data-[state=open]:pb-2">
-                  Types
+                  {__( "Types", "animation-addons-for-elementor" )}
                 </AccordionTrigger>
                 <AccordionContent className="pb-5">
                   <ToggleGroup
@@ -75,11 +76,11 @@ const TemplateLeftFilter = ({
                       value="wishlist"
                       variant="outline"
                       className="ps-2"
-                      aria-label="Toggle wish list"
+                      aria-label={__( "Toggle wish list", "animation-addons-for-elementor" )}
                     >
                       <RiHeartLine size={18} className="text-icon" />{" "}
                       {/* <RiShoppingBasketLine size={18} className="text-icon" />{" "} */}
-                      Wishlist
+                      {__( "Wishlist", "animation-addons-for-elementor" )}
                     </ToggleGroupItem>
                     {/* <ToggleGroupItem
                       value="favorites"
@@ -94,7 +95,7 @@ const TemplateLeftFilter = ({
               </AccordionItem>
               <AccordionItem value="license" className="border-b-0 border-t">
                 <AccordionTrigger className="pt-5 pb-5 data-[state=open]:pb-2">
-                  License
+                  {__( "License", "animation-addons-for-elementor" )}
                 </AccordionTrigger>
                 <AccordionContent className="pb-5">
                   <ToggleGroup
@@ -110,7 +111,7 @@ const TemplateLeftFilter = ({
                       value="pro"
                       variant="outline"
                       className="ps-2"
-                      aria-label="Toggle pro"
+                      aria-label={__( "Toggle pro", "animation-addons-for-elementor" )}
                     >
                       <RiVipCrown2Line size={18} className="text-icon" /> Pro
                     </ToggleGroupItem>
@@ -118,16 +119,16 @@ const TemplateLeftFilter = ({
                       value="free"
                       variant="outline"
                       className="ps-2"
-                      aria-label="Toggle free"
+                      aria-label={__( "Toggle free", "animation-addons-for-elementor" )}
                     >
-                      <RiGift2Line size={18} className="text-icon" /> Free
+                      <RiGift2Line size={18} className="text-icon" /> {__( "Free", "animation-addons-for-elementor" )}
                     </ToggleGroupItem>
                   </ToggleGroup>
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="builder" className="border-b-0 border-t">
                 <AccordionTrigger className="pt-5 pb-5 data-[state=open]:pb-2">
-                  Elementor Version
+                  {__( "Elementor Version", "animation-addons-for-elementor" )}
                 </AccordionTrigger>
                 <AccordionContent className="pb-5">
                   {/* Single-select, and empty means every page: the server's
@@ -146,7 +147,7 @@ const TemplateLeftFilter = ({
                       value="v3"
                       variant="outline"
                       className="ps-2"
-                      aria-label="Toggle Elementor V3"
+                      aria-label={__( "Toggle Elementor V3", "animation-addons-for-elementor" )}
                     >
                       <RiLayoutLine size={18} className="text-icon" /> V3
                     </ToggleGroupItem>
@@ -154,7 +155,7 @@ const TemplateLeftFilter = ({
                       value="v4"
                       variant="outline"
                       className="ps-2"
-                      aria-label="Toggle Elementor V4"
+                      aria-label={__( "Toggle Elementor V4", "animation-addons-for-elementor" )}
                     >
                       <RiStackLine size={18} className="text-icon" /> V4
                     </ToggleGroupItem>
@@ -163,7 +164,7 @@ const TemplateLeftFilter = ({
               </AccordionItem>
               <AccordionItem value="categories" className="border-b-0 border-t">
                 <AccordionTrigger className="pt-5 pb-5 data-[state=open]:pb-2">
-                  Categories
+                  {__( "Categories", "animation-addons-for-elementor" )}
                 </AccordionTrigger>
                 <AccordionContent className="pb-5">
                   <ToggleGroup
@@ -180,7 +181,7 @@ const TemplateLeftFilter = ({
                         key={`${category?.slug}-${i}`}
                         value={category?.id}
                         variant="outline"
-                        aria-label="Toggle category"
+                        aria-label={__( "Toggle category", "animation-addons-for-elementor" )}
                       >
                         {category?.name}
                       </ToggleGroupItem>

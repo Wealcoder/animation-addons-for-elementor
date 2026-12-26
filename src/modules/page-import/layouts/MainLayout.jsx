@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import TemplateHeader from "C/components/header/TemplateHeader";
 import { ScrollArea } from "C/components/ui/scroll-area";
 import { ShowContent } from "C/config/showFullContent";
@@ -22,7 +23,7 @@ const MainLayout = () => {
         <Suspense
           fallback={
             <div className="flex justify-center items-center h-screen">
-              <p className="text-lg font-semibold">Loading...</p>
+              <p className="text-lg font-semibold">{__( "Loading...", "animation-addons-for-elementor" )}</p>
             </div>
           }
         >
@@ -49,7 +50,7 @@ MainLayout.SecondLayout = ({ children }) => {
     <>
       {loading ? (
         <div className="flex justify-center items-center h-screen">
-          <p className="text-lg font-semibold">Loading...</p>
+          <p className="text-lg font-semibold">{__( "Loading...", "animation-addons-for-elementor" )}</p>
         </div>
       ) : (
         <div className="bg-background">
@@ -77,7 +78,7 @@ MainLayout.ThirdLayout = ({ children }) => {
     <>
       {loading ? (
         <div className="flex justify-center items-center h-screen">
-          <p className="text-lg font-semibold">Loading...</p>
+          <p className="text-lg font-semibold">{__( "Loading...", "animation-addons-for-elementor" )}</p>
         </div>
       ) : (
         <div className="bg-background-secondary">

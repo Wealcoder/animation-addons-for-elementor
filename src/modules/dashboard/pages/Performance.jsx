@@ -232,11 +232,15 @@ const ServerHealth = ({ server, onReset, resetting, resetNote }) => {
             className="text-[12px] font-medium underline disabled:opacity-60"
             data-aae-server-action="opcache-reset"
           >
-            {resetting ? "Flushing…" : "Flush compiled code cache"}
+            {resetting
+              ? __("Flushing…", "animation-addons-for-elementor")
+              : __("Flush compiled code cache", "animation-addons-for-elementor")}
           </button>
           <p className="text-[11px] mt-1 opacity-70">
-            Only useful right after deploying code. On shared PHP-FPM this
-            clears the cache for every site in the pool, and they all recompile.
+            {__(
+              "Only useful right after deploying code. On shared PHP-FPM this clears the cache for every site in the pool, and they all recompile.",
+              "animation-addons-for-elementor"
+            )}
           </p>
           {resetNote && (
             <p className="text-[11px] mt-1 font-medium">{resetNote}</p>
@@ -467,10 +471,10 @@ const Performance = ({ embedded = false }) => {
       });
       const body = await response.json();
       setOpcacheNote(
-        body?.data?.message || (body?.success ? "Done." : "Could not flush."),
+        body?.data?.message || (body?.success ? __("Done.", "animation-addons-for-elementor") : __("Could not flush.", "animation-addons-for-elementor")),
       );
     } catch (e) {
-      setOpcacheNote("Could not reach the server.");
+      setOpcacheNote(__("Could not reach the server.", "animation-addons-for-elementor"));
     } finally {
       setOpcacheResetting(false);
     }

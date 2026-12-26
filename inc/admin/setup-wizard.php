@@ -238,6 +238,7 @@ class Aaeaddon_Setup_Wizard_Init
 			AAEADDON_VERSION,
 			true
 		);
+		wp_set_script_translations('wcf-admin', 'animation-addons-for-elementor', AAEADDON_PATH . 'languages');
 
 		// Count extensions & widgets
 		aaeaddon_get_total_config_elements_by_key($config['extensions'], $total_extensions);

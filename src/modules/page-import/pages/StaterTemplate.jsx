@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import TemplateLeftFilter from "C/components/template/left/TemplateLeftFilter";
 import TemplateRightContent from "C/components/template/right/TemplateRightContent";
 import { ScrollArea } from "C/components/ui/scroll-area";
@@ -217,7 +218,7 @@ const StaterTemplate = () => {
         <>
           {loading && !allTemplate?.templates?.length ? (
             <div className="flex justify-center items-center h-[10vh]">
-              <p className="text-lg font-semibold">Loading...</p>
+              <p className="text-lg font-semibold">{__( "Loading...", "animation-addons-for-elementor" )}</p>
             </div>
           ) : (
             <TemplateRightContent
@@ -232,7 +233,7 @@ const StaterTemplate = () => {
           )}
           {loading && allTemplate?.templates?.length ? (
             <div className="flex justify-center items-center h-[25vh]">
-              <p className="text-lg font-semibold">Loading...</p>
+              <p className="text-lg font-semibold">{__( "Loading...", "animation-addons-for-elementor" )}</p>
             </div>
           ) : (
             ""

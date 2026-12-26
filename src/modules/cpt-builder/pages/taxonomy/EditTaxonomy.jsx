@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import { Button } from "S/components/ui/button";
 import { useTab, useTaxonomy } from "S/hooks/app.hooks";
 
@@ -121,7 +122,7 @@ const EditTaxonomy = () => {
           })
           .then((return_content) => {
             if (return_content?.hasExist) {
-              setTKError("Taxonomy Key Already Exist");
+              setTKError(__("Taxonomy Key Already Exist", "animation-addons-for-elementor"));
             } else {
               setTKError("");
             }
@@ -175,7 +176,7 @@ const EditTaxonomy = () => {
             <h2 className="text-[18px] font-medium ">{taxonomyTitle}</h2>
           </div>
           <div>
-            <Button onClick={updateTaxonomy}>Save Taxonomy</Button>
+            <Button onClick={updateTaxonomy}>{__("Save Taxonomy", "animation-addons-for-elementor")}</Button>
           </div>
         </div>
       </div>
@@ -187,13 +188,13 @@ const EditTaxonomy = () => {
                 onClick={() => changeRoute("taxonomy")}
                 className="text-text-2"
               >
-                Taxonomy
+                {__("Taxonomy", "animation-addons-for-elementor")}
               </BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
 
             <BreadcrumbItem>
-              <BreadcrumbPage>Update Taxonomy</BreadcrumbPage>
+              <BreadcrumbPage>{__("Update Taxonomy", "animation-addons-for-elementor")}</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -203,8 +204,8 @@ const EditTaxonomy = () => {
           <div className="flex flex-col gap-5 pb-11">
             <InputLabelDesc
               uniqId={"wcf-ct-plural-label"}
-              label={"Plural Label"}
-              placeholder={"Enter Plural Label"}
+              label={__("Plural Label", "animation-addons-for-elementor")}
+              placeholder={__("Enter Plural Label", "animation-addons-for-elementor")}
               value={taxonomyTitle}
               valueChange={updateTaxonomyTitle}
               changeableValueName="taxonomy_title"
@@ -212,25 +213,25 @@ const EditTaxonomy = () => {
 
             <InputLabelDesc
               uniqId={"wcf-ct-singular-label"}
-              label={"Singular Label"}
-              placeholder={"Enter Singular Label"}
+              label={__("Singular Label", "animation-addons-for-elementor")}
+              placeholder={__("Enter Singular Label", "animation-addons-for-elementor")}
               value={taxonomyData?.singular_name}
               valueChange={updateTaxonomyData}
               changeableValueName="singular_name"
             />
 
             <div className="grid w-full max-w-lg items-center gap-2">
-              <Label htmlFor={"wcf-ct-post-type-key"}>{"Taxonomy Key"}</Label>
+              <Label htmlFor={"wcf-ct-post-type-key"}>{__("Taxonomy Key", "animation-addons-for-elementor")}</Label>
               <Input
                 id={"wcf-ct-taxonomy-key"}
-                placeholder={"Enter Taxonomy Key"}
+                placeholder={__("Enter Taxonomy Key", "animation-addons-for-elementor")}
                 value={taxonomyData?.taxonomy_key}
                 disabled={disableTK}
                 onChange={(e) => {
                   const inputValue = e.target.value;
                   const sanitizedValue = inputValue.replace(/\s+/g, "");
                   if (inputValue !== sanitizedValue) {
-                    setTKSpaceError("Spaces are not allowed.");
+                    setTKSpaceError(__("Spaces are not allowed.", "animation-addons-for-elementor"));
                   } else {
                     setTKSpaceError("");
                   }
@@ -242,18 +243,18 @@ const EditTaxonomy = () => {
               )}
               <small>
                 {
-                  "Lower case letters, underscores and dashes only, Max 20 characters."
+                  __("Lower case letters, underscores and dashes only, Max 20 characters.", "animation-addons-for-elementor")
                 }
               </small>
             </div>
 
             <MultiSelectLabelDesc
               uniqId={"wcf-ct-post_types-select"}
-              label={"Post Types"}
-              placeholder={"Select"}
+              label={__("Post Types", "animation-addons-for-elementor")}
+              placeholder={__("Select", "animation-addons-for-elementor")}
               showItems={taxonomyItems}
               description={
-                "One or many post types that can be classified with this taxonomy."
+                __("One or many post types that can be classified with this taxonomy.", "animation-addons-for-elementor")
               }
               selected={taxonomyData?.post_types}
               valueChange={setTaxonomyData}
@@ -263,9 +264,9 @@ const EditTaxonomy = () => {
           <div className="flex flex-col gap-5 pb-11 pt-11 border-t">
             <SwitchLabelDesc
               uniqId={"wcf-ct-public-switch"}
-              label={"Public"}
+              label={__("Public", "animation-addons-for-elementor")}
               description={
-                "Visible on the frontend and in the admin dashboard."
+                __("Visible on the frontend and in the admin dashboard.", "animation-addons-for-elementor")
               }
               value={taxonomyData?.public}
               valueChange={updateTaxonomyData}
@@ -273,9 +274,9 @@ const EditTaxonomy = () => {
             />
             <SwitchLabelDesc
               uniqId={"wcf-ct-hierarchical-switch"}
-              label={"Hierarchical"}
+              label={__("Hierarchical", "animation-addons-for-elementor")}
               description={
-                "Hierarchical post types can have descendants (like pages)."
+                __("Hierarchical post types can have descendants (like pages).", "animation-addons-for-elementor")
               }
               value={taxonomyData?.hierarchical}
               valueChange={updateTaxonomyData}
@@ -283,9 +284,9 @@ const EditTaxonomy = () => {
             />
             <SwitchLabelDesc
               uniqId={"wcf-ct-advanceConfig-active-switch"}
-              label={"Active"}
+              label={__("Active", "animation-addons-for-elementor")}
               description={
-                "Active post types are enabled and registered with WordPress."
+                __("Active post types are enabled and registered with WordPress.", "animation-addons-for-elementor")
               }
               value={taxonomyData.active}
               valueChange={updateTaxonomyData}
@@ -295,8 +296,8 @@ const EditTaxonomy = () => {
           <div className="flex flex-col gap-5 pb-11 pt-11 border-t">
             <SwitchLabelDesc
               uniqId={"wcf-ct-advanceConfig-switch"}
-              label={"Advance Configuration"}
-              description={"I know what I'm doing, show me all the options."}
+              label={__("Advance Configuration", "animation-addons-for-elementor")}
+              description={__("I know what I'm doing, show me all the options.", "animation-addons-for-elementor")}
               value={taxonomyData.advance}
               valueChange={updateTaxonomyData}
               changeableValueName="advance"
@@ -313,17 +314,17 @@ const EditTaxonomy = () => {
             >
               <AccordionItem value="advance_type">
                 <AccordionTrigger className="px-8">
-                  Advance Settings
+                  {__("Advance Settings", "animation-addons-for-elementor")}
                 </AccordionTrigger>
                 <AccordionContent>
                   <Tabs defaultValue="general">
                     <TabsList className="w-full justify-start py-4 px-4 border-b bg-transparent rounded-none">
-                      <TabsTrigger value="general">General</TabsTrigger>
-                      <TabsTrigger value="labels">Labels</TabsTrigger>
-                      <TabsTrigger value="visibility">Visibility</TabsTrigger>
-                      <TabsTrigger value="urls">URLs</TabsTrigger>
-                      <TabsTrigger value="permissions">Permissions</TabsTrigger>
-                      <TabsTrigger value="rest_api">REST API</TabsTrigger>
+                      <TabsTrigger value="general">{__("General", "animation-addons-for-elementor")}</TabsTrigger>
+                      <TabsTrigger value="labels">{__("Labels", "animation-addons-for-elementor")}</TabsTrigger>
+                      <TabsTrigger value="visibility">{__("Visibility", "animation-addons-for-elementor")}</TabsTrigger>
+                      <TabsTrigger value="urls">{__("URLs", "animation-addons-for-elementor")}</TabsTrigger>
+                      <TabsTrigger value="permissions">{__("Permissions", "animation-addons-for-elementor")}</TabsTrigger>
+                      <TabsTrigger value="rest_api">{__("REST API", "animation-addons-for-elementor")}</TabsTrigger>
                     </TabsList>
                     <TabsContent value="general" className="px-8">
                       <AdvanceGeneralTaxonomy

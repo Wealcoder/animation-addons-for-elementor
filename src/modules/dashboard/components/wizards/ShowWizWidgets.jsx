@@ -6,6 +6,7 @@ import { deviceMediaMatch } from "@/lib/utils";
 import { useActivate, useActiveItem, useSetup, useWidgets } from "@/hooks/app.hooks";
 import { hasUsableItem } from "@/lib/proAccess";
 import { activeFullSetupWidgetFn } from "@/lib/widgetService";
+import { __ } from "@wordpress/i18n";
 
 const ShowWizWidgets = () => {
   const { activated } = useActivate();
@@ -45,7 +46,7 @@ const ShowWizWidgets = () => {
                   checked={catWidgets[tab].is_active}
                   onCheckedChange={(value) => setCheck({ value, slug: tab })}
                 />
-                <Label htmlFor={tab}>Enable All</Label>
+                <Label htmlFor={tab}>{__("Enable All", "animation-addons-for-elementor")}</Label>
               </div>
             )}
           </div>

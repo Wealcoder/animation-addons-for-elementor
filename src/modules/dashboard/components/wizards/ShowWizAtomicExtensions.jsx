@@ -5,6 +5,7 @@ import { Label } from "../ui/label";
 import { deviceMediaMatch } from "@/lib/utils";
 import { useActivate, useActiveItem, useAtomicExtensions, useSetup } from "@/hooks/app.hooks";
 import { hasUsableItem } from "@/lib/proAccess";
+import { __ } from "@wordpress/i18n";
 
 /**
  * The wizard's extension step, on the V4 atomic registry.
@@ -59,7 +60,7 @@ const ShowWizAtomicExtensions = () => {
                   checked={catExtensions[tab].is_active}
                   onCheckedChange={(value) => setCheck({ value, slug: tab })}
                 />
-                <Label htmlFor={`atomic-ext-${tab}`}>Enable All</Label>
+                <Label htmlFor={`atomic-ext-${tab}`}>{__("Enable All", "animation-addons-for-elementor")}</Label>
               </div>
             )}
           </div>

@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import { Button } from "S/components/ui/button";
 import { useTab, useTaxonomy } from "S/hooks/app.hooks";
 import ShowAllTaxonomy from "./ShowAllTaxonomy";
@@ -44,10 +45,10 @@ const Taxonomy = () => {
       <div className="pb-6 border-b">
         <div className="flex gap-11 justify-between items-center">
           <div className="flex items-center">
-            <h2 className="text-[18px] font-medium ">Taxonomy</h2>
+            <h2 className="text-[18px] font-medium ">{__("Taxonomy", "animation-addons-for-elementor")}</h2>
           </div>
           <div>
-            <Button onClick={() => createPostType()}>Add New</Button>
+            <Button onClick={() => createPostType()}>{__("Add New", "animation-addons-for-elementor")}</Button>
           </div>
         </div>
       </div>

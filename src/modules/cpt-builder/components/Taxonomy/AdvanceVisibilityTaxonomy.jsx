@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import SwitchLabelDesc from "../common/SwitchLabelDesc";
 
 const AdvanceVisibilityTaxonomy = ({ taxonomyData, setTaxonomyData }) => {
@@ -13,9 +14,9 @@ const AdvanceVisibilityTaxonomy = ({ taxonomyData, setTaxonomyData }) => {
       <div className="flex flex-col gap-7 py-8">
         <SwitchLabelDesc
           uniqId={"wcf-ct-show-in-ui-switch"}
-          label={"Show In UI"}
+          label={__("Show In UI", "animation-addons-for-elementor")}
           description={
-            "Items can be edited and managed in the admin dashboard."
+            __("Items can be edited and managed in the admin dashboard.", "animation-addons-for-elementor")
           }
           value={taxonomyData.show_ui}
           valueChange={UpdateData}
@@ -24,8 +25,8 @@ const AdvanceVisibilityTaxonomy = ({ taxonomyData, setTaxonomyData }) => {
         {taxonomyData.show_ui && (
           <SwitchLabelDesc
             uniqId={"wcf-ct-show-in-admin-menu"}
-            label={"Show In Admin Menu"}
-            description={"Admin editor navigation in the sidebar menu."}
+            label={__("Show In Admin Menu", "animation-addons-for-elementor")}
+            description={__("Admin editor navigation in the sidebar menu.", "animation-addons-for-elementor")}
             value={taxonomyData.show_in_menu}
             valueChange={UpdateData}
             changeableValueName="show_in_menu"
@@ -35,9 +36,9 @@ const AdvanceVisibilityTaxonomy = ({ taxonomyData, setTaxonomyData }) => {
       <div className="flex flex-col gap-7 py-8 border-t">
         <SwitchLabelDesc
           uniqId={"wcf-ct-appearance-menus-support"}
-          label={"Appearance Menus Support"}
+          label={__("Appearance Menus Support", "animation-addons-for-elementor")}
           description={
-            "Allow items to be added to menus in the 'Appearance' > 'Menus' screen. Must be turned on in 'Screen options'."
+            __("Allow items to be added to menus in the 'Appearance' > 'Menus' screen. Must be turned on in 'Screen options'.", "animation-addons-for-elementor")
           }
           value={taxonomyData.show_in_nav_menus}
           valueChange={UpdateData}
@@ -45,16 +46,16 @@ const AdvanceVisibilityTaxonomy = ({ taxonomyData, setTaxonomyData }) => {
         />
         <SwitchLabelDesc
           uniqId={"wcf-ct-tag-cloud"}
-          label={"Tag Cloud"}
-          description={"List the taxonomy in the Tag Cloud Widget controls."}
+          label={__("Tag Cloud", "animation-addons-for-elementor")}
+          description={__("List the taxonomy in the Tag Cloud Widget controls.", "animation-addons-for-elementor")}
           value={taxonomyData.show_tagcloud}
           valueChange={UpdateData}
           changeableValueName="show_tagcloud"
         />
         <SwitchLabelDesc
           uniqId={"wcf-ct-quick-edit"}
-          label={"Quick Edit"}
-          description={"Show the taxonomy in the quick/bulk edit panel."}
+          label={__("Quick Edit", "animation-addons-for-elementor")}
+          description={__("Show the taxonomy in the quick/bulk edit panel.", "animation-addons-for-elementor")}
           value={taxonomyData.show_in_quick_edit}
           valueChange={UpdateData}
           changeableValueName="show_in_quick_edit"
@@ -62,9 +63,9 @@ const AdvanceVisibilityTaxonomy = ({ taxonomyData, setTaxonomyData }) => {
 
         <SwitchLabelDesc
           uniqId={"wcf-ct-show-admin-column"}
-          label={"Show Admin Column"}
+          label={__("Show Admin Column", "animation-addons-for-elementor")}
           description={
-            "Display a column for the taxonomy on post type listing screens."
+            __("Display a column for the taxonomy on post type listing screens.", "animation-addons-for-elementor")
           }
           value={taxonomyData.show_admin_column}
           valueChange={UpdateData}

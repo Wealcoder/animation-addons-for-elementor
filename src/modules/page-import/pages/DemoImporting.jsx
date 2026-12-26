@@ -1,3 +1,4 @@
+import { __, sprintf } from "@wordpress/i18n";
 import { LoadingSpinner } from "C/components/shared/LoadingSpinner";
 import { Progress } from "C/components/ui/progress";
 import DemoImportingBG from "../../../../public/images/demo-importing-bg.png";
@@ -151,7 +152,13 @@ const DemoImporting = () => {
         // 👇 You set both
         setProgress((prev) => Math.max(prev, totalProgress));
         setMsg(
-          `📦 Content Import: ${contentProgress}% (${importCount} of ${totalCount})\n`
+          sprintf(
+            /* translators: 1: content import percentage, 2: items imported so far, 3: total items */
+            __( "📦 Content Import: %1$s%% (%2$s of %3$s)", "animation-addons-for-elementor" ),
+            contentProgress,
+            importCount,
+            totalCount
+          ) + "\n"
         );
 
         
@@ -272,12 +279,11 @@ const DemoImporting = () => {
         <div className="mb-6">
           <h3 className="text-2xl font-medium">
             {!currenTemplate
-              ? "Page finding....."
-              : "Creating your page..."}{" "}
+              ? __( "Page finding.....", "animation-addons-for-elementor" )
+              : __( "Creating your page...", "animation-addons-for-elementor" )}{" "}
           </h3>
           <p className="mt-1.5 text-text-secondary">
-            Please wait, your page is being created. It will take few minute.
-            Do not reload.
+            {__( "Please wait, your page is being created. It will take few minute. Do not reload.", "animation-addons-for-elementor" )}
           </p>
 
           <p className="total-State mt-1.5 text-text-secondary">
@@ -288,7 +294,7 @@ const DemoImporting = () => {
           <img
             src={DemoImportingBG}
             className="w-[616px] h-[258px]"
-            alt="demo importing"
+            alt={__( "demo importing", "animation-addons-for-elementor" )}
           />
         </div>
         <div>
@@ -304,7 +310,7 @@ const DemoImporting = () => {
           <div className="flex items-center gap-1.5 mt-3">
             <LoadingSpinner className={"text-[#07B22B]"} />{" "}
             <p className="text-sm">
-              <span>{progress}%</span> Completed
+              <span>{progress}%</span> {__( "Completed", "animation-addons-for-elementor" )}
             </p>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import { __, sprintf } from "@wordpress/i18n";
 import { Button } from "C/components/ui/button";
 import CompleteBG from "../../../../public/images/complete-bg.png";
 import { cn } from "../lib/utils";
@@ -61,20 +62,25 @@ const FailImport = () => {
     <div className="bg-background w-[680px] rounded-2xl p-1.5 shadow-auth-card">
       <div className="border border-border-secondary rounded-xl p-8 pb-3.5">
         <div className="mb-6">
-          <h3 className="text-2xl font-medium">Fail to Import</h3>
+          <h3 className="text-2xl font-medium">{__( "Fail to Import", "animation-addons-for-elementor" )}</h3>
           {/* `msg` comes from the URL: render it as text, never as HTML (reflected XSS). */}
           <div className="mt-1.5 text-text-secondary text-sm leading-relaxed">
             {msg ? (
-              <>An issue occurred while importing : {renderMessage(msg)}</>
+              <>{__( "An issue occurred while importing", "animation-addons-for-elementor" )} : {renderMessage(msg)}</>
             ) : (
-              "An issue occurred while importing"
+              __( "An issue occurred while importing", "animation-addons-for-elementor" )
             )}
           </div>
           {templateid && (
             <div className="mt-3 inline-flex items-center gap-1.5 rounded-md bg-[#fff1ec] px-2.5 py-1 text-xs">
-              <span className="text-text-secondary">Template</span>
+              <span className="text-text-secondary">{__( "Template", "animation-addons-for-elementor" )}</span>
               <span className="font-semibold text-brand">
-                {template ? `${template} · ` : ""}ID {templateid}
+                {template ? `${template} · ` : ""}
+                {sprintf(
+                  /* translators: %s: template ID */
+                  __( "ID %s", "animation-addons-for-elementor" ),
+                  templateid
+                )}
               </span>
             </div>
           )}
@@ -83,7 +89,7 @@ const FailImport = () => {
           <img
             src={CompleteBG}
             className="w-[616px] h-[258px]"
-            alt="demo importing"
+            alt={__( "demo importing", "animation-addons-for-elementor" )}
           />
         </div>
         <div className="flex flex-col gap-1.5">
@@ -91,13 +97,13 @@ const FailImport = () => {
             className={"w-full"}
             onClick={() => changeRoute("demo-importing")}
           >
-            Retry
+            {__( "Retry", "animation-addons-for-elementor" )}
           </Button>
           <a
             href={WCF_ADDONS_ADMIN.page_url}
             className={cn(buttonVariants({ variant: "link" }), "w-full")}
           >
-            Go to page
+            {__( "Go to page", "animation-addons-for-elementor" )}
           </a>
         </div>
       </div>

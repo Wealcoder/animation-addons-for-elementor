@@ -1,3 +1,4 @@
+import { __, sprintf } from "@wordpress/i18n";
 import {
   flexRender,
   getCoreRowModel,
@@ -87,14 +88,14 @@ const ShowAllTaxonomy = () => {
             (table.getIsSomePageRowsSelected() && "indeterminate")
           }
           onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-          aria-label="Select all"
+          aria-label={__("Select all", "animation-addons-for-elementor")}
         />
       ),
       cell: ({ row }) => (
         <Checkbox
           checked={row.getIsSelected()}
           onCheckedChange={(value) => row.toggleSelected(!!value)}
-          aria-label="Select row"
+          aria-label={__("Select row", "animation-addons-for-elementor")}
         />
       ),
       enableSorting: false,
@@ -110,7 +111,7 @@ const ShowAllTaxonomy = () => {
             onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
             className="gap-3 px-0"
           >
-            Title
+            {__("Title", "animation-addons-for-elementor")}
             <ArrowUpDown size={16} />
           </Button>
         );
@@ -126,7 +127,7 @@ const ShowAllTaxonomy = () => {
     },
     {
       accessorKey: "meta_data",
-      header: "Post Types",
+      header: __("Post Types", "animation-addons-for-elementor"),
       cell: ({ row }) => {
         const result = generateLabelValue(allTaxonomy?.post_types)
           ?.filter((item) =>
@@ -140,10 +141,10 @@ const ShowAllTaxonomy = () => {
     },
     {
       accessorKey: "meta_data",
-      header: "Status",
+      header: __("Status", "animation-addons-for-elementor"),
       cell: ({ row }) => (
         <div className="capitalize">
-          {row.getValue("meta_data").active ? `Active` : `Inactive`}
+          {row.getValue("meta_data").active ? __("Active", "animation-addons-for-elementor") : __("Inactive", "animation-addons-for-elementor")}
         </div>
       ),
     },
@@ -151,13 +152,13 @@ const ShowAllTaxonomy = () => {
     {
       id: "actions",
       enableHiding: false,
-      header: "Action",
+      header: __("Action", "animation-addons-for-elementor"),
       cell: ({ row }) => {
         return (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="link" className="h-8 w-8 p-0">
-                <span className="sr-only">Open menu</span>
+                <span className="sr-only">{__("Open menu", "animation-addons-for-elementor")}</span>
                 <MoreHorizontal />
               </Button>
             </DropdownMenuTrigger>
@@ -165,7 +166,7 @@ const ShowAllTaxonomy = () => {
               <DropdownMenuItem
                 onClick={() => changeRoute("taxonomy-edit", row.original?.ID)}
               >
-                Edit Taxonomy Title
+                {__("Edit Taxonomy Title", "animation-addons-for-elementor")}
               </DropdownMenuItem>
 
               <DropdownMenuItem onClick={(e) => e.preventDefault()}>
@@ -173,7 +174,7 @@ const ShowAllTaxonomy = () => {
                   deleteFn={deleteTaxonomy}
                   id={row.original?.ID}
                 >
-                  <div>Delete Taxonomy</div>
+                  <div>{__("Delete Taxonomy", "animation-addons-for-elementor")}</div>
                 </DeleteConfirmDialog>
               </DropdownMenuItem>
             </DropdownMenuContent>
@@ -206,7 +207,7 @@ const ShowAllTaxonomy = () => {
     <div className="w-full">
       <div className="flex items-center py-4">
         <Input
-          placeholder="Filter Post Title..."
+          placeholder={__("Filter Post Title...", "animation-addons-for-elementor")}
           value={table.getColumn("post_title")?.getFilterValue() ?? ""}
           onChange={(event) =>
             table.getColumn("post_title")?.setFilterValue(event.target.value)
@@ -216,7 +217,7 @@ const ShowAllTaxonomy = () => {
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="secondary" className="ml-auto">
-              Columns <ChevronDown />
+              {__("Columns", "animation-addons-for-elementor")} <ChevronDown />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
@@ -283,7 +284,7 @@ const ShowAllTaxonomy = () => {
                   colSpan={columns.length}
                   className="h-24 text-center"
                 >
-                  No results.
+                  {__("No results.", "animation-addons-for-elementor")}
                 </TableCell>
               </TableRow>
             )}
@@ -292,8 +293,12 @@ const ShowAllTaxonomy = () => {
       </div>
       <div className="flex items-center justify-end space-x-2 py-4">
         <div className="flex-1 text-sm text-muted-foreground">
-          {table.getFilteredSelectedRowModel().rows.length} of{" "}
-          {table.getFilteredRowModel().rows.length} row(s) selected.
+          {sprintf(
+            /* translators: 1: number of selected rows, 2: total number of rows */
+            __("%1$s of %2$s row(s) selected.", "animation-addons-for-elementor"),
+            table.getFilteredSelectedRowModel().rows.length,
+            table.getFilteredRowModel().rows.length
+          )}
         </div>
         <div className="space-x-2">
           <Button
@@ -302,7 +307,7 @@ const ShowAllTaxonomy = () => {
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
           >
-            Previous
+            {__("Previous", "animation-addons-for-elementor")}
           </Button>
           <Button
             variant="outline"
@@ -310,7 +315,7 @@ const ShowAllTaxonomy = () => {
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
           >
-            Next
+            {__("Next", "animation-addons-for-elementor")}
           </Button>
         </div>
       </div>

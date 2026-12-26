@@ -1,4 +1,5 @@
 import { BTN, CheckList, Pill, STAGE_BG, adminUrl } from "@/components/wizards/WizShared";
+import { __ } from "@wordpress/i18n";
 
 const Bar = ({ w = "100%", h = 6, c = "#D5D5DC", className = "", style = {} }) => (
   <div className={`rounded-[3px] ${className}`} style={{ width: w, height: h, background: c, ...style }} />
@@ -19,19 +20,21 @@ const WizTemplates = () => (
     style={{ background: STAGE_BG }}
   >
     <div className="flex-1 min-w-0 flex flex-col gap-[18px]">
-      <Pill>Template library</Pill>
+      <Pill>{__("Template library", "animation-addons-for-elementor")}</Pill>
       <h1 className="overflow-visible m-0 p-0 text-[38px] leading-[1.15] font-bold tracking-[-0.02em] text-[#020202]">
-        Explore 400+ pre-built websites
+        {__("Explore 400+ pre-built websites", "animation-addons-for-elementor")}
       </h1>
       <p className="m-0 text-base leading-relaxed text-[#4A4A55]">
-        Start from a ready-made website instead of a blank page. Pick a full site
-        or a single section and import it with one click.
+        {__(
+          "Start from a ready-made website instead of a blank page. Pick a full site or a single section and import it with one click.",
+          "animation-addons-for-elementor"
+        )}
       </p>
       <CheckList
         items={[
-          "Instant setup with one-click demo import",
-          "Includes 100+ Elementor 4 websites",
-          "Ready-made header and footer sections",
+          __("Instant setup with one-click demo import", "animation-addons-for-elementor"),
+          __("Includes 100+ Elementor 4 websites", "animation-addons-for-elementor"),
+          __("Ready-made header and footer sections", "animation-addons-for-elementor"),
         ]}
       />
       <a
@@ -40,7 +43,7 @@ const WizTemplates = () => (
         rel="noopener noreferrer"
         className={`${BTN.soft} self-start mt-1.5`}
       >
-        Browse templates
+        {__("Browse templates", "animation-addons-for-elementor")}
       </a>
     </div>
 

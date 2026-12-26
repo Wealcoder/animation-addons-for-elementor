@@ -1,3 +1,4 @@
+import { __, sprintf } from "@wordpress/i18n";
 import {
   Dialog,
   DialogContent,
@@ -72,17 +73,25 @@ const V4ImportDialog = ({
               <div className="flex flex-col gap-1 pt-0.5">
                 <DialogTitle className="text-base font-medium text-start leading-snug">
                   {inUse
-                    ? "This site already uses Elementor V4"
-                    : "Import an Elementor V4 page"}
+                    ? __( "This site already uses Elementor V4", "animation-addons-for-elementor" )
+                    : __( "Import an Elementor V4 page", "animation-addons-for-elementor" )}
                 </DialogTitle>
                 <DialogDescription className="text-sm text-label text-start">
                   {inUse
                     ? title
-                      ? `Choose how the design of “${title}” should meet what is already here.`
-                      : "Choose how this page's design should meet what is already here."
+                      ? sprintf(
+                          /* translators: %s: the page's title */
+                          __( "Choose how the design of “%s” should meet what is already here.", "animation-addons-for-elementor" ),
+                          title
+                        )
+                      : __( "Choose how this page's design should meet what is already here.", "animation-addons-for-elementor" )
                     : title
-                      ? `“${title}” is built with Elementor V4 (atomic). The page and the global classes and variables it uses will be imported.`
-                      : "This page is built with Elementor V4 (atomic). The page and the global classes and variables it uses will be imported."}
+                      ? sprintf(
+                          /* translators: %s: the page's title */
+                          __( "“%s” is built with Elementor V4 (atomic). The page and the global classes and variables it uses will be imported.", "animation-addons-for-elementor" ),
+                          title
+                        )
+                      : __( "This page is built with Elementor V4 (atomic). The page and the global classes and variables it uses will be imported.", "animation-addons-for-elementor" )}
                 </DialogDescription>
               </div>
             </div>
@@ -108,12 +117,10 @@ const V4ImportDialog = ({
                   {/* The wrapping <label> already owns the click; a nested
                       <label> would be invalid HTML and doubles the target. */}
                   <span className="text-sm font-medium leading-none">
-                    Keep the page's original design (recommended)
+                    {__( "Keep the page's original design (recommended)", "animation-addons-for-elementor" )}
                   </span>
                   <span className="text-xs text-text-secondary">
-                    Its classes and variables are added as new entries. A name
-                    already taken here is imported with a “DUP_” prefix, so
-                    both keep their styling.
+                    {__( "Its classes and variables are added as new entries. A name already taken here is imported with a “DUP_” prefix, so both keep their styling.", "animation-addons-for-elementor" )}
                   </span>
                 </span>
               </label>
@@ -128,11 +135,10 @@ const V4ImportDialog = ({
                 />
                 <span className="flex flex-col gap-1">
                   <span className="text-sm font-medium leading-none">
-                    Match my site's design
+                    {__( "Match my site's design", "animation-addons-for-elementor" )}
                   </span>
                   <span className="text-xs text-text-secondary">
-                    Where a class or variable with the same name already
-                    exists here, the page uses yours instead of its own.
+                    {__( "Where a class or variable with the same name already exists here, the page uses yours instead of its own.", "animation-addons-for-elementor" )}
                   </span>
                 </span>
               </label>
@@ -153,14 +159,10 @@ const V4ImportDialog = ({
             <span className="flex flex-col gap-1">
               <span className="flex items-center gap-1.5 text-sm font-medium leading-none">
                 <RiImageLine size={14} className="text-[#5453FD]" />
-                Copy the images into my Media Library
+                {__( "Copy the images into my Media Library", "animation-addons-for-elementor" )}
               </span>
               <span className="text-xs text-text-secondary">
-                The page's images are linked from the demo server and display
-                from there. Tick this to download them into your own library,
-                so you can edit them and the page does not depend on another
-                host. The import takes longer. Lottie animation files are
-                always copied: a browser will not load one from another site.
+                {__( "The page's images are linked from the demo server and display from there. Tick this to download them into your own library, so you can edit them and the page does not depend on another host. The import takes longer. Lottie animation files are always copied: a browser will not load one from another site.", "animation-addons-for-elementor" )}
               </span>
             </span>
           </label>
@@ -169,8 +171,7 @@ const V4ImportDialog = ({
             <span className="flex shrink-0 mt-0.5">
               <RiShieldCheckLine size={14} />
             </span>
-            Either way, your existing classes, variables and pages are not
-            changed.
+            {__( "Either way, your existing classes, variables and pages are not changed.", "animation-addons-for-elementor" )}
           </p>
         </div>
 
@@ -180,7 +181,7 @@ const V4ImportDialog = ({
             onClick={() => setOpen(false)}
             data-aae-v4-import-cancel
           >
-            Cancel
+            {__( "Cancel", "animation-addons-for-elementor" )}
           </Button>
           <Button
             data-aae-v4-import-confirm
@@ -189,7 +190,7 @@ const V4ImportDialog = ({
               onConfirm(mode);
             }}
           >
-            Continue import
+            {__( "Continue import", "animation-addons-for-elementor" )}
           </Button>
         </div>
       </DialogContent>

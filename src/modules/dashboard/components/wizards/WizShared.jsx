@@ -1,4 +1,5 @@
 import { createContext, useContext } from "react";
+import { __ } from "@wordpress/i18n";
 
 /*
  * Shared pieces of the setup wizard: its own small state (Elementor version,
@@ -35,7 +36,7 @@ export const ProTag = ({ className = "" }) => (
   <span
     className={`inline-block text-xs leading-none font-bold text-[#7A3E00] bg-[#FEE6C6] px-2.5 py-1.5 rounded-md ${className}`}
   >
-    PRO
+    {__("PRO", "animation-addons-for-elementor")}
   </span>
 );
 

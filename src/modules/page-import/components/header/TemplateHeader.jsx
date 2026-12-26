@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import { cn } from "C/lib/utils";
 import LargeLogo from "./LargeLogo";
 import { buttonVariants } from "../ui/button";
@@ -18,7 +19,7 @@ const TemplateHeader = () => {
           href={WCF_ADDONS_ADMIN.page_url ?? "#"}
           className={cn(buttonVariants(), "h-11")}
         >
-          Back to page
+          {__( "Back to page", "animation-addons-for-elementor" )}
         </a>
       </div>
     </div>

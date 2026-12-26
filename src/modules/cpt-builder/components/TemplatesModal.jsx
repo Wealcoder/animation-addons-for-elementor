@@ -1,3 +1,4 @@
+import { __, sprintf } from "@wordpress/i18n";
 import { useState } from "react";
 import {
   Dialog,
@@ -38,10 +39,9 @@ const TemplatesModal = ({ open, onOpenChange }) => {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl">
         <DialogHeader>
-          <DialogTitle>Start from a template</DialogTitle>
+          <DialogTitle>{__("Start from a template", "animation-addons-for-elementor")}</DialogTitle>
           <DialogDescription>
-            Pick a ready-made post type. You can still change anything
-            afterwards in the edit screen.
+            {__("Pick a ready-made post type. You can still change anything afterwards in the edit screen.", "animation-addons-for-elementor")}
           </DialogDescription>
         </DialogHeader>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[60vh] overflow-y-auto">
@@ -63,8 +63,11 @@ const TemplatesModal = ({ open, onOpenChange }) => {
               </div>
               {t.suggested_taxonomy ? (
                 <p className="text-xs text-muted-foreground">
-                  Suggested taxonomy: {t.suggested_taxonomy} (create it
-                  separately in the Taxonomy Builder)
+                  {sprintf(
+                    /* translators: %s: suggested taxonomy name */
+                    __("Suggested taxonomy: %s (create it separately in the Taxonomy Builder)", "animation-addons-for-elementor"),
+                    t.suggested_taxonomy
+                  )}
                 </p>
               ) : null}
               <Button
@@ -72,7 +75,7 @@ const TemplatesModal = ({ open, onOpenChange }) => {
                 onClick={() => use(t)}
                 disabled={applyingId !== null}
               >
-                {applyingId === t.id ? "Creating…" : "Use this template"}
+                {applyingId === t.id ? __("Creating…", "animation-addons-for-elementor") : __("Use this template", "animation-addons-for-elementor")}
               </Button>
             </div>
           ))}

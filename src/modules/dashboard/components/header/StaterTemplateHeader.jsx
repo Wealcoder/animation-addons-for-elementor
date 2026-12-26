@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "../ui/badge";
 import { CircleX } from "lucide-react";
 import templateMenuJson from "@/config/starterTemplateMenu.json";
+import { __ } from "@wordpress/i18n";
 
 export function StaterTemplateHeader({ metaData, setMetaData }) {
   // The starter-template menu ships with the plugin. It used to be fetched
@@ -124,12 +125,12 @@ export function StaterTemplateHeader({ metaData, setMetaData }) {
                         });
                       }}
                     >
-                      uncheck All
+                      {__("uncheck All", "animation-addons-for-elementor")}
                     </Button>
                   </div>
                   <div className="min-h-[300px] pl-5">
                     <p className="text-xs font-medium uppercase text-[#797979] pb-2 border-b border-solid border-[#1212121A] mb-3">
-                      Selected Services
+                      {__("Selected Services", "animation-addons-for-elementor")}
                     </p>
                     <div className="flex flex-wrap items-center gap-2.5">
                       {tempSelectedCategory?.map((sCat) => (
