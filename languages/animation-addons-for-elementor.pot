@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-26T08:52:11+00:00\n"
+"POT-Creation-Date: 2026-12-27T04:56:29+00:00\n"
 "Project-Id-Version: Animation Addons 4.2.20\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/animation-addons-for-elementor\n"
 "X-Domain: animation-addons-for-elementor\n"
@@ -197,7 +197,7 @@ msgid "Animated"
 msgstr ""
 
 #: class-plugin.php:455
-#: class-plugin.php:1638
+#: class-plugin.php:1642
 msgid "Insert"
 msgstr ""
 
@@ -280,8 +280,8 @@ msgid "Switch on & insert"
 msgstr ""
 
 #: class-plugin.php:485
-#: class-plugin.php:1502
-#: class-plugin.php:1630
+#: class-plugin.php:1506
+#: class-plugin.php:1634
 #: widgets/post-rating-form.php:882
 #: src/modules/cpt-builder/components/ui/dialog.jsx:41
 #: src/modules/dashboard/components/performance/PerformanceWizard.jsx:566
@@ -329,7 +329,7 @@ msgstr ""
 msgid "AAE Single"
 msgstr ""
 
-#: class-plugin.php:1519
+#: class-plugin.php:1523
 #: inc/AtomicWidgets/Widgets/PostPagination/Parts/class-aae-a-post-pagination-preview-category.php:41
 #: inc/AtomicWidgets/Widgets/PostPagination/Parts/class-aae-a-post-pagination-preview-category.php:103
 #: inc/theme-builder/theme-builder-admin.php:886
@@ -340,64 +340,64 @@ msgstr ""
 msgid "Category"
 msgstr ""
 
-#: class-plugin.php:1542
+#: class-plugin.php:1546
 msgid "All versions"
 msgstr ""
 
-#: class-plugin.php:1543
+#: class-plugin.php:1547
 #: src/modules/dashboard/pages/Extensions.jsx:136
 #: src/modules/dashboard/pages/Widgets.jsx:153
 #: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:110
 msgid "Elementor V3"
 msgstr ""
 
-#: class-plugin.php:1544
+#: class-plugin.php:1548
 #: src/modules/dashboard/pages/Extensions.jsx:128
 #: src/modules/dashboard/pages/Widgets.jsx:145
 msgid "Elementor V4 (Atomic)"
 msgstr ""
 
-#: class-plugin.php:1551
+#: class-plugin.php:1555
 msgid "Search Templates:"
 msgstr ""
 
-#: class-plugin.php:1577
+#: class-plugin.php:1581
 msgid "Go Premium"
 msgstr ""
 
-#: class-plugin.php:1582
+#: class-plugin.php:1586
 #: src/modules/dashboard/components/shared/GetProButton.jsx:129
 #: src/modules/dashboard/components/shared/LicenseDialog.jsx:155
 #: src/modules/dashboard/components/shared/ProConfirmDialog.jsx:120
 msgid "Activate License"
 msgstr ""
 
-#: class-plugin.php:1587
+#: class-plugin.php:1591
 msgid "Activate"
 msgstr ""
 
-#: class-plugin.php:1611
-#: class-plugin.php:1672
+#: class-plugin.php:1615
+#: class-plugin.php:1676
 #: inc/AnimationSettings/class-animation-settings.php:867
 #: src/modules/dashboard/layouts/MainLayout.jsx:121
 msgid "Loading"
 msgstr ""
 
-#: class-plugin.php:1623
+#: class-plugin.php:1627
 msgid "Back to Library"
 msgstr ""
 
-#: class-plugin.php:1656
+#: class-plugin.php:1660
 msgid "Open live preview in a new tab"
 msgstr ""
 
-#: class-plugin.php:1695
+#: class-plugin.php:1699
 #: widgets/notification.php:373
 #: widgets/post-comment.php:1069
 msgid "Block"
 msgstr ""
 
-#: class-plugin.php:1698
+#: class-plugin.php:1702
 #: inc/Aaeaddon_Post_Handler_Legacy_Trait.php:697
 #: inc/Aaeaddon_Post_Handler_Trait.php:670
 #: inc/AtomicWidgets/Widgets/PostContent/class-aae-a-post-content.php:368
@@ -407,42 +407,42 @@ msgstr ""
 msgid "Page"
 msgstr ""
 
-#: class-plugin.php:1731
+#: class-plugin.php:1735
 #: widgets/advance-pricing-table/advance-pricing-table.php:53
 msgid "Advanced Pricing Table"
 msgstr ""
 
-#: class-plugin.php:2026
-#: class-plugin.php:2035
+#: class-plugin.php:2030
+#: class-plugin.php:2039
 msgid "Setup Complete — Animation Addons"
 msgstr ""
 
-#: class-plugin.php:2045
+#: class-plugin.php:2049
 msgid "You do not have permission to access this page."
 msgstr ""
 
-#: class-plugin.php:2074
+#: class-plugin.php:2078
 msgid "Setup Complete"
 msgstr ""
 
-#: class-plugin.php:2075
+#: class-plugin.php:2079
 msgid "Animation Addons is already set up"
 msgstr ""
 
-#: class-plugin.php:2076
+#: class-plugin.php:2080
 msgid "Your site is ready to go. Manage widgets, extensions, templates and settings anytime from the dashboard."
 msgstr ""
 
-#: class-plugin.php:2079
+#: class-plugin.php:2083
 #: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:96
 msgid "Go to Dashboard"
 msgstr ""
 
-#: class-plugin.php:2083
+#: class-plugin.php:2087
 msgid "Browse Templates"
 msgstr ""
 
-#: class-plugin.php:2086
+#: class-plugin.php:2090
 msgid "Back to Plugins"
 msgstr ""
 
@@ -10483,6 +10483,66 @@ msgstr ""
 msgid "Current Term URL"
 msgstr ""
 
+#: inc/Elementor_Data_Slim_Tool.php:94
+msgid "Restore original Elementor data"
+msgstr ""
+
+#: inc/Elementor_Data_Slim_Tool.php:99
+msgid "Delete data backup"
+msgstr ""
+
+#: inc/Elementor_Data_Slim_Tool.php:113
+msgid "Removes empty settings that change nothing, so the page saves with a smaller request. A backup is kept."
+msgstr ""
+
+#. translators: %s: stored data size, e.g. "812 KB".
+#: inc/Elementor_Data_Slim_Tool.php:115
+#, php-format
+msgid "Reduce Elementor data (%s)"
+msgstr ""
+
+#: inc/Elementor_Data_Slim_Tool.php:127
+msgid "Sorry, you are not allowed to edit this item."
+msgstr ""
+
+#: inc/Elementor_Data_Slim_Tool.php:139
+msgid "The backup of the original Elementor data was deleted."
+msgstr ""
+
+#: inc/Elementor_Data_Slim_Tool.php:142
+msgid "Unknown action."
+msgstr ""
+
+#: inc/Elementor_Data_Slim_Tool.php:160
+msgid "This page was already reduced. Restore or delete the backup first."
+msgstr ""
+
+#: inc/Elementor_Data_Slim_Tool.php:166
+msgid "This page has no Elementor data that can be read."
+msgstr ""
+
+#: inc/Elementor_Data_Slim_Tool.php:171
+msgid "Nothing to reduce: this page has no empty settings that can be removed safely."
+msgstr ""
+
+#: inc/Elementor_Data_Slim_Tool.php:176
+msgid "The backup could not be saved, so nothing was changed."
+msgstr ""
+
+#. translators: 1: size before, 2: size after.
+#: inc/Elementor_Data_Slim_Tool.php:185
+#, php-format
+msgid "Elementor data reduced from %1$s to %2$s. The page renders the same; the original is kept as a backup (Restore from the same row)."
+msgstr ""
+
+#: inc/Elementor_Data_Slim_Tool.php:198
+msgid "No usable backup was found for this page."
+msgstr ""
+
+#: inc/Elementor_Data_Slim_Tool.php:203
+msgid "The original Elementor data was restored."
+msgstr ""
+
 #: inc/Forms/Actions/Admin_Email.php:45
 msgid "New form submission — {{site.title}}"
 msgstr ""
@@ -11763,7 +11823,7 @@ msgid "Template id missing"
 msgstr ""
 
 #: inc/layout-import-api.php:160
-#: inc/library-source.php:118
+#: inc/library-source.php:158
 msgid "Template does not have any content"
 msgstr ""
 
