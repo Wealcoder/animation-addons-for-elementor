@@ -1340,6 +1340,10 @@ class Plugin
 			// JSON files that translate.wordpress.org and Loco Translate write.
 			require_once AAEADDON_PATH . 'inc/admin/class-script-translations.php';
 			\Wealcoder\AnimationAddons\Admin\Aaeaddon_Script_Translations::init();
+
+			// "Reduce Elementor data" row action for pages saved heavy (413 on
+			// hosts with a 1 MB request limit). Offered only on big pages.
+			\Wealcoder\AnimationAddons\Elementor_Data_Slim_Tool::init();
 		}
 
 		// Only load theme builder when needed. added this condition at v-2.6.0

@@ -75,6 +75,9 @@ final class Nonce {
 	/** The category media picker (`AAECategoryMedia.nonce`). */
 	const CATEGORY_MEDIA = 'aaeaddon_category_media';
 
+	/** The "Reduce Elementor data" / restore row actions on the posts lists (Elementor_Data_Slim_Tool). */
+	const ELEMENTOR_DATA = 'aaeaddon_elementor_data';
+
 	/** The v3 Loop Builder editor controls, its templates and its front-end pagination. */
 	const LOOP_BUILDER = 'aaeaddon_loop_builder';
 

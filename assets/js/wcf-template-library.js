@@ -1148,14 +1148,29 @@
       display: true,
       template_id: id,
     };
-    if (jurl || tpl) {
-      const file = tpl || (await fetchJson(jurl));
-      if (!file || !file.content) {
-        throw new Error(text("failed", "The block could not be inserted."));
+    let result = null;
+    // A library card: let the server fetch the file itself. Posting the file
+    // back made the request as big as the template (850 KB measured), which a
+    // hosting firewall with a 1 MB limit can refuse on its own. If the server
+    // cannot fetch it (outbound requests blocked, a local block library), post
+    // the file as before.
+    if (jurl) {
+      try {
+        result = await editorAjax("get_wcf_template_data", Object.assign({}, data, { json_url: jurl }));
+      } catch (_) {
+        result = null;
       }
-      data.json_data = file;
     }
-    const result = await editorAjax("get_wcf_template_data", data);
+    if (!result || !result.content) {
+      if (jurl || tpl) {
+        const file = tpl || (await fetchJson(jurl));
+        if (!file || !file.content) {
+          throw new Error(text("failed", "The block could not be inserted."));
+        }
+        data.json_data = file;
+      }
+      result = await editorAjax("get_wcf_template_data", data);
+    }
     runImport(result.content, at, result.page_settings);
   };
 
