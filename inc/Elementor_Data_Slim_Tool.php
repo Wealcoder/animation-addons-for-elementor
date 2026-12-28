@@ -132,6 +132,10 @@ final class Elementor_Data_Slim_Tool {
 				$message = self::slim( $post_id );
 				break;
 			case 'restore':
+				$confirmed = isset( $_GET['confirm'] ) && '1' === sanitize_key( wp_unslash( $_GET['confirm'] ) );
+				if ( ! $confirmed && self::edited_since( $post_id ) ) {
+					self::ask_restore( $post_id );
+				}
 				$message = self::restore( $post_id );
 				break;
 			case 'keep':
@@ -144,7 +148,8 @@ final class Elementor_Data_Slim_Tool {
 
 		set_transient( self::NOTICE_KEY . get_current_user_id(), $message, 5 * MINUTE_IN_SECONDS );
 
-		$back = wp_get_referer();
+		// After the question page the referer is that page, not the list.
+		$back = isset( $_GET['confirm'] ) ? false : wp_get_referer();
 		if ( ! $back ) {
 			$back = admin_url( 'edit.php?post_type=' . get_post_type( $post_id ) );
 		}
@@ -186,6 +191,38 @@ final class Elementor_Data_Slim_Tool {
 				size_format( strlen( $raw ) ),
 				size_format( strlen( $slim ) )
 			),
+		);
+	}
+
+	/**
+	 * Whether the page was saved again after it was reduced. Reducing the backup
+	 * once more gives what was stored then; anything else means newer changes
+	 * (or a changed widget set, where asking once too often does no harm).
+	 */
+	private static function edited_since( $post_id ) {
+		$backup = get_post_meta( $post_id, self::BACKUP_KEY, true );
+		$data   = is_string( $backup ) ? json_decode( $backup, true ) : null;
+		if ( ! is_array( $data ) || ! did_action( 'elementor/loaded' ) ) {
+			return false; // restore() reports the unusable backup.
+		}
+		$now = json_decode( (string) get_post_meta( $post_id, '_elementor_data', true ), true );
+		return wp_json_encode( ( new Elementor_Data_Slim() )->elements( $data ) ) !== wp_json_encode( $now );
+	}
+
+	/** Restoring replaces the whole page, so newer changes are lost: ask first. Ends the request. */
+	private static function ask_restore( $post_id ) {
+		wp_die(
+			sprintf(
+				'<h1>%1$s</h1><p>%2$s</p><p><a class="button" href="%3$s">%4$s</a> <a class="button" href="%5$s">%6$s</a></p>',
+				esc_html__( 'Restore the original Elementor data?', 'animation-addons-for-elementor' ),
+				esc_html__( 'This page was changed after its data was reduced. Restoring brings back the older version, and the changes made since then are lost.', 'animation-addons-for-elementor' ),
+				esc_url( admin_url( 'edit.php?post_type=' . get_post_type( $post_id ) ) ),
+				esc_html__( 'Cancel', 'animation-addons-for-elementor' ),
+				esc_url( add_query_arg( 'confirm', '1', self::url( $post_id, 'restore' ) ) ),
+				esc_html__( 'Restore and lose the changes', 'animation-addons-for-elementor' )
+			),
+			esc_html__( 'Restore the original Elementor data?', 'animation-addons-for-elementor' ),
+			array( 'response' => 200 )
 		);
 	}
 
