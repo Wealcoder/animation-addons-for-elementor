@@ -1,6 +1,6 @@
 {
   "name": "animation-addons",
-  "version": "4.2.20",
+  "version": "4.2.21",
   "description": "Elementor Addons",
   "main": "echo \"Nothing much here.\" && exit 1",
   "dependencies": {

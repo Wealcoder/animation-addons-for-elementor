@@ -5,7 +5,7 @@ Tags: elementor addons, elementor widgets, animation, elementor templates, eleme
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.2.20
+Stable tag: 4.2.21
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
  
@@ -217,7 +217,7 @@ Vendored libraries:
 
 == Changelog ==
 
-= 4.2.21 – Unreleased =
+= 4.2.21 =
 * Added: Pages list: "Reduce Elementor data" on large Elementor pages. It removes empty settings that change nothing, so the page looks the same and saves with a much smaller request. The original is kept as a backup, with "Restore original Elementor data" in the same row.
 * Fixed: Saving a page built from template library sections could fail with "413 Request Entity Too Large" on hosts that limit the request size (for example XServer's firewall). Inserted V3 sections no longer carry thousands of empty settings: a 7-section page went from 2.2 MB to 527 KB.
 * Fixed: Inserting a V3 section from the template library no longer sends the whole template file from the browser to your site; the site downloads it itself. If that is not possible, the old way is used.
