@@ -1,3 +1,4 @@
+import { __, sprintf } from "@wordpress/i18n";
 /**
  * REST client for Pro's `aae-pro/v1/platform/ai/*` routes (cookie +
  * X-WP-Nonce) - the exact same routes Pro's own "AI & Connections" screen
@@ -29,7 +30,14 @@ async function request(path, { method = "GET", body } = {}) {
     data = null;
   }
   if (!res.ok) {
-    const err = new Error((data && data.message) || `Request failed (${res.status})`);
+    const err = new Error(
+      (data && data.message) ||
+        sprintf(
+          /* translators: %d: HTTP status code. */
+          __("Request failed (%d)", "animation-addons-for-elementor"),
+          res.status
+        )
+    );
     err.status = res.status;
     err.code = data && data.code;
     throw err;

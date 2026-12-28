@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import React, { useState } from "react";
 import InputLabelDesc from "../common/InputLabelDesc";
 import { CTALabelConfig } from "S/config/CTALabelConfig";
@@ -58,7 +59,7 @@ const AdvanceLabelsTaxonomy = ({ taxonomyData, setTaxonomyData }) => {
             }));
           }}
         >
-          Clear
+          {__("Clear", "animation-addons-for-elementor")}
         </Button>
       </div>
       <div className="flex flex-col gap-5 py-8">

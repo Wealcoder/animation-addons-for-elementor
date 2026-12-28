@@ -1,4 +1,5 @@
 import { BTN, ExternalIcon, STAGE_BG, adminUrl, useWizard } from "@/components/wizards/WizShared";
+import { __ } from "@wordpress/i18n";
 
 const CommunityCard = ({ icon, iconBg, title, sub, text, cta, href, primary }) => (
   <section className="w-[440px] max-w-full box-border flex flex-col gap-3 px-6 py-[22px] bg-white border border-solid border-[#E4E4E9] rounded-2xl shadow-[0_12px_32px_rgba(23,23,28,0.06)]">
@@ -50,10 +51,10 @@ const WizFinish = () => {
 
       <div className="flex flex-col items-center gap-2 text-center">
         <h1 className="overflow-visible m-0 p-0 text-[38px] leading-[1.15] font-bold tracking-[-0.02em] text-[#020202]">
-          You're all set!
+          {__("You're all set!", "animation-addons-for-elementor")}
         </h1>
         <p className="m-0 text-base leading-relaxed text-[#4A4A55]">
-          Your setup is complete. Before you start building, come say hello in our community.
+          {__("Your setup is complete. Before you start building, come say hello in our community.", "animation-addons-for-elementor")}
         </p>
       </div>
 
@@ -65,10 +66,10 @@ const WizFinish = () => {
               <path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H7v4h2v9h4v-9h3l1-4h-4V9c0-.6.4-1 1-1z" />
             </svg>
           }
-          title="Animation Addons Facebook Group"
-          sub="Community"
-          text="Ask questions, share your animated pages and hear about new widgets and templates first."
-          cta="Join the Facebook Group"
+          title={__("Animation Addons Facebook Group", "animation-addons-for-elementor")}
+          sub={__("Community", "animation-addons-for-elementor")}
+          text={__("Ask questions, share your animated pages and hear about new widgets and templates first.", "animation-addons-for-elementor")}
+          cta={__("Join the Facebook Group", "animation-addons-for-elementor")}
           href="https://www.facebook.com/groups/animationaddons"
           primary
         />
@@ -79,20 +80,20 @@ const WizFinish = () => {
               <path d="M9 7.5v9l8-4.5-8-4.5z" />
             </svg>
           }
-          title="Animation Addons on YouTube"
+          title={__("Animation Addons on YouTube", "animation-addons-for-elementor")}
           sub="@AnimationAddons"
-          text="Watch tutorials on GSAP animations, templates and the Elementor MCP."
-          cta="Subscribe on YouTube"
+          text={__("Watch tutorials on GSAP animations, templates and the Elementor MCP.", "animation-addons-for-elementor")}
+          cta={__("Subscribe on YouTube", "animation-addons-for-elementor")}
           href="https://www.youtube.com/@AnimationAddons"
         />
       </div>
 
       <div className="flex gap-3">
         <a href={adminUrl("post-new.php?post_type=page")} className={`${BTN.soft} h-[46px] px-[22px] text-[15px]`}>
-          Create a new page
+          {__("Create a new page", "animation-addons-for-elementor")}
         </a>
         <a href={dashboardUrl} className={`${BTN.primary} h-[46px] px-6 text-[15px]`}>
-          Go to Dashboard
+          {__("Go to Dashboard", "animation-addons-for-elementor")}
         </a>
       </div>
     </div>

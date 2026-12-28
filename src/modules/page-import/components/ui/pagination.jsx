@@ -1,4 +1,5 @@
 import * as React from "react";
+import { __ } from "@wordpress/i18n";
 import { DotsHorizontalIcon } from "@radix-ui/react-icons";
 
 import { cn } from "C/lib/utils";
@@ -8,7 +9,7 @@ import { RiArrowLeftSLine, RiArrowRightSLine } from "react-icons/ri";
 const Pagination = ({ className, ...props }) => (
   <nav
     role="navigation"
-    aria-label="pagination"
+    aria-label={__( "pagination", "animation-addons-for-elementor" )}
     className={cn("mx-auto flex w-full justify-center", className)}
     {...props}
   />
@@ -46,7 +47,7 @@ PaginationLink.displayName = "PaginationLink";
 
 const PaginationPrevious = ({ className, ...props }) => (
   <PaginationLink
-    aria-label="Go to previous page"
+    aria-label={__( "Go to previous page", "animation-addons-for-elementor" )}
     size="default"
     className={cn("gap-1 pl-2.5", className)}
     {...props}
@@ -58,7 +59,7 @@ PaginationPrevious.displayName = "PaginationPrevious";
 
 const PaginationNext = ({ className, ...props }) => (
   <PaginationLink
-    aria-label="Go to next page"
+    aria-label={__( "Go to next page", "animation-addons-for-elementor" )}
     size="default"
     className={cn("gap-1 pr-2.5", className)}
     {...props}
@@ -75,7 +76,7 @@ const PaginationEllipsis = ({ className, ...props }) => (
     {...props}
   >
     <DotsHorizontalIcon className="h-4 w-4" />
-    <span className="sr-only">More pages</span>
+    <span className="sr-only">{__( "More pages", "animation-addons-for-elementor" )}</span>
   </span>
 );
 PaginationEllipsis.displayName = "PaginationEllipsis";

@@ -46,7 +46,11 @@
         /* ----------------------------------------
          * SPLIT TEXT
          * ---------------------------------------- */
-        const splitText = new SplitText(el, { type: 'words,chars' });
+        // Persian / Arabic / Urdu letters stay joined when Animation Addons Pro
+        // ships its RTL split helper; any other text gets a plain SplitText.
+        const splitText = window.AAEADDON_SPLIT_TEXT
+            ? window.AAEADDON_SPLIT_TEXT(el, { type: 'words,chars' })
+            : new SplitText(el, { type: 'words,chars' });
         el._splitText = splitText;
         const chars = splitText.chars;
 

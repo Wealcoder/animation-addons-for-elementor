@@ -33,13 +33,13 @@ import { toast } from "sonner";
  * for it would create a second, weaker place to configure the same feature.
  */
 const SECTIONS = [
-  { id: "smooth-scroll", schemaKey: "smooth_scroll", label: "Smooth Scroll" },
-  { id: "preloader", schemaKey: "preloader", label: "Preloader" },
-  { id: "cursor", schemaKey: "cursor", label: "Cursor" },
-  { id: "scroll-to-top", schemaKey: "scroll_to_top", label: "Scroll to Top" },
-  { id: "scroll-indicator", schemaKey: "scroll_indicator", label: "Scroll Indicator" },
-  { id: "popup", schemaKey: null, label: "Popup" },
-  { id: "performance", schemaKey: null, label: "Performance" },
+  { id: "smooth-scroll", schemaKey: "smooth_scroll", label: __("Smooth Scroll", "animation-addons-for-elementor") },
+  { id: "preloader", schemaKey: "preloader", label: __("Preloader", "animation-addons-for-elementor") },
+  { id: "cursor", schemaKey: "cursor", label: __("Cursor", "animation-addons-for-elementor") },
+  { id: "scroll-to-top", schemaKey: "scroll_to_top", label: __("Scroll to Top", "animation-addons-for-elementor") },
+  { id: "scroll-indicator", schemaKey: "scroll_indicator", label: __("Scroll Indicator", "animation-addons-for-elementor") },
+  { id: "popup", schemaKey: null, label: __("Popup", "animation-addons-for-elementor") },
+  { id: "performance", schemaKey: null, label: __("Performance", "animation-addons-for-elementor") },
   /*
    * The GSAP Library screen, moved in from the Integrations page (its old
    * `?tab=integrations` URL stays routable for bookmarks, same as
@@ -47,7 +47,7 @@ const SECTIONS = [
    * filter, so with Pro absent there is nothing to set and the tab is
    * filtered out below.
    */
-  { id: "library", schemaKey: null, label: "Library" },
+  { id: "library", schemaKey: null, label: __("Library", "animation-addons-for-elementor") },
 ];
 
 const HAS_LIBRARY = !!(
@@ -180,7 +180,7 @@ const AnimationSettings = () => {
                   : "bg-transparent text-[var(--600,#525866)] hover:bg-[#F5F7FA] hover:text-[var(--900,#181B25)]"
               }`}
             >
-              {__(item.label, "animation-addons-for-elementor")}
+              {item.label}
             </button>
           ))}
         </nav>

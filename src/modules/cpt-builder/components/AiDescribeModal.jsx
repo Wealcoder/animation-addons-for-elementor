@@ -1,3 +1,4 @@
+import { __, sprintf } from "@wordpress/i18n";
 import { useCallback, useEffect, useState } from "react";
 import {
   Dialog,
@@ -94,14 +95,14 @@ const AiDescribeModal = ({ open, onOpenChange }) => {
       if (!r?.success) {
         setError(
           (typeof r?.data === "string" ? r.data : r?.data?.message) ||
-            "The AI did not answer."
+            __("The AI did not answer.", "animation-addons-for-elementor")
         );
         return;
       }
       setProposal(r.data);
       setKeyTaken(!!r.data.post_type_exists);
     } catch (e) {
-      setError("Something went wrong talking to the AI.");
+      setError(__("Something went wrong talking to the AI.", "animation-addons-for-elementor"));
     } finally {
       setBusy(false);
     }
@@ -140,7 +141,7 @@ const AiDescribeModal = ({ open, onOpenChange }) => {
       });
       onOpenChange(false);
     } catch (e) {
-      setError("Could not create the post type.");
+      setError(__("Could not create the post type.", "animation-addons-for-elementor"));
       setApplying(false);
     }
   };
@@ -149,26 +150,27 @@ const AiDescribeModal = ({ open, onOpenChange }) => {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-xl">
         <DialogHeader>
-          <DialogTitle>Describe it to AI</DialogTitle>
+          <DialogTitle>{__("Describe it to AI", "animation-addons-for-elementor")}</DialogTitle>
           <DialogDescription>
-            Describe the content, and a post type will be proposed. Nothing is
-            created until you press "Use this".
+            {__(
+              'Describe the content, and a post type will be proposed. Nothing is created until you press "Use this".',
+              "animation-addons-for-elementor"
+            )}
           </DialogDescription>
         </DialogHeader>
 
         {!ai.available ? (
           <p className="text-sm">
-            This needs Animation Addons Pro, active, with an AI provider
-            configured.
+            {__("This needs Animation Addons Pro, active, with an AI provider configured.", "animation-addons-for-elementor")}
           </p>
         ) : !ai.configured ? (
           <p className="text-sm">
-            Add an API key first.
+            {__("Add an API key first.", "animation-addons-for-elementor")}
             {ai.settings ? (
               <>
                 {" "}
                 <a className="text-brand underline" href={ai.settings}>
-                  Open AI &amp; Connections
+                  {__("Open AI & Connections", "animation-addons-for-elementor")}
                 </a>
               </>
             ) : null}
@@ -177,7 +179,7 @@ const AiDescribeModal = ({ open, onOpenChange }) => {
           <div className="flex flex-col gap-3">
             <Textarea
               rows={3}
-              placeholder="e.g. A portfolio of client case studies with a project date and an industry category."
+              placeholder={__("e.g. A portfolio of client case studies with a project date and an industry category.", "animation-addons-for-elementor")}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
             />
@@ -185,7 +187,7 @@ const AiDescribeModal = ({ open, onOpenChange }) => {
               onClick={generate}
               disabled={busy || description.trim().length < 8}
             >
-              {busy ? "Thinking…" : "Generate"}
+              {busy ? __("Thinking…", "animation-addons-for-elementor") : __("Generate", "animation-addons-for-elementor")}
             </Button>
             {error ? <p className="text-xs text-brand">{error}</p> : null}
 
@@ -193,7 +195,7 @@ const AiDescribeModal = ({ open, onOpenChange }) => {
               <div className="border rounded-lg p-4 flex flex-col gap-3 max-h-[50vh] overflow-y-auto">
                 <div className="grid grid-cols-2 gap-3">
                   <div className="grid gap-1">
-                    <Label>Plural label</Label>
+                    <Label>{__("Plural label", "animation-addons-for-elementor")}</Label>
                     <Input
                       value={proposal.plural_label || ""}
                       onChange={(e) =>
@@ -202,7 +204,7 @@ const AiDescribeModal = ({ open, onOpenChange }) => {
                     />
                   </div>
                   <div className="grid gap-1">
-                    <Label>Singular label</Label>
+                    <Label>{__("Singular label", "animation-addons-for-elementor")}</Label>
                     <Input
                       value={proposal.singular_name || ""}
                       onChange={(e) =>
@@ -212,7 +214,7 @@ const AiDescribeModal = ({ open, onOpenChange }) => {
                   </div>
                 </div>
                 <div className="grid gap-1">
-                  <Label>Post type key</Label>
+                  <Label>{__("Post type key", "animation-addons-for-elementor")}</Label>
                   <Input
                     value={proposal.post_type_key || ""}
                     onChange={(e) => {
@@ -223,13 +225,12 @@ const AiDescribeModal = ({ open, onOpenChange }) => {
                   />
                   {keyTaken ? (
                     <small className="text-brand">
-                      That post type key already exists - change it before
-                      continuing.
+                      {__("That post type key already exists - change it before continuing.", "animation-addons-for-elementor")}
                     </small>
                   ) : null}
                 </div>
                 <div>
-                  <Label>Supports</Label>
+                  <Label>{__("Supports", "animation-addons-for-elementor")}</Label>
                   <div className="grid grid-cols-3 gap-y-1 gap-x-3 mt-1">
                     {SUPPORTS.map((s) => (
                       <label key={s} className="flex items-center gap-2 text-sm">
@@ -253,8 +254,11 @@ const AiDescribeModal = ({ open, onOpenChange }) => {
                 ) : null}
                 {proposal.taxonomy_suggestion ? (
                   <p className="text-xs text-muted-foreground">
-                    Suggested taxonomy: {proposal.taxonomy_suggestion} (create
-                    it separately in the Taxonomy Builder)
+                    {sprintf(
+                      /* translators: %s: suggested taxonomy name */
+                      __("Suggested taxonomy: %s (create it separately in the Taxonomy Builder)", "animation-addons-for-elementor"),
+                      proposal.taxonomy_suggestion
+                    )}
                   </p>
                 ) : null}
                 {proposal.rationale ? (
@@ -266,7 +270,7 @@ const AiDescribeModal = ({ open, onOpenChange }) => {
                   onClick={use}
                   disabled={applying || keyTaken || !proposal.post_type_key}
                 >
-                  {applying ? "Creating…" : "Use this"}
+                  {applying ? __("Creating…", "animation-addons-for-elementor") : __("Use this", "animation-addons-for-elementor")}
                 </Button>
               </div>
             ) : null}

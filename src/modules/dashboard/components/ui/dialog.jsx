@@ -3,6 +3,7 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Cross2Icon } from "@radix-ui/react-icons";
 
 import { cn } from "@/lib/utils";
+import { __ } from "@wordpress/i18n";
 
 const Dialog = DialogPrimitive.Root;
 
@@ -49,7 +50,7 @@ const DialogContent = React.forwardRef(
             <Cross2Icon
               className={cn("h-5 w-5 text-white", props.closeBtnIconCls)}
             />
-            <span className="sr-only">Close</span>
+            <span className="sr-only">{__("Close", "animation-addons-for-elementor")}</span>
           </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Content>

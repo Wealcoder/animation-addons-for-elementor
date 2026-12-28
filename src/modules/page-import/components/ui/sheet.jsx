@@ -1,4 +1,5 @@
 import * as React from "react";
+import { __ } from "@wordpress/i18n";
 import * as SheetPrimitive from "@radix-ui/react-dialog";
 import { cva } from "class-variance-authority";
 import { cn } from "C/lib/utils";
@@ -54,7 +55,7 @@ const SheetContent = React.forwardRef(
       >
         <SheetPrimitive.Close className="absolute right-4 top-5 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none disabled:pointer-events-none bg-transparent cursor-pointer">
           <X className="h-5 w-5" />
-          <span className="sr-only">Close</span>
+          <span className="sr-only">{__( "Close", "animation-addons-for-elementor" )}</span>
         </SheetPrimitive.Close>
         {children}
       </SheetPrimitive.Content>

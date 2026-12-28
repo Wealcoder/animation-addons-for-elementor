@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import { Button } from "S/components/ui/button";
 import { usePostType, useTab } from "S/hooks/app.hooks";
 
@@ -119,7 +120,7 @@ const EditPostType = () => {
           })
           .then((return_content) => {
             if (return_content?.hasExist) {
-              setPTKError("Post Type Key Already Exist");
+              setPTKError(__("Post Type Key Already Exist", "animation-addons-for-elementor"));
             } else {
               setPTKError("");
             }
@@ -173,7 +174,7 @@ const EditPostType = () => {
             <h2 className="text-[18px] font-medium ">{postTypeTitle}</h2>
           </div>
           <div>
-            <Button onClick={() => updatePostType()}>Save Post Type</Button>
+            <Button onClick={() => updatePostType()}>{__("Save Post Type", "animation-addons-for-elementor")}</Button>
           </div>
         </div>
       </div>
@@ -185,13 +186,13 @@ const EditPostType = () => {
                 onClick={() => changeRoute("post-types")}
                 className="text-text-2"
               >
-                Post Types
+                {__("Post Types", "animation-addons-for-elementor")}
               </BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
 
             <BreadcrumbItem>
-              <BreadcrumbPage>Update Post Type</BreadcrumbPage>
+              <BreadcrumbPage>{__("Update Post Type", "animation-addons-for-elementor")}</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -201,8 +202,8 @@ const EditPostType = () => {
           <div className="flex flex-col gap-5 pb-11">
             <InputLabelDesc
               uniqId={"wcf-cpt-plural-label"}
-              label={"Plural Label"}
-              placeholder={"Enter Plural Label"}
+              label={__("Plural Label", "animation-addons-for-elementor")}
+              placeholder={__("Enter Plural Label", "animation-addons-for-elementor")}
               value={postTypeTitle}
               valueChange={updatePostTypeTitle}
               changeableValueName="post_title"
@@ -210,25 +211,25 @@ const EditPostType = () => {
 
             <InputLabelDesc
               uniqId={"wcf-cpt-singular-label"}
-              label={"Singular Label"}
-              placeholder={"Enter Singular Label"}
+              label={__("Singular Label", "animation-addons-for-elementor")}
+              placeholder={__("Enter Singular Label", "animation-addons-for-elementor")}
               value={postTypeData.singular_name}
               valueChange={updatePostTypeData}
               changeableValueName="singular_name"
             />
 
             <div className="grid w-full max-w-lg items-center gap-2">
-              <Label htmlFor={"wcf-cpt-post-type-key"}>{"Post Type Key"}</Label>
+              <Label htmlFor={"wcf-cpt-post-type-key"}>{__("Post Type Key", "animation-addons-for-elementor")}</Label>
               <Input
                 id={"wcf-cpt-post-type-key"}
-                placeholder={"Enter Post Type Key"}
+                placeholder={__("Enter Post Type Key", "animation-addons-for-elementor")}
                 value={postTypeData.post_type_key}
                 disabled={disablePTK}
                 onChange={(e) => {
                   const inputValue = e.target.value;
                   const sanitizedValue = inputValue.replace(/\s+/g, "");
                   if (inputValue !== sanitizedValue) {
-                    setPTKSpaceError("Spaces are not allowed.");
+                    setPTKSpaceError(__("Spaces are not allowed.", "animation-addons-for-elementor"));
                   } else {
                     setPTKSpaceError("");
                   }
@@ -242,18 +243,18 @@ const EditPostType = () => {
               )}
               <small>
                 {
-                  "Lower case letters, underscores and dashes only, Max 20 characters."
+                  __("Lower case letters, underscores and dashes only, Max 20 characters.", "animation-addons-for-elementor")
                 }
               </small>
             </div>
 
             <MultiSelectLabelDesc
               uniqId={"wcf-cpt-taxonomies-select"}
-              label={"Taxonomies"}
-              placeholder={"Select"}
+              label={__("Taxonomies", "animation-addons-for-elementor")}
+              placeholder={__("Select", "animation-addons-for-elementor")}
               showItems={taxonomyItems}
               description={
-                "Select existing taxonomies to classify items of the post type."
+                __("Select existing taxonomies to classify items of the post type.", "animation-addons-for-elementor")
               }
               selected={postTypeData.taxonomies}
               valueChange={setPostTypeData}
@@ -263,9 +264,9 @@ const EditPostType = () => {
           <div className="flex flex-col gap-5 pb-11 pt-11 border-t">
             <SwitchLabelDesc
               uniqId={"wcf-cpt-public-switch"}
-              label={"Public"}
+              label={__("Public", "animation-addons-for-elementor")}
               description={
-                "Visible on the frontend and in the admin dashboard."
+                __("Visible on the frontend and in the admin dashboard.", "animation-addons-for-elementor")
               }
               value={postTypeData.public}
               valueChange={updatePostTypeData}
@@ -273,9 +274,9 @@ const EditPostType = () => {
             />
             <SwitchLabelDesc
               uniqId={"wcf-cpt-hierarchical-switch"}
-              label={"Hierarchical"}
+              label={__("Hierarchical", "animation-addons-for-elementor")}
               description={
-                "Hierarchical post types can have descendants (like pages)."
+                __("Hierarchical post types can have descendants (like pages).", "animation-addons-for-elementor")
               }
               value={postTypeData.hierarchical}
               valueChange={updatePostTypeData}
@@ -283,9 +284,9 @@ const EditPostType = () => {
             />
             <SwitchLabelDesc
               uniqId={"wcf-cpt-advanceConfig-active-switch"}
-              label={"Active"}
+              label={__("Active", "animation-addons-for-elementor")}
               description={
-                "Active post types are enabled and registered with WordPress."
+                __("Active post types are enabled and registered with WordPress.", "animation-addons-for-elementor")
               }
               value={postTypeData.active}
               valueChange={updatePostTypeData}
@@ -295,8 +296,8 @@ const EditPostType = () => {
           <div className="flex flex-col gap-5 pb-11 pt-11 border-t">
             <SwitchLabelDesc
               uniqId={"wcf-cpt-advanceConfig-switch"}
-              label={"Advance Configuration"}
-              description={"I know what I'm doing, show me all the options."}
+              label={__("Advance Configuration", "animation-addons-for-elementor")}
+              description={__("I know what I'm doing, show me all the options.", "animation-addons-for-elementor")}
               value={postTypeData.advance}
               valueChange={updatePostTypeData}
               changeableValueName="advance"
@@ -313,17 +314,17 @@ const EditPostType = () => {
             >
               <AccordionItem value="advance_type">
                 <AccordionTrigger className="px-8">
-                  Advance Settings
+                  {__("Advance Settings", "animation-addons-for-elementor")}
                 </AccordionTrigger>
                 <AccordionContent>
                   <Tabs defaultValue="general">
                     <TabsList className="w-full justify-start py-4 px-4 border-b bg-transparent rounded-none">
-                      <TabsTrigger value="general">General</TabsTrigger>
-                      <TabsTrigger value="labels">Labels</TabsTrigger>
-                      <TabsTrigger value="visibility">Visibility</TabsTrigger>
-                      <TabsTrigger value="urls">URLs</TabsTrigger>
-                      <TabsTrigger value="permissions">Permissions</TabsTrigger>
-                      <TabsTrigger value="rest_api">REST API</TabsTrigger>
+                      <TabsTrigger value="general">{__("General", "animation-addons-for-elementor")}</TabsTrigger>
+                      <TabsTrigger value="labels">{__("Labels", "animation-addons-for-elementor")}</TabsTrigger>
+                      <TabsTrigger value="visibility">{__("Visibility", "animation-addons-for-elementor")}</TabsTrigger>
+                      <TabsTrigger value="urls">{__("URLs", "animation-addons-for-elementor")}</TabsTrigger>
+                      <TabsTrigger value="permissions">{__("Permissions", "animation-addons-for-elementor")}</TabsTrigger>
+                      <TabsTrigger value="rest_api">{__("REST API", "animation-addons-for-elementor")}</TabsTrigger>
                     </TabsList>
                     <TabsContent value="general" className="px-8">
                       <AdvanceGeneralPostType

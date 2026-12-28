@@ -249,7 +249,7 @@ const LoopGridSettings = () => {
                           {__("Prefix (optional)", "animation-addons-for-elementor")}
                         </FormLabel>
                         <FormControl>
-                          <Input placeholder="e.g. f" {...field} />
+                          <Input placeholder={__("e.g. f", "animation-addons-for-elementor")} {...field} />
                         </FormControl>
                       </FormItem>
                     )}

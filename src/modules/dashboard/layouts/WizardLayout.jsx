@@ -23,6 +23,7 @@ import WizMcp from "@/pages/wizards/steps/WizMcp";
 import WizGoPro from "@/pages/wizards/steps/WizGoPro";
 import WizMotionKit from "@/pages/wizards/steps/WizMotionKit";
 import WizFinish from "@/pages/wizards/steps/WizFinish";
+import { __ } from "@wordpress/i18n";
 
 const STEP_COMPONENTS = {
   welcome: WizWelcome,
@@ -57,7 +58,7 @@ const WizNav = ({ current, go }) => {
   const currentIndex = wizStepIndex(current);
   return (
     <nav
-      aria-label="Setup steps"
+      aria-label={__("Setup steps", "animation-addons-for-elementor")}
       className="h-[60px] shrink-0 flex items-center justify-center gap-3 border-0 border-b border-solid border-[#EDEDF0] px-6 overflow-x-auto"
     >
       {WizNavList.map((step, i) => {
@@ -200,14 +201,20 @@ const WizardLayout = () => {
         if (!res?.success) {
           setMkError(
             res?.data?.message ||
-              "MotionKit could not be installed automatically. You can install it from Plugins > Add New."
+              __(
+                "MotionKit could not be installed automatically. You can install it from Plugins > Add New.",
+                "animation-addons-for-elementor"
+              )
           );
           setBusy(false);
           return;
         }
       } catch (error) {
         setMkError(
-          "MotionKit could not be installed automatically. You can install it from Plugins > Add New."
+          __(
+            "MotionKit could not be installed automatically. You can install it from Plugins > Add New.",
+            "animation-addons-for-elementor"
+          )
         );
         setBusy(false);
         return;
@@ -249,11 +256,11 @@ const WizardLayout = () => {
   const continueLabel =
     step === "motionkit" && installMotionKit
       ? busy
-        ? "Installing MotionKit…"
-        : "Install MotionKit & Continue"
+        ? __("Installing MotionKit…", "animation-addons-for-elementor")
+        : __("Install MotionKit & Continue", "animation-addons-for-elementor")
       : busy
-        ? "Saving…"
-        : "Continue";
+        ? __("Saving…", "animation-addons-for-elementor")
+        : __("Continue", "animation-addons-for-elementor");
 
   return (
     <WizardContext.Provider value={ctx}>
@@ -275,22 +282,22 @@ const WizardLayout = () => {
               >
                 {step === "welcome" ? (
                   <a href={DASHBOARD_URL} onClick={skipSetup} className={cn(BTN.ghost, "px-1")}>
-                    Skip setup and go to dashboard
+                    {__("Skip setup and go to dashboard", "animation-addons-for-elementor")}
                   </a>
                 ) : (
                   <button type="button" className={BTN.secondary} onClick={() => go(prevPath)}>
-                    Go back
+                    {__("Go back", "animation-addons-for-elementor")}
                   </button>
                 )}
 
                 {step === "go-pro" && (
                   <button type="button" className={BTN.ghost} onClick={() => go(nextPath)}>
-                    Maybe later
+                    {__("Maybe later", "animation-addons-for-elementor")}
                   </button>
                 )}
                 {step === "motionkit" && (
                   <button type="button" className={BTN.ghost} onClick={() => { completeWizard(); go(nextPath); }}>
-                    Skip for now
+                    {__("Skip for now", "animation-addons-for-elementor")}
                   </button>
                 )}
 
@@ -306,7 +313,7 @@ const WizardLayout = () => {
             ) : (
               <div className="h-[68px] shrink-0 flex items-center justify-start px-6 border-0 border-t border-solid border-[#EDEDF0]">
                 <button type="button" className={BTN.secondary} onClick={() => go(prevPath)}>
-                  Go back
+                  {__("Go back", "animation-addons-for-elementor")}
                 </button>
               </div>
             )}

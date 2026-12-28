@@ -32,9 +32,10 @@ import { Loader2 } from "lucide-react";
 import { useActivate, useNotification } from "@/hooks/app.hooks";
 
 import { proAction } from "../../lib/proAction";
+import { __ } from "@wordpress/i18n";
 const FormSchema = z.object({
   license: z.string().min(1, {
-    message: "Please enter your license",
+    message: __("Please enter your license", "animation-addons-for-elementor"),
   }),
 });
 
@@ -88,15 +89,15 @@ const LicenseDialog = ({ open, setOpen }) => {
           if (return_content?.license === "valid") {
             // WCF_ADDONS_ADMIN.addons_config.wcf_valid = true;
             setActivated(WCF_ADDONS_ADMIN.addons_config);
-            toast.success("Activate Successful", {
+            toast.success(__("Activate Successful", "animation-addons-for-elementor"), {
               position: "top-right",
             });
 
             const sampleData = {
               type: "notice",
-              title: "License activation update",
+              title: __("License activation update", "animation-addons-for-elementor"),
               description:
-                "Your license has been successfully activated. You can now enjoy all the features of the plugin. Thank you for choosing our plugin!",
+                __("Your license has been successfully activated. You can now enjoy all the features of the plugin. Thank you for choosing our plugin!", "animation-addons-for-elementor"),
               date: utcDate,
             };
 
@@ -109,15 +110,15 @@ const LicenseDialog = ({ open, setOpen }) => {
           } else {
             // WCF_ADDONS_ADMIN.addons_config.wcf_valid = false;
             setActivated(WCF_ADDONS_ADMIN.addons_config);
-            toast.success("Deactivate Successful", {
+            toast.success(__("Deactivate Successful", "animation-addons-for-elementor"), {
               position: "top-right",
             });
 
             const sampleData = {
               type: "notice",
-              title: "License Deactivation update",
+              title: __("License Deactivation update", "animation-addons-for-elementor"),
               description:
-                "Your license has been successfully deactivated. Thank you for using our plugin!",
+                __("Your license has been successfully deactivated. Thank you for using our plugin!", "animation-addons-for-elementor"),
               date: utcDate,
             };
 
@@ -151,11 +152,13 @@ const LicenseDialog = ({ open, setOpen }) => {
       >
         <DialogHeader>
           <DialogTitle className="text-2xl font-medium">
-            Activate License
+            {__("Activate License", "animation-addons-for-elementor")}
           </DialogTitle>
           <DialogDescription className="text-base mt-[9px]">
-            Enter your license key to activate Animation Addons Pro. If you need
-            guidance please go to the instructions guideline for help.
+            {__(
+              "Enter your license key to activate Animation Addons Pro. If you need guidance please go to the instructions guideline for help.",
+              "animation-addons-for-elementor"
+            )}
           </DialogDescription>
         </DialogHeader>
         <Separator className="my-6 bg-[#EAECF0]" />
@@ -185,7 +188,7 @@ const LicenseDialog = ({ open, setOpen }) => {
                   <FormItem>
                     <div className="flex gap-1 items-center">
                       <FormLabel className="font-normal text-text">
-                        License Key
+                        {__("License Key", "animation-addons-for-elementor")}
                       </FormLabel>
                       <TooltipProvider>
                         <Tooltip>
@@ -196,8 +199,10 @@ const LicenseDialog = ({ open, setOpen }) => {
                           </TooltipTrigger>
                           <TooltipContent className="max-w-[200px]">
                             <p>
-                              Copy the license key given in your downloaded file
-                              and paste it below.
+                              {__(
+                                "Copy the license key given in your downloaded file and paste it below.",
+                                "animation-addons-for-elementor"
+                              )}
                             </p>
                           </TooltipContent>
                         </Tooltip>
@@ -205,7 +210,7 @@ const LicenseDialog = ({ open, setOpen }) => {
                     </div>
                     <FormControl className="relative">
                       <Input
-                        placeholder="Enter your license key here"
+                        placeholder={__("Enter your license key here", "animation-addons-for-elementor")}
                         value={
                           activated?.product_status?.item_id === 13
                             ? getMaskedValue(field.value || "")
@@ -234,8 +239,8 @@ const LicenseDialog = ({ open, setOpen }) => {
             <Button type="submit" variant="pro" className="w-full gap-2">
               {loading ? <Loader2 className="animate-spin" /> : ""}
               {activated?.product_status?.item_id === 13
-                ? "Deactivate your license"
-                : "Activate your license"}
+                ? __("Deactivate your license", "animation-addons-for-elementor")
+                : __("Activate your license", "animation-addons-for-elementor")}
             </Button>
           </form>
         </Form>

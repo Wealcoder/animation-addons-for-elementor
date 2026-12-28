@@ -8,6 +8,7 @@ import {
 import { buttonVariants } from "../ui/button";
 import ProDialog from "../../../../../public/images/pro-dialog.png";
 import { cn } from "@/lib/utils";
+import { __ } from "@wordpress/i18n";
 
 const ExtensionMissingDialog = ({ open, setOpen }) => {
   return (
@@ -18,10 +19,10 @@ const ExtensionMissingDialog = ({ open, setOpen }) => {
           <DialogDescription className={"hidden"}></DialogDescription>
         </DialogHeader>
         <div>
-          <img src={ProDialog} className="w-full h-[174px]" alt="pro dialog" />
+          <img src={ProDialog} className="w-full h-[174px]" alt={__("pro dialog", "animation-addons-for-elementor")} />
           <div className="p-6 pt-2">
             <h2 className="text-xl text-center font-medium">
-              Please Activate Extension Plugin
+              {__("Please Activate Extension Plugin", "animation-addons-for-elementor")}
             </h2>
 
             <a
@@ -31,7 +32,7 @@ const ExtensionMissingDialog = ({ open, setOpen }) => {
                 "w-full mt-6 no-underline"
               )}
             >
-              Activate Extension
+              {__("Activate Extension", "animation-addons-for-elementor")}
             </a>
           </div>
         </div>

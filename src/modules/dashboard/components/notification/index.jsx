@@ -12,6 +12,7 @@ import { Badge } from "../ui/badge";
 import { Separator } from "../ui/separator";
 import { ScrollArea } from "../ui/scroll-area";
 import { useNotification } from "@/hooks/app.hooks";
+import { __ } from "@wordpress/i18n";
 
 const showContent = (data) => {
   switch (data.type) {
@@ -30,7 +31,7 @@ const showContent = (data) => {
           <h3 className="text-lg font-medium">{data.title}</h3>
           <p className="mt-2 text-sm">{data.description}</p>
           <Button variant={"secondary"} className="mt-6">
-            Get Pro Version
+            {__("Get Pro Version", "animation-addons-for-elementor")}
           </Button>
         </div>
       );
@@ -56,7 +57,7 @@ const Notification = () => {
           <SheetDescription></SheetDescription>
         </SheetHeader>
         <div className="py-4 ps-6 pe-4 border-b border-[#0D1A331A]">
-          <h2 className="text-lg font-medium">Updates</h2>
+          <h2 className="text-lg font-medium">{__("Updates", "animation-addons-for-elementor")}</h2>
         </div>
         <ScrollArea className="h-[90vh] px-5 py-6">
           {notice && notice.length ? (
@@ -68,7 +69,9 @@ const Notification = () => {
             ))
           ) : (
             <div>
-              <p className="mt-2 text-sm">No Notification Found</p>
+              <p className="mt-2 text-sm">
+                {__("No Notification Found", "animation-addons-for-elementor")}
+              </p>
             </div>
           )}
         </ScrollArea>

@@ -17,7 +17,7 @@ import { Input } from "@/components/ui/input";
 
 // Schema
 const FormSchema = z.object({
-  api_key: z.string().min(1, "API key is required"),
+  api_key: z.string().min(1, __("API key is required", "animation-addons-for-elementor")),
 });
 
 const MailchimpSettings = () => {

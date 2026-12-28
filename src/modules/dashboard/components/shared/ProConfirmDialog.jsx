@@ -13,6 +13,7 @@ import LicenseDialog from "./LicenseDialog";
 import { useState } from "react";
 import { useActivate } from "@/hooks/app.hooks";
 import { toast } from "sonner";
+import { __ } from "@wordpress/i18n";
 
 const ProConfirmDialog = ({ open, setOpen }) => {
   const { activated } = useActivate();
@@ -59,17 +60,17 @@ const ProConfirmDialog = ({ open, setOpen }) => {
             <img
               src={ProDialog}
               className="w-full h-[174px]"
-              alt="pro dialog"
+              alt={__("pro dialog", "animation-addons-for-elementor")}
             />
             <div className="p-6 pt-2">
               <h2 className="text-xl text-center font-medium">
                 <span dir="ltr">
-                  This is part of Animation Addons Pro
+                  {__("This is part of Animation Addons Pro", "animation-addons-for-elementor")}
                 </span>
               </h2>
 
               <p className="mt-2.5 text-sm text-text-secondary text-center">
-                <span dir="ltr">It comes with the separate Pro plugin. Everything in the free plugin works without it.</span>
+                <span dir="ltr">{__("It comes with the separate Pro plugin. Everything in the free plugin works without it.", "animation-addons-for-elementor")}</span>
               </p>
 
               {activated.integrations.plugins.elements[
@@ -83,7 +84,7 @@ const ProConfirmDialog = ({ open, setOpen }) => {
                   <span className="me-2 flex">
                     <RiVipCrown2Line size={20} />
                   </span>
-                  Active Plugin
+                  {__("Active Plugin", "animation-addons-for-elementor")}
                 </Button>
               ) : activated.integrations.plugins.elements[
                   "animation-addon-for-elementorpro"
@@ -99,7 +100,7 @@ const ProConfirmDialog = ({ open, setOpen }) => {
                   <span className="me-2 flex">
                     <RiVipCrown2Line size={20} />
                   </span>
-                  Get Pro Version
+                  {__("Get Pro Version", "animation-addons-for-elementor")}
                 </a>
               ) : (
                 <Button
@@ -115,8 +116,8 @@ const ProConfirmDialog = ({ open, setOpen }) => {
                   </span>
 
                   {activated?.product_status?.item_id === 13
-                    ? "Deactivate License"
-                    : "Activate License"}
+                    ? __("Deactivate License", "animation-addons-for-elementor")
+                    : __("Activate License", "animation-addons-for-elementor")}
                 </Button>
               )}
             </div>

@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useTNavigation } from "@/hooks/app.hooks";
 import { useEffect, useState } from "react";
+import { __, _n, sprintf } from "@wordpress/i18n";
 
 const RequiredFeatures = () => {
   const { setTabKey } = useTNavigation();
@@ -126,16 +127,18 @@ const RequiredFeatures = () => {
     <div className="bg-background w-[692px] rounded-2xl p-1.5 shadow-auth-card">
       {loading ? (
         <div className="flex justify-center items-center h-[10vh]">
-          <p className="text-lg font-semibold">Loading...</p>
+          <p className="text-lg font-semibold">{__("Loading...", "animation-addons-for-elementor")}</p>
         </div>
       ) : (
         <div className="border border-border-secondary rounded-xl">
           <div className="border-b border-border-secondary p-8 pb-6">
             <div className="mb-7">
-              <h3 className="text-2xl font-medium">Required Features</h3>
+              <h3 className="text-2xl font-medium">{__("Required Features", "animation-addons-for-elementor")}</h3>
               <p className="mt-1.5 text-text-secondary">
-                Pick what the import should install. Nothing is installed,
-                activated or switched on unless you tick it.
+                {__(
+                  "Pick what the import should install. Nothing is installed, activated or switched on unless you tick it.",
+                  "animation-addons-for-elementor"
+                )}
               </p>
             </div>
             <div>
@@ -152,11 +155,14 @@ const RequiredFeatures = () => {
                     <AccordionTrigger>
                       <div className="flex justify-between items-center gap-4 w-full mr-2.5">
                         <h3 className="text-lg text-medium">
-                          Required Plugins
+                          {__("Required Plugins", "animation-addons-for-elementor")}
                         </h3>
                         <p className="text-text-secondary">
-                          {currenTemplate?.dependencies?.plugins?.length}{" "}
-                          Plugins
+                          {sprintf(
+                            /* translators: %d: number of plugins. */
+                            _n("%d Plugin", "%d Plugins", currenTemplate?.dependencies?.plugins?.length || 0, "animation-addons-for-elementor"),
+                            currenTemplate?.dependencies?.plugins?.length || 0
+                          )}
                         </p>
                       </div>
                     </AccordionTrigger>
@@ -196,7 +202,7 @@ const RequiredFeatures = () => {
                             </Badge>
                             {/* Nothing here can install a plugin on its own,
                                 so a missing one needs the Pro add-on. */}
-                            {plugin?.needs_pro && <Badge variant="pro">Pro</Badge>}
+                            {plugin?.needs_pro && <Badge variant="pro">{__("Pro", "animation-addons-for-elementor")}</Badge>}
                           </div>
                         )
                       )}
@@ -214,10 +220,14 @@ const RequiredFeatures = () => {
                     <AccordionTrigger>
                       <div className="flex justify-between items-center gap-4 w-full mr-2.5">
                         <h3 className="text-lg text-medium">
-                          Recommended Themes
+                          {__("Recommended Themes", "animation-addons-for-elementor")}
                         </h3>
                         <p className="text-text-secondary">
-                          {currenTemplate?.dependencies?.themes?.length} Themes
+                          {sprintf(
+                            /* translators: %d: number of themes. */
+                            _n("%d Theme", "%d Themes", currenTemplate?.dependencies?.themes?.length || 0, "animation-addons-for-elementor"),
+                            currenTemplate?.dependencies?.themes?.length || 0
+                          )}
                         </p>
                       </div>
                     </AccordionTrigger>
@@ -264,7 +274,7 @@ const RequiredFeatures = () => {
                           </Badge>
                           {/* Nothing here can install a theme on its own,
                               so a missing one needs the Pro add-on. */}
-                          {theme?.needs_pro && <Badge variant="pro">Pro</Badge>}
+                          {theme?.needs_pro && <Badge variant="pro">{__("Pro", "animation-addons-for-elementor")}</Badge>}
                         </div>
                       ))}
                       <p className="text-sm text-text-secondary">
@@ -272,23 +282,24 @@ const RequiredFeatures = () => {
                           (t) => t?.can_install
                         ) ? (
                           <>
-                            The template was designed against this theme. Tick
-                            it to install and switch to it as part of the
-                            import; leave it and your active theme is untouched
-                            -- you can always do it later from{" "}
+                            {__(
+                              "The template was designed against this theme. Tick it to install and switch to it as part of the import; leave it and your active theme is untouched -- you can always do it later from",
+                              "animation-addons-for-elementor"
+                            )}{" "}
                           </>
                         ) : (
                           <>
-                            The template was designed against this theme. Your
-                            active theme is not changed by the import -- install
-                            and activate it yourself from{" "}
+                            {__(
+                              "The template was designed against this theme. Your active theme is not changed by the import -- install and activate it yourself from",
+                              "animation-addons-for-elementor"
+                            )}{" "}
                           </>
                         )}
                         <a
                           className="underline"
                           href={`${WCF_ADDONS_ADMIN.adminURL || ""}themes.php`}
                         >
-                          Appearance &gt; Themes
+                          {__("Appearance > Themes", "animation-addons-for-elementor")}
                         </a>
                         .
                       </p>
@@ -309,7 +320,7 @@ const RequiredFeatures = () => {
                 htmlFor={`demo-import-attachment`}
                 className="text-base font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
               >
-                Import demo with attachments (recommended)
+                {__("Import demo with attachments (recommended)", "animation-addons-for-elementor")}
               </label>
             </div>
           </div>
@@ -318,10 +329,10 @@ const RequiredFeatures = () => {
               variant="secondary"
               onClick={() => changeRoute("stater-template")}
             >
-              Go Back
+              {__("Go Back", "animation-addons-for-elementor")}
             </Button>
             <Button onClick={() => changeRoute("demo-importing")}>
-              Continue to next
+              {__("Continue to next", "animation-addons-for-elementor")}
             </Button>
           </div>
         </div>

@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import { Search, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import { __ } from "@wordpress/i18n";
 
 const TemplateSearch = ({ metaData, setMetaData, setOpenSearch }) => {
   const [query, setQuery] = useState(metaData?.searchKey);
@@ -168,7 +169,7 @@ const TemplateSearch = ({ metaData, setMetaData, setOpenSearch }) => {
           <button
             onClick={handleClear}
             className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-[#202020] hover:text-[#F6502C] transition-colors bg-white"
-            aria-label="Clear search"
+            aria-label={__("Clear search", "animation-addons-for-elementor")}
           >
             <X className="h-4 w-4" />
           </button>
@@ -179,7 +180,7 @@ const TemplateSearch = ({ metaData, setMetaData, setOpenSearch }) => {
         <Input
           ref={inputRef}
           type="text"
-          placeholder="Search Templates...."
+          placeholder={__("Search Templates....", "animation-addons-for-elementor")}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={handleKeyDown}

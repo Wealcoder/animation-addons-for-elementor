@@ -401,6 +401,7 @@ class CustomCpt_Cpt_Admin {
                 AAEADDON_VERSION,
                 true
             );
+            wp_set_script_translations( 'wcf-addon-pro-cpt-builder', 'animation-addons-for-elementor', AAEADDON_PATH . 'languages' );
 
             wp_localize_script( 'wcf-addon-pro-cpt-builder', 'WCF_ADDONS_ADMIN', [
                 'ajaxurl'   => admin_url( 'admin-ajax.php' ),

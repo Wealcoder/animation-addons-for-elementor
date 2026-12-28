@@ -105,10 +105,50 @@ class Library_Source extends Source_Base {
 		return $this->replace_elements_ids( $content );
 	}
 
-	public function get_data( array $args, $context = 'display' ) {	
+	/**
+	 * The template file at `$url`, fetched by the server so the browser does not
+	 * have to post the whole file back (an 850 KB request on its own, close to
+	 * a hosting firewall's 1 MB limit). Only a `.json` file under the block
+	 * library's own uploads folder is accepted; anything else returns ''.
+	 *
+	 * @param string $url The card's json_url plus `.json`, as the modal has it.
+	 * @return string Raw body, or '' when the URL is refused or the fetch failed.
+	 */
+	public function request_json_url( $url ) {
+		if ( ! Remote_Consent::given( Remote_Consent::TEMPLATES ) ) {
+			throw new \Exception( esc_html( Remote_Consent::refused_message() ) );
+		}
+
+		$url   = is_string( $url ) ? trim( $url ) : '';
+		$parts = $url ? wp_parse_url( $url ) : false;
+		$host  = wp_parse_url( Plugin::block_library_host(), PHP_URL_HOST );
+		$path  = is_array( $parts ) && isset( $parts['path'] ) ? (string) $parts['path'] : '';
+
+		if ( ! is_array( $parts ) || empty( $parts['host'] ) || ! $host
+			|| strtolower( $parts['host'] ) !== strtolower( (string) $host )
+			|| ! in_array( strtolower( $parts['scheme'] ?? '' ), [ 'http', 'https' ], true )
+			|| isset( $parts['query'] ) || isset( $parts['user'] ) || isset( $parts['port'] )
+			|| 0 !== strpos( $path, '/wp-content/uploads/' )
+			|| '.json' !== strtolower( substr( $path, -5 ) )
+			|| false !== strpos( $path, '..' ) ) {
+			return '';
+		}
+
+		$response = wp_safe_remote_get( $url, [ 'timeout' => 15 ] );
+		if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
+			return '';
+		}
+
+		return (string) wp_remote_retrieve_body( $response );
+	}
+
+	public function get_data( array $args, $context = 'display' ) {
 	
 		if(isset($args['json_data'])){
 			$data = $args['json_data'];
+		}elseif(!empty($args['json_url'])){
+			// The modal sends the file's URL instead of the file (see request_json_url()).
+			$data = Remote_Html::clean( json_decode( (string) $this->request_json_url( $args['json_url'] ), true ) );
 		}else{
 			$data = $this->request_template_data( $args['template_id'] );
 			$data = Remote_Html::clean( json_decode( (string) $data, true ) );
@@ -119,6 +159,17 @@ class Library_Source extends Source_Base {
 		}
 		add_filter('import_allow_fetch_attachments', '__return_false', 99);
 		$data['content'] = $this->replace_elements_ids( $data['content'] );
+
+		/**
+		 * Filters whether a V3 template is slimmed (empty settings dropped) on
+		 * insert. See Elementor_Data_Slim for what is dropped and why.
+		 *
+		 * @param bool $slim Default true.
+		 */
+		if ( apply_filters( 'aaeaddon/templates/slim_import', true ) && is_array( $data['content'] ) ) {
+			$data['content'] = ( new Elementor_Data_Slim() )->elements( $data['content'] );
+		}
+
 		$data['content'] = $this->process_export_import_content( $data['content'], 'on_import' );
 
 		$post_id  = $args['editor_post_id'];

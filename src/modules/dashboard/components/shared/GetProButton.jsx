@@ -5,6 +5,7 @@ import { RiKey2Line, RiVipCrown2Line } from "react-icons/ri";
 import { cn } from "@/lib/utils";
 import { useEffect, useState } from "react";
 import LicenseDialog from "./LicenseDialog";
+import { __ } from "@wordpress/i18n";
 
 /**
  * @param {string}  btnClassName Merged onto the button (twMerge, so it can
@@ -77,7 +78,7 @@ const GetProButton = ({ btnClassName, showLicense, upsellOnly = false }) => {
       <span className="me-2 flex">
         <RiVipCrown2Line size={20} />
       </span>
-      Get Pro Version
+      {__("Get Pro Version", "animation-addons-for-elementor")}
     </a>
   );
 
@@ -107,7 +108,7 @@ const GetProButton = ({ btnClassName, showLicense, upsellOnly = false }) => {
             <span className="me-2 flex">
               <RiVipCrown2Line size={20} />
             </span>
-            Active Plugin
+            {__("Active Plugin", "animation-addons-for-elementor")}
           </Button>
         ) : proAction === "Download" ? (
           getProLink
@@ -124,8 +125,8 @@ const GetProButton = ({ btnClassName, showLicense, upsellOnly = false }) => {
             </span>
 
             {activated?.product_status?.item_id === 13
-              ? "Deactivate License"
-              : "Activate License"}
+              ? __("Deactivate License", "animation-addons-for-elementor")
+              : __("Activate License", "animation-addons-for-elementor")}
           </Button>
         ))}
       <LicenseDialog open={openLicense} setOpen={setOpenLicense} />

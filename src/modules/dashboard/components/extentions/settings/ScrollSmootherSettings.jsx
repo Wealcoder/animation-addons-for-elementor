@@ -59,7 +59,7 @@ const deviceSchema = z.object({
 
   smotherLevel: z.coerce
     .number({
-      invalid_type_error: "Smooth must be a number",
+      invalid_type_error: __("Smooth must be a number", "animation-addons-for-elementor"),
     })
     .optional(),
 });

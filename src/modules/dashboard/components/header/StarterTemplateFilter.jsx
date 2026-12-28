@@ -14,6 +14,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { __ } from "@wordpress/i18n";
 
 const StarterTemplateFilter = ({ metaData, setMetaData }) => {
   const { filterData } = metaData || {};
@@ -42,11 +43,11 @@ const StarterTemplateFilter = ({ metaData, setMetaData }) => {
                         />
                       </svg>
                     </div>{" "}
-                    <span className="hidden 2xl:block">Filter</span>
+                    <span className="hidden 2xl:block">{__("Filter", "animation-addons-for-elementor")}</span>
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent className="2xl:hidden">
-                  <p>Filter Items</p>
+                  <p>{__("Filter Items", "animation-addons-for-elementor")}</p>
                 </TooltipContent>
               </Tooltip>
             </TooltipProvider>
@@ -55,7 +56,7 @@ const StarterTemplateFilter = ({ metaData, setMetaData }) => {
             <div className="grid grid-cols-5 gap-5 w-[600px] p-[30px]">
               <div>
                 <p className="text-xs font-medium uppercase text-[#797979] pb-2 border-b border-solid border-[#1212121A] mb-3">
-                  By Type
+                  {__("By Type", "animation-addons-for-elementor")}
                 </p>
                 <RadioGroup2
                   value={filterData?.type}
@@ -73,7 +74,7 @@ const StarterTemplateFilter = ({ metaData, setMetaData }) => {
                       htmlFor="type_all"
                       className="text-[15px] cursor-pointer"
                     >
-                      All
+                      {__("All", "animation-addons-for-elementor")}
                     </Label>
                   </div>
                   <div className="flex items-center gap-1">
@@ -82,7 +83,7 @@ const StarterTemplateFilter = ({ metaData, setMetaData }) => {
                       htmlFor="type_dark"
                       className="text-[15px] cursor-pointer"
                     >
-                      Dark
+                      {__("Dark", "animation-addons-for-elementor")}
                     </Label>
                   </div>
                   <div className="flex items-center gap-1">
@@ -91,14 +92,14 @@ const StarterTemplateFilter = ({ metaData, setMetaData }) => {
                       htmlFor="type_light"
                       className="text-[15px] cursor-pointer"
                     >
-                      Light
+                      {__("Light", "animation-addons-for-elementor")}
                     </Label>
                   </div>
                 </RadioGroup2>
               </div>
               <div>
                 <p className="text-xs font-medium uppercase text-[#797979] pb-2 border-b border-solid border-[#1212121A] mb-3">
-                  By Mode
+                  {__("By Mode", "animation-addons-for-elementor")}
                 </p>
                 <RadioGroup2
                   value={filterData?.mode}
@@ -116,7 +117,7 @@ const StarterTemplateFilter = ({ metaData, setMetaData }) => {
                       htmlFor="mode_all"
                       className="text-[15px] cursor-pointer"
                     >
-                      All
+                      {__("All", "animation-addons-for-elementor")}
                     </Label>
                   </div>
                   <div className="flex items-center gap-1">
@@ -125,7 +126,7 @@ const StarterTemplateFilter = ({ metaData, setMetaData }) => {
                       htmlFor="mode_premium"
                       className="text-[15px] cursor-pointer"
                     >
-                      Premium
+                      {__("Premium", "animation-addons-for-elementor")}
                     </Label>
                   </div>
                   <div className="flex items-center gap-1">
@@ -134,14 +135,14 @@ const StarterTemplateFilter = ({ metaData, setMetaData }) => {
                       htmlFor="mode_free"
                       className="text-[15px] cursor-pointer"
                     >
-                      Free
+                      {__("Free", "animation-addons-for-elementor")}
                     </Label>
                   </div>
                 </RadioGroup2>
               </div>
               <div>
                 <p className="text-xs font-medium uppercase text-[#797979] pb-2 border-b border-solid border-[#1212121A] mb-3">
-                  By Direction
+                  {__("By Direction", "animation-addons-for-elementor")}
                 </p>
                 <RadioGroup2
                   value={filterData?.dir}
@@ -159,7 +160,7 @@ const StarterTemplateFilter = ({ metaData, setMetaData }) => {
                       htmlFor="dir_all"
                       className="text-[15px] cursor-pointer"
                     >
-                      All
+                      {__("All", "animation-addons-for-elementor")}
                     </Label>
                   </div>
                   <div className="flex items-center gap-1">
@@ -184,7 +185,7 @@ const StarterTemplateFilter = ({ metaData, setMetaData }) => {
               </div>
               <div>
                 <p className="text-xs font-medium uppercase text-[#797979] pb-2 border-b border-solid border-[#1212121A] mb-3">
-                  By order
+                  {__("By order", "animation-addons-for-elementor")}
                 </p>
                 <RadioGroup2
                   value={filterData?.order}
@@ -202,7 +203,7 @@ const StarterTemplateFilter = ({ metaData, setMetaData }) => {
                       htmlFor="order_default"
                       className="text-[15px] cursor-pointer"
                     >
-                      Default
+                      {__("Default", "animation-addons-for-elementor")}
                     </Label>
                   </div>
                   <div className="flex items-center gap-1">
@@ -211,7 +212,7 @@ const StarterTemplateFilter = ({ metaData, setMetaData }) => {
                       htmlFor="type_popular"
                       className="text-[15px] cursor-pointer"
                     >
-                      Popular
+                      {__("Popular", "animation-addons-for-elementor")}
                     </Label>
                   </div>
                   <div className="flex items-center gap-1">
@@ -220,14 +221,14 @@ const StarterTemplateFilter = ({ metaData, setMetaData }) => {
                       htmlFor="type_new"
                       className="text-[15px] cursor-pointer"
                     >
-                      New
+                      {__("New", "animation-addons-for-elementor")}
                     </Label>
                   </div>
                 </RadioGroup2>
               </div>
               <div data-aae-builder-filter>
                 <p className="text-xs font-medium uppercase text-[#797979] pb-2 border-b border-solid border-[#1212121A] mb-3">
-                  By Version
+                  {__("By Version", "animation-addons-for-elementor")}
                 </p>
                 {/* Absent == "all": the server's `?builder=` filter is only
                     sent for v3/v4, and an older template with no
@@ -248,7 +249,7 @@ const StarterTemplateFilter = ({ metaData, setMetaData }) => {
                       htmlFor="builder_all"
                       className="text-[15px] cursor-pointer"
                     >
-                      All
+                      {__("All", "animation-addons-for-elementor")}
                     </Label>
                   </div>
                   <div className="flex items-center gap-1">

@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import {
   Dialog,
   DialogClose,
@@ -28,16 +29,16 @@ const DeleteConfirmDialog = ({ className, deleteFn, id, children }) => {
           <DialogDescription></DialogDescription>
         </DialogHeader>
         <div>
-          <p className="text-sm">Do you want to delete this</p>
+          <p className="text-sm">{__("Do you want to delete this", "animation-addons-for-elementor")}</p>
         </div>
         <DialogFooter className={"sm:justify-start"}>
           <DialogClose asChild>
             <Button variant="secondary" onClick={() => deleteFn(id)}>
-              Confirm
+              {__("Confirm", "animation-addons-for-elementor")}
             </Button>
           </DialogClose>
           <DialogClose asChild>
-            <Button>Cancel</Button>
+            <Button>{__("Cancel", "animation-addons-for-elementor")}</Button>
           </DialogClose>
         </DialogFooter>
       </DialogContent>

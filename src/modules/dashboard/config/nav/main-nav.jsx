@@ -7,22 +7,23 @@ import {
   RiShareBoxLine,
   RiSparklingLine,
 } from "react-icons/ri";
+import { __ } from "@wordpress/i18n";
 
 export const MainNavData = [
   {
-    name: "Dashboard",
+    name: __("Dashboard", "animation-addons-for-elementor"),
     path: "dashboard",
     role: ["administrator", "editor"],
     icon: <RiLayoutGridLine size={20} />,
   },
   {
-    name: "Widgets",
+    name: __("Widgets", "animation-addons-for-elementor"),
     path: "widgets",
     role: ["administrator", "editor"],
     icon: <RiCommandLine size={20} />,
   },
   {
-    name: "Extensions",
+    name: __("Extensions", "animation-addons-for-elementor"),
     path: "extensions",
     role: ["administrator", "editor"],
     icon: <RiApps2AddLine size={20} />,
@@ -49,7 +50,7 @@ export const MainNavData = [
    * reference in CLAUDE.md for a label change.
    */
   {
-    name: "Settings",
+    name: __("Settings", "animation-addons-for-elementor"),
     path: "animation-settings",
     role: ["administrator"],
     icon: <RiMagicLine size={20} />,
@@ -61,7 +62,7 @@ export const MainNavData = [
    * backup, restore and log are reachable after the move.
    */
   {
-    name: "Migration",
+    name: __("Migration", "animation-addons-for-elementor"),
     path: "migration",
     role: ["administrator"],
     icon: <RiExchangeLine size={20} />,
@@ -78,7 +79,7 @@ export const MainNavData = [
    * rewritten instead. See LEGACY_TAB_ALIASES in showFullContent.jsx.
    */
   {
-    name: "Starter Template",
+    name: __("Starter Template", "animation-addons-for-elementor"),
     path: "stater-template",
     role: ["administrator"],
     icon: <RiShareBoxLine size={20} />,
@@ -94,7 +95,7 @@ export const MainNavData = [
    * module is off)", same convention as Migration / the Library tab.
    */
   {
-    name: "AI Configuration",
+    name: __("AI Configuration", "animation-addons-for-elementor"),
     path: "ai-configuration",
     role: ["administrator"],
     icon: <RiSparklingLine size={20} />,

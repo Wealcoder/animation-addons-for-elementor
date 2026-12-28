@@ -119,8 +119,8 @@ final class Aaeaddon_Admin_Page_Importer
         }
         add_submenu_page(
             'aaeaddon_page',                 // 👈 null keeps it hidden from UI
-            'Page Import',          // Page title
-            'Page Import',          // Menu title (ignored since it's hidden)
+            esc_html__( 'Page Import', 'animation-addons-for-elementor' ), // Page title
+            esc_html__( 'Page Import', 'animation-addons-for-elementor' ), // Menu title (ignored since it's hidden)
             'manage_options',       // Capability
             'aaeaddon-page-importer',       // Slug
             [$this, 'page_html']   // Callback
@@ -267,6 +267,7 @@ final class Aaeaddon_Admin_Page_Importer
                 aaeaddon_asset_version(),
                 true
             );
+            wp_set_script_translations('aaeaddon-page-importer-admin', 'animation-addons-for-elementor', AAEADDON_PATH . 'languages');
 
             $localize_data = array(
                 'ajaxurl'      => admin_url('admin-ajax.php'),

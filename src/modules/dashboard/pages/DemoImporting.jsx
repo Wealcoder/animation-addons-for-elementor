@@ -4,6 +4,7 @@ import DemoImportingBG from "../../../../public/images/demo-importing-bg.png";
 import { useCallback, useEffect, useState } from "react";
 import { debounceFn } from "@/lib/utils";
 import { useTNavigation } from "@/hooks/app.hooks";
+import { __, sprintf } from "@wordpress/i18n";
 
 const DemoImporting = () => {
   const [currenTemplate, setCurrenTemplate] = useState(false);
@@ -150,7 +151,13 @@ const DemoImporting = () => {
             // 👇 You set both
             setProgress((prev) => Math.max(prev, totalProgress));
             setMsg(
-              `📦 Content Import: ${contentProgress}% (${importCount} of ${totalCount})\n`        
+              sprintf(
+                /* translators: 1: import progress percentage, 2: items imported so far, 3: total items. */
+                __("📦 Content Import: %1$s%% (%2$s of %3$s)", "animation-addons-for-elementor"),
+                contentProgress,
+                importCount,
+                totalCount
+              ) + "\n"        
             );
 
            
@@ -268,12 +275,14 @@ const DemoImporting = () => {
         <div className="mb-6">
           <h3 className="text-2xl font-medium">
             {!currenTemplate
-              ? "Template finding....."
-              : "Creating your website..."}{" "}
+              ? __("Template finding.....", "animation-addons-for-elementor")
+              : __("Creating your website...", "animation-addons-for-elementor")}{" "}
           </h3>
           <p className="mt-1.5 text-text-secondary">
-            Please wait, your website is being created. It will take few
-            minute. Do not reload.
+            {__(
+              "Please wait, your website is being created. It will take few minute. Do not reload.",
+              "animation-addons-for-elementor"
+            )}
           </p>
 
           <p className="total-State mt-1.5 text-text-secondary">{totalReport}</p>
@@ -282,7 +291,7 @@ const DemoImporting = () => {
           <img
             src={DemoImportingBG}
             className="w-[616px] h-[258px]"
-            alt="demo importing"
+            alt={__("demo importing", "animation-addons-for-elementor")}
           />
         </div>
         <div>
@@ -298,7 +307,7 @@ const DemoImporting = () => {
           <div className="flex items-center gap-1.5 mt-3">
             <LoadingSpinner className={"text-[#07B22B]"} />{" "}
             <p className="text-sm">
-              <span>{progress}%</span> Completed
+              <span>{progress}%</span> {__("Completed", "animation-addons-for-elementor")}
             </p>
           </div>
         </div>

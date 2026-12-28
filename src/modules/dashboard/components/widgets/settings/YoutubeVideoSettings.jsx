@@ -20,7 +20,7 @@ import { CheckCircle2, XCircle } from "lucide-react";
 
 // Schema
 const FormSchema = z.object({
-  api_key: z.string().min(1, "API key is required"),
+  api_key: z.string().min(1, __("API key is required", "animation-addons-for-elementor")),
   username: z.string().optional(),
   playlist_id: z.string().optional(),
 });
@@ -76,7 +76,7 @@ const YoutubeVideoSettings = () => {
       if (data.status !== "ok") {
         setError("api_key", {
           type: "manual",
-          message: "Invalid API key",
+          message: __("Invalid API key", "animation-addons-for-elementor"),
         });
         setValidationStatus((prev) => ({ ...prev, api_key: false }));
       } else {
@@ -86,7 +86,7 @@ const YoutubeVideoSettings = () => {
     } catch (err) {
       setError("api_key", {
         type: "manual",
-        message: "API validation failed",
+        message: __("API validation failed", "animation-addons-for-elementor"),
       });
       setValidationStatus((prev) => ({ ...prev, api_key: false }));
     }
@@ -101,7 +101,7 @@ const YoutubeVideoSettings = () => {
     if (!apiKey) {
       setError("playlist_id", {
         type: "manual",
-        message: "Please enter a valid API key first",
+        message: __("Please enter a valid API key first", "animation-addons-for-elementor"),
       });
       setValidationStatus((prev) => ({ ...prev, playlist_id: false }));
       return;
@@ -123,7 +123,7 @@ const YoutubeVideoSettings = () => {
       if (!data.status?.privacyStatus) {
         setError("playlist_id", {
           type: "manual",
-          message: "Invalid Playlist ID or not accessible with this API key",
+          message: __("Invalid Playlist ID or not accessible with this API key", "animation-addons-for-elementor"),
         });
         setValidationStatus((prev) => ({ ...prev, playlist_id: false }));
       } else {
@@ -133,7 +133,7 @@ const YoutubeVideoSettings = () => {
     } catch (err) {
       setError("playlist_id", {
         type: "manual",
-        message: "Playlist validation failed",
+        message: __("Playlist validation failed", "animation-addons-for-elementor"),
       });
       setValidationStatus((prev) => ({ ...prev, playlist_id: false }));
     }

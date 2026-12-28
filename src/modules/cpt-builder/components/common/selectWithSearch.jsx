@@ -1,3 +1,4 @@
+import { __, sprintf } from "@wordpress/i18n";
 import { Check, ChevronsUpDown } from "lucide-react";
 import { cn } from "S/lib/utils";
 import { Button } from "S/components/ui/button";
@@ -24,7 +25,7 @@ const SelectWithSearch = ({
   labelClassName,
   descriptionClassName,
   label,
-  placeholder = "Select an item...",
+  placeholder = __("Select an item...", "animation-addons-for-elementor"),
   description,
   uniqId,
   selectItems,
@@ -59,9 +60,15 @@ const SelectWithSearch = ({
         </PopoverTrigger>
         <PopoverContent className={cn("w-[512px] p-0 pt-2", selectContentClassName)}>
           <Command>
-            <CommandInput placeholder={`Search ${label || "items"}...`} />
+            <CommandInput
+              placeholder={sprintf(
+                /* translators: %s: field label */
+                __("Search %s...", "animation-addons-for-elementor"),
+                label || __("items", "animation-addons-for-elementor")
+              )}
+            />
             <CommandList>
-              <CommandEmpty>No items found.</CommandEmpty>
+              <CommandEmpty>{__("No items found.", "animation-addons-for-elementor")}</CommandEmpty>
               <CommandGroup>
                 {selectItems.map((item) => (
                   <CommandItem

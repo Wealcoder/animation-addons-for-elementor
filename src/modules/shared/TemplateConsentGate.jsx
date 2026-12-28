@@ -16,7 +16,6 @@ import { createPortal } from "react-dom";
 import { __ } from "@wordpress/i18n";
 import { postRemoteConsent } from "./remote-consent";
 
-const TD = "animation-addons-for-elementor";
 const PRIVACY_URL = "https://animation-addons.com/privacy-policy/";
 
 const CSS = `
@@ -111,7 +110,7 @@ const Art = () => (
 
 const PrivacyLink = () => (
   <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer">
-    {__("Privacy policy", TD)}
+    {__("Privacy policy", "animation-addons-for-elementor")}
   </a>
 );
 
@@ -139,7 +138,7 @@ const TemplateConsentGate = ({ children, showStop = false }) => {
   const error = (className) =>
     failed ? (
       <p role="alert" className={className}>
-        {__("Could not save your choice. Reload the page and try again.", TD)}
+        {__("Could not save your choice. Reload the page and try again.", "animation-addons-for-elementor")}
       </p>
     ) : null;
 
@@ -149,10 +148,10 @@ const TemplateConsentGate = ({ children, showStop = false }) => {
         <div className="aae-cg-on" data-aae-template-consent="on">
           <style>{CSS}</style>
           <span className="aae-cg-on__state">
-            {__("This site loads templates from our servers.", TD)}
+            {__("This site loads templates from our servers.", "animation-addons-for-elementor")}
           </span>
           <button type="button" disabled={busy} onClick={() => answer(false)}>
-            {__("Stop loading", TD)}
+            {__("Stop loading", "animation-addons-for-elementor")}
           </button>
           <PrivacyLink />
           {error("aae-cg-on__error")}
@@ -172,29 +171,29 @@ const TemplateConsentGate = ({ children, showStop = false }) => {
       <style>{CSS}</style>
       <div className="aae-cg__card">
         <div className="aae-cg__main">
-          <span className="aae-cg__pill">{__("Template library", TD)}</span>
-          <h2>{__("Load templates from our servers?", TD)}</h2>
+          <span className="aae-cg__pill">{__("Template library", "animation-addons-for-elementor")}</span>
+          <h2>{__("Load templates from our servers?", "animation-addons-for-elementor")}</h2>
           <ul className="aae-cg__list">
-            <Point icon="browse" title={__("When you browse", TD)}>
+            <Point icon="browse" title={__("When you browse", "animation-addons-for-elementor")}>
               {__(
                 "Your browser sends its IP address and your search or filter to themecrowdy.com and, for the library in the editor, to block.animation-addons.com.",
-                TD,
+                "animation-addons-for-elementor",
               )}
             </Point>
-            <Point icon="files" title={__("When you import", TD)}>
+            <Point icon="files" title={__("When you import", "animation-addons-for-elementor")}>
               {__(
                 "Your site address is sent too, and the files of the template you chose are downloaded.",
-                TD,
+                "animation-addons-for-elementor",
               )}
             </Point>
-            <Point icon="choice" title={__("You decide", TD)}>
-              {__("Nothing is sent until you allow it, and you can stop it at any time.", TD)}{" "}
+            <Point icon="choice" title={__("You decide", "animation-addons-for-elementor")}>
+              {__("Nothing is sent until you allow it, and you can stop it at any time.", "animation-addons-for-elementor")}{" "}
               <PrivacyLink />
             </Point>
           </ul>
           {remote.canChange ? null : (
             <p className="aae-cg__ask">
-              {__("Ask an administrator of this site to allow it.", TD)}
+              {__("Ask an administrator of this site to allow it.", "animation-addons-for-elementor")}
             </p>
           )}
           <div className="aae-cg__row">
@@ -205,14 +204,14 @@ const TemplateConsentGate = ({ children, showStop = false }) => {
                 disabled={busy}
                 onClick={() => answer(true)}
               >
-                {__("Allow and show templates", TD)}
+                {__("Allow and show templates", "animation-addons-for-elementor")}
               </button>
             ) : null}
             <a
               className="aae-cg__btn aae-cg__btn--back"
               href={`${window.WCF_ADDONS_ADMIN?.adminURL || ""}admin.php?page=aaeaddon_settings`}
             >
-              {__("Back to the dashboard", TD)}
+              {__("Back to the dashboard", "animation-addons-for-elementor")}
             </a>
           </div>
           {error("aae-cg__error")}

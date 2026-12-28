@@ -17,6 +17,7 @@ import {
   generateWidgetSearchContent,
 } from "@/lib/utils";
 import { useExtensions, useTNavigation, useWidgets } from "@/hooks/app.hooks";
+import { __ } from "@wordpress/i18n";
 
 const GlobalSearch = ({ open, setOpen }) => {
   const dashboardContent = DashboardSearchContent;
@@ -33,7 +34,7 @@ const GlobalSearch = ({ open, setOpen }) => {
   useEffect(() => {
     const dashboard = generateSearchContent(
       DashboardSearchContent,
-      "Dashboard"
+      __("Dashboard", "animation-addons-for-elementor")
     );
     const widgets = generateWidgetSearchContent(allWidgets?.elements);
     setPopularWidgets(widgets?.items?.slice(0, 3));
@@ -47,10 +48,10 @@ const GlobalSearch = ({ open, setOpen }) => {
     );
 
     const templates = {
-      category: "Stater Template",
+      category: __("Starter Template", "animation-addons-for-elementor"),
       items: [
         {
-          title: "Templates",
+          title: __("Templates", "animation-addons-for-elementor"),
           slug: "",
           path: "/stater-template",
         },
@@ -120,7 +121,7 @@ const GlobalSearch = ({ open, setOpen }) => {
         <div>
           <div className="bg-background rounded-[10px] border-2 border-border shadow-common-2">
             <Input
-              placeholder="Search Anything"
+              placeholder={__("Search Anything", "animation-addons-for-elementor")}
               className="focus-visible:border-0"
               value={inputValue}
               onChange={(e) => filterContent(e.target.value)}
@@ -172,7 +173,7 @@ const GlobalSearch = ({ open, setOpen }) => {
                       </div>
                     ))}
                     {!allSearchContent.length ? (
-                      <div>No results found.</div>
+                      <div>{__("No results found.", "animation-addons-for-elementor")}</div>
                     ) : (
                       ""
                     )}
@@ -181,7 +182,7 @@ const GlobalSearch = ({ open, setOpen }) => {
                   <div className="overflow-hidden text-text px-2 text-sm">
                     <div>
                       <h4 className="text-xs text-text-secondary px-2.5 mb-2">
-                        Dashboard
+                        {__("Dashboard", "animation-addons-for-elementor")}
                       </h4>
                       {dashboardContent?.slice(0, 3)?.map((item) => (
                         <div
@@ -196,7 +197,7 @@ const GlobalSearch = ({ open, setOpen }) => {
                     <Separator className="my-2" />
                     <div>
                       <h4 className="text-xs text-text-secondary px-2.5 mb-2">
-                        Widgets
+                        {__("Widgets", "animation-addons-for-elementor")}
                       </h4>
                       {popularWidgets?.map((item) => (
                         <div

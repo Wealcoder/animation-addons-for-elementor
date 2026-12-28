@@ -1,12 +1,13 @@
+import { __ } from "@wordpress/i18n";
 const isValid = WCF_ADDONS_ADMIN.addons_config.wcf_valid;
 const isOnlyPro =
   WCF_ADDONS_ADMIN.addons_config?.product_status?.item_id === 13;
 
 const CATEGORY_LABELS = {
-  animation: "Animation Extensions",
-  interaction: "Interaction Extensions",
-  form: "Form Extensions",
-  utility: "Utility Extensions",
+  animation: __("Animation Extensions", "animation-addons-for-elementor"),
+  interaction: __("Interaction Extensions", "animation-addons-for-elementor"),
+  form: __("Form Extensions", "animation-addons-for-elementor"),
+  utility: __("Utility Extensions", "animation-addons-for-elementor"),
 };
 
 // Tab order in the dashboard. Group order otherwise follows registry insertion
@@ -58,7 +59,7 @@ export const groupAtomicExtensionsByCategory = (atomicConfig) => {
   );
 
   return {
-    title: atomicConfig?.title || "Atomic Extensions",
+    title: atomicConfig?.title || __("Atomic Extensions", "animation-addons-for-elementor"),
     elements: ordered,
   };
 };

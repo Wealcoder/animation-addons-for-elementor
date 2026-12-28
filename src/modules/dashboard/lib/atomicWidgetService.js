@@ -1,28 +1,29 @@
+import { __ } from "@wordpress/i18n";
 const isValid = WCF_ADDONS_ADMIN.addons_config.wcf_valid;
 const isOnlyPro =
   WCF_ADDONS_ADMIN.addons_config?.product_status?.item_id === 13;
 
 const CATEGORY_LABELS = {
-  general: "General Widgets",
-  form: "Form Widgets",
-  dynamic: "Dynamic Widgets",
+  general: __("General Widgets", "animation-addons-for-elementor"),
+  form: __("Form Widgets", "animation-addons-for-elementor"),
+  dynamic: __("Dynamic Widgets", "animation-addons-for-elementor"),
   // 'single' and 'archive' were separate tabs; they are now one 'blog'
   // category in class-atomic.php. Both old keys stay labelled so a widget
   // still carrying one (a stale entry, or a Pro add-on registering against
   // the old slug) renders under a real heading instead of the raw slug.
-  blog: "Blog Widgets",
-  single: "Single Post Widgets",
-  archive: "Archive Widgets",
-  "header-footer": "Header & Footer Widgets",
-  slider: "Slider Widgets",
-  video: "Video Widgets",
-  animation: "Animation Widgets",
-  woocommerce: "WooCommerce Widgets",
+  blog: __("Blog Widgets", "animation-addons-for-elementor"),
+  single: __("Single Post Widgets", "animation-addons-for-elementor"),
+  archive: __("Archive Widgets", "animation-addons-for-elementor"),
+  "header-footer": __("Header & Footer Widgets", "animation-addons-for-elementor"),
+  slider: __("Slider Widgets", "animation-addons-for-elementor"),
+  video: __("Video Widgets", "animation-addons-for-elementor"),
+  animation: __("Animation Widgets", "animation-addons-for-elementor"),
+  woocommerce: __("WooCommerce Widgets", "animation-addons-for-elementor"),
   // Not used by any widget today — the extensions registry uses these two
   // categories, and both maps are keyed the same way, so keep them labelled
   // rather than falling through to the raw slug if a widget ever adopts one.
-  interaction: "Interaction Widgets",
-  utility: "Utility Widgets",
+  interaction: __("Interaction Widgets", "animation-addons-for-elementor"),
+  utility: __("Utility Widgets", "animation-addons-for-elementor"),
 };
 
 // Tab order in the dashboard. Registry insertion order is arbitrary (widgets
@@ -188,7 +189,7 @@ export const groupAtomicWidgetsByCategory = (atomicConfig) => {
   );
 
   return {
-    title: atomicConfig?.title || "Atomic Widgets",
+    title: atomicConfig?.title || __("Atomic Widgets", "animation-addons-for-elementor"),
     elements: ordered,
   };
 };

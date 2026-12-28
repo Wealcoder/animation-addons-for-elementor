@@ -147,7 +147,7 @@ const TemplateShow = ({ allTemplate, metaData, setMetaData }) => {
                         "px-2.5 rounded-[4px] bg-[#F6502C] h-6 uppercase text-white border-none text-sm font-bold"
                       }
                     >
-                      {template?.is_pro ? "Pro" : "Free"}
+                      {template?.is_pro ? __("Pro", "animation-addons-for-elementor") : __("Free", "animation-addons-for-elementor")}
                     </Badge>
                   </div>
                   {/* Only V4 is badged. V3 is what every template has been
@@ -203,7 +203,7 @@ const TemplateShow = ({ allTemplate, metaData, setMetaData }) => {
                           stroke-linejoin="round"
                         />
                       </svg>{" "}
-                      Preview
+                      {__("Preview", "animation-addons-for-elementor")}
                     </a>
                     {/* A V4 template on a site whose Elementor cannot render
                         atomic elements would import and show nothing, so the
@@ -269,7 +269,7 @@ const TemplateShow = ({ allTemplate, metaData, setMetaData }) => {
                       </Tooltip>
                     </TooltipProvider>
                     <Toggle
-                      aria-label="Wishlist"
+                      aria-label={__("Wishlist", "animation-addons-for-elementor")}
                       pressed={metaData?.wishlist?.includes(
                         template.id.toString()
                       )}
@@ -290,7 +290,7 @@ const TemplateShow = ({ allTemplate, metaData, setMetaData }) => {
                           stroke-linejoin="round"
                         />
                       </svg>{" "}
-                      Wishlist
+                      {__("Wishlist", "animation-addons-for-elementor")}
                     </Toggle>
                   </div>
                 </div>
@@ -334,7 +334,7 @@ const TemplateShow = ({ allTemplate, metaData, setMetaData }) => {
                         </Badge>
                       </TooltipTrigger>
                       <TooltipContent>
-                        <p>Pages</p>
+                        <p>{__("Pages", "animation-addons-for-elementor")}</p>
                       </TooltipContent>
                     </Tooltip>
                   </TooltipProvider>
@@ -384,7 +384,9 @@ const TemplateShow = ({ allTemplate, metaData, setMetaData }) => {
         </div>
       ) : (
         <div className="flex justify-center items-center h-[10vh]">
-          <p className="text-lg font-semibold">No Item Found</p>
+          <p className="text-lg font-semibold">
+            {__("No Item Found", "animation-addons-for-elementor")}
+          </p>
         </div>
       )}
       <ProConfirmDialog open={open} setOpen={setOpen} />

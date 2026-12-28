@@ -1,5 +1,6 @@
 import { clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { __ } from "@wordpress/i18n";
 
 export function cn(...inputs) {
   return twMerge(clsx(inputs));
@@ -198,7 +199,7 @@ export const generateWidgetSearchContent = (mainContent) => {
   });
 
   return {
-    category: "Widgets",
+    category: __("Widgets", "animation-addons-for-elementor"),
     items: storeData,
   };
 };
@@ -220,7 +221,7 @@ export const generateGsapExtSearchContent = (mainContent) => {
   });
 
   return {
-    category: "GSAP Extension",
+    category: __("GSAP Extension", "animation-addons-for-elementor"),
     items: storeData,
   };
 };
@@ -240,7 +241,7 @@ export const generateGenExtSearchContent = (mainContent) => {
   });
 
   return {
-    category: "General Extension",
+    category: __("General Extension", "animation-addons-for-elementor"),
     items: storeData,
   };
 };

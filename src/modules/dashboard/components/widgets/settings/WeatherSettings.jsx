@@ -27,8 +27,8 @@ import {
 
 // Schema
 const FormSchema = z.object({
-  api_key: z.string().min(1, "API key is required"),
-  country_name: z.string().min(1, "Location is required"),
+  api_key: z.string().min(1, __("API key is required", "animation-addons-for-elementor")),
+  country_name: z.string().min(1, __("Location is required", "animation-addons-for-elementor")),
   unit: z.string(),
 });
 
@@ -69,7 +69,7 @@ const WeatherSettings = () => {
       if (data.cod != 400) {
         setError("api_key", {
           type: "manual",
-          message: "Invalid API key",
+          message: __("Invalid API key", "animation-addons-for-elementor"),
         });
         setValidationStatus((prev) => ({ ...prev, api_key: false }));
       } else {
@@ -79,7 +79,7 @@ const WeatherSettings = () => {
     } catch (err) {
       setError("api_key", {
         type: "manual",
-        message: "API validation failed",
+        message: __("API validation failed", "animation-addons-for-elementor"),
       });
       setValidationStatus((prev) => ({ ...prev, api_key: false }));
     }
@@ -94,7 +94,7 @@ const WeatherSettings = () => {
     if (!apiKey) {
       setError("country_name", {
         type: "manual",
-        message: "Please enter a valid API key",
+        message: __("Please enter a valid API key", "animation-addons-for-elementor"),
       });
       setValidationStatus((prev) => ({ ...prev, country_name: false }));
       return;
@@ -109,7 +109,7 @@ const WeatherSettings = () => {
       if (data.cod != 200) {
         setError("country_name", {
           type: "manual",
-          message: "Invalid Location or not accessible with this API key",
+          message: __("Invalid Location or not accessible with this API key", "animation-addons-for-elementor"),
         });
         setValidationStatus((prev) => ({ ...prev, country_name: false }));
       } else {
@@ -119,7 +119,7 @@ const WeatherSettings = () => {
     } catch (err) {
       setError("country_name", {
         type: "manual",
-        message: "Location validation failed",
+        message: __("Location validation failed", "animation-addons-for-elementor"),
       });
       setValidationStatus((prev) => ({ ...prev, country_name: false }));
     }

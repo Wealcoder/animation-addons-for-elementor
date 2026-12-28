@@ -217,6 +217,14 @@ Vendored libraries:
 
 == Changelog ==
 
+= 4.2.21 – Unreleased =
+* Added: Pages list: "Reduce Elementor data" on large Elementor pages. It removes empty settings that change nothing, so the page looks the same and saves with a much smaller request. The original is kept as a backup, with "Restore original Elementor data" in the same row.
+* Fixed: Saving a page built from template library sections could fail with "413 Request Entity Too Large" on hosts that limit the request size (for example XServer's firewall). Inserted V3 sections no longer carry thousands of empty settings: a 7-section page went from 2.2 MB to 527 KB.
+* Fixed: Inserting a V3 section from the template library no longer sends the whole template file from the browser to your site; the site downloads it itself. If that is not possible, the old way is used.
+* Fixed: Translations: the dashboard, setup wizard, Page Import and CPT Builder screens can now be translated. Their text was hardcoded in English, and translations made with Loco Translate or on translate.wordpress.org were not loaded for these screens.
+* Fixed: Dashboard on right-to-left sites (Persian, Arabic, Hebrew, Urdu): the notification panel and other side panels open from the left, so the WordPress menu no longer covers their title and close button.
+* Fixed: Animated Heading: Persian, Arabic and Urdu letters stay joined in character animations when Animation Addons Pro 4.5.3 or newer is active.
+
 = 4.2.20 =
 * Removed: Code Snippets is no longer part of the free plugin. Snippets you saved are kept, not deleted, and run again with Animation Addons Pro 4.5.2 or newer. Administrators of a site with saved snippets see a short notice that can be dismissed.
 * Changed: Template library in the editor: the preview shows a picture of the template, with a button that opens the live demo in a new tab. The demo site is no longer shown inside the editor.

@@ -11,6 +11,7 @@ import ShowWizWidgets from "@/components/wizards/ShowWizWidgets";
 import ShowWizAtomicWidgets from "@/components/wizards/ShowWizAtomicWidgets";
 import ShowWizExtensions from "@/components/wizards/ShowWizExtension";
 import ShowWizAtomicExtensions from "@/components/wizards/ShowWizAtomicExtensions";
+import { __, sprintf } from "@wordpress/i18n";
 
 /*
  * Step 2 — Widgets and Extensions on one screen, two tabs.
@@ -50,8 +51,16 @@ const WizFeatures = () => {
   const extensionTotal = groupCount(useAtomic ? allAtomicExtensions : allExtensions);
 
   const tabs = [
-    { key: "widgets", label: `Widgets (${widgetTotal})` },
-    { key: "extensions", label: `Extensions (${extensionTotal})` },
+    {
+      key: "widgets",
+      /* translators: %d: number of widgets. */
+      label: sprintf(__("Widgets (%d)", "animation-addons-for-elementor"), widgetTotal),
+    },
+    {
+      key: "extensions",
+      /* translators: %d: number of extensions. */
+      label: sprintf(__("Extensions (%d)", "animation-addons-for-elementor"), extensionTotal),
+    },
   ];
 
   return (
@@ -62,19 +71,23 @@ const WizFeatures = () => {
       <div className="flex items-end justify-between gap-6 flex-wrap">
         <div className="flex flex-col gap-1.5">
           <h1 className="overflow-visible m-0 p-0 text-[30px] leading-tight font-bold tracking-[-0.02em] text-[#020202]">
-            Turn on what you need
+            {__("Turn on what you need", "animation-addons-for-elementor")}
           </h1>
           <p className="m-0 text-[15px] leading-normal text-[#4A4A55]">
-            Showing items for{" "}
+            {/* translators: followed by the Elementor version name, e.g. "Elementor V4". */}
+            {__("Showing items for", "animation-addons-for-elementor")}{" "}
             <strong className="font-semibold text-[#020202]">
               {useAtomic ? "Elementor V4" : "Elementor V3"}
             </strong>
-            . You can change any of these later from the Animation Addons dashboard.
+            {__(
+              ". You can change any of these later from the Animation Addons dashboard.",
+              "animation-addons-for-elementor"
+            )}
           </p>
         </div>
         <div
           role="tablist"
-          aria-label="Feature type"
+          aria-label={__("Feature type", "animation-addons-for-elementor")}
           className="shrink-0 flex p-1 bg-[#F1F1F4] rounded-[10px]"
         >
           {tabs.map((t) => (
