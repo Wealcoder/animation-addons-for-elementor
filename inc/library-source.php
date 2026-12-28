@@ -121,12 +121,15 @@ class Library_Source extends Source_Base {
 
 		$url   = is_string( $url ) ? trim( $url ) : '';
 		$parts = $url ? wp_parse_url( $url ) : false;
-		$host  = wp_parse_url( Plugin::block_library_host(), PHP_URL_HOST );
+		$base  = wp_parse_url( Plugin::block_library_host() );
+		$host  = $base['host'] ?? '';
+		// Same scheme as the library itself: https, unless a developer set an http host.
+		$scheme = strtolower( (string) ( $base['scheme'] ?? 'https' ) );
 		$path  = is_array( $parts ) && isset( $parts['path'] ) ? (string) $parts['path'] : '';
 
 		if ( ! is_array( $parts ) || empty( $parts['host'] ) || ! $host
 			|| strtolower( $parts['host'] ) !== strtolower( (string) $host )
-			|| ! in_array( strtolower( $parts['scheme'] ?? '' ), [ 'http', 'https' ], true )
+			|| strtolower( $parts['scheme'] ?? '' ) !== $scheme
 			|| isset( $parts['query'] ) || isset( $parts['user'] ) || isset( $parts['port'] )
 			|| 0 !== strpos( $path, '/wp-content/uploads/' )
 			|| '.json' !== strtolower( substr( $path, -5 ) )
@@ -134,7 +137,15 @@ class Library_Source extends Source_Base {
 			return '';
 		}
 
-		$response = wp_safe_remote_get( $url, [ 'timeout' => 15 ] );
+		// No redirects: one would leave the host checked above.
+		$response = wp_safe_remote_get(
+			$url,
+			[
+				'timeout'             => 15,
+				'redirection'         => 0,
+				'limit_response_size' => 10 * MB_IN_BYTES,
+			]
+		);
 		if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
 			return '';
 		}

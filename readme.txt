@@ -132,7 +132,7 @@ The plugin contacts the services below. A request made by your server also carri
 
 = 2. block.animation-addons.com (template library) =
 
-Off until an administrator allows it. Used when you open the template library in the editor or insert a template. Sends the category, search term or template ID, API version and site language. The preview images come from there too. A template's live demo is never loaded inside your dashboard: it opens in a new browser tab only when you press "Open live preview". You can stop it at the top of the library, or on the Starter Templates screen.
+Off until an administrator allows it. Used when you open the template library in the editor or insert a template. Sends the category, search term or template ID, API version and site language. When you insert a template, your server downloads the template file from there. The preview images come from there too. A template's live demo is never loaded inside your dashboard: it opens in a new browser tab only when you press "Open live preview". You can stop it at the top of the library, or on the Starter Templates screen.
 
 [Terms](https://animation-addons.com/terms-and-conditions/) | [Privacy](https://animation-addons.com/privacy-policy/)
 
