@@ -1,4 +1,4 @@
-=== Animation Addons – Elementor Addons, Elementor V4 Atomic Widgets, Elementor v4 Templates, Elementor 4 Animations ===
+=== Animation Addons for Elementor – V4 Atomic Widgets, Extensions, Templates, Animations & Elementor MCP ===
 Contributors: wealcoder, habib00, wcrayhan, ahsanriad
 Donate link: https://buy.stripe.com/3cs3dI7DQauI0py9AC
 Tags: elementor addons, elementor widgets, animation, elementor templates, elementor v4
