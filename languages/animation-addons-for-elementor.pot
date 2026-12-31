@@ -2,36 +2,37 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-31T09:54:31+00:00\n"
 "Project-Id-Version: Animation Addons 4.2.21\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/animation-addons-for-elementor\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T09:12:08+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: animation-addons-for-elementor\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: animation-addons-for-elementor.php
+#: animation-addons-for-elementor.php:3
 msgid "Animation Addons"
 msgstr ""
 
 #. Plugin URI of the plugin
 #. Author URI of the plugin
-#: animation-addons-for-elementor.php
+#: animation-addons-for-elementor.php:5
+#: animation-addons-for-elementor.php:8
 msgid "https://animation-addons.com/"
 msgstr ""
 
 #. Description of the plugin
-#: animation-addons-for-elementor.php
+#: animation-addons-for-elementor.php:4
 msgid "Animation Addons for Elementor comes with GSAP Animation Builder, Customizable Widgets, Header Footer, Single Post, Archive Page Builder, and more."
 msgstr ""
 
 #. Author of the plugin
-#: animation-addons-for-elementor.php
+#: animation-addons-for-elementor.php:7
 msgid "Wealcoder"
 msgstr ""
 
@@ -124,7 +125,7 @@ msgid "Load sections and pages from our servers?"
 msgstr ""
 
 #: class-plugin.php:439
-#: src/modules/dashboard/pages/wizards/steps/WizTemplates.jsx:23
+#: src/modules/dashboard/pages/wizards/steps/WizTemplates.jsx:26
 #: src/modules/shared/TemplateConsentGate.jsx:174
 msgid "Template library"
 msgstr ""
@@ -156,6 +157,7 @@ msgid "Nothing is sent until you allow it. You can stop it here at any time."
 msgstr ""
 
 #: class-plugin.php:446
+#: src/modules/dashboard/components/animation-settings/EmailUpdatesPanel.jsx:156
 #: src/modules/shared/TemplateConsentGate.jsx:113
 msgid "Privacy policy"
 msgstr ""
@@ -197,7 +199,7 @@ msgid "Animated"
 msgstr ""
 
 #: class-plugin.php:455
-#: class-plugin.php:1642
+#: class-plugin.php:1644
 msgid "Insert"
 msgstr ""
 
@@ -280,12 +282,13 @@ msgid "Switch on & insert"
 msgstr ""
 
 #: class-plugin.php:485
-#: class-plugin.php:1506
-#: class-plugin.php:1634
+#: class-plugin.php:1508
+#: class-plugin.php:1636
 #: widgets/post-rating-form.php:882
 #: src/modules/cpt-builder/components/ui/dialog.jsx:41
 #: src/modules/dashboard/components/performance/PerformanceWizard.jsx:566
 #: src/modules/dashboard/components/ui/dialog.jsx:53
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:34
 #: src/modules/page-import/components/ui/dialog.jsx:46
 #: src/modules/page-import/components/ui/sheet.jsx:58
 msgid "Close"
@@ -329,7 +332,7 @@ msgstr ""
 msgid "AAE Single"
 msgstr ""
 
-#: class-plugin.php:1523
+#: class-plugin.php:1525
 #: inc/AtomicWidgets/Widgets/PostPagination/Parts/class-aae-a-post-pagination-preview-category.php:41
 #: inc/AtomicWidgets/Widgets/PostPagination/Parts/class-aae-a-post-pagination-preview-category.php:103
 #: inc/theme-builder/theme-builder-admin.php:886
@@ -340,64 +343,64 @@ msgstr ""
 msgid "Category"
 msgstr ""
 
-#: class-plugin.php:1546
+#: class-plugin.php:1548
 msgid "All versions"
 msgstr ""
 
-#: class-plugin.php:1547
+#: class-plugin.php:1549
 #: src/modules/dashboard/pages/Extensions.jsx:136
 #: src/modules/dashboard/pages/Widgets.jsx:153
-#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:110
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:185
 msgid "Elementor V3"
 msgstr ""
 
-#: class-plugin.php:1548
+#: class-plugin.php:1550
 #: src/modules/dashboard/pages/Extensions.jsx:128
 #: src/modules/dashboard/pages/Widgets.jsx:145
 msgid "Elementor V4 (Atomic)"
 msgstr ""
 
-#: class-plugin.php:1555
+#: class-plugin.php:1557
 msgid "Search Templates:"
 msgstr ""
 
-#: class-plugin.php:1581
+#: class-plugin.php:1583
 msgid "Go Premium"
 msgstr ""
 
-#: class-plugin.php:1586
+#: class-plugin.php:1588
 #: src/modules/dashboard/components/shared/GetProButton.jsx:129
 #: src/modules/dashboard/components/shared/LicenseDialog.jsx:155
 #: src/modules/dashboard/components/shared/ProConfirmDialog.jsx:120
 msgid "Activate License"
 msgstr ""
 
-#: class-plugin.php:1591
+#: class-plugin.php:1593
 msgid "Activate"
 msgstr ""
 
-#: class-plugin.php:1615
-#: class-plugin.php:1676
+#: class-plugin.php:1617
+#: class-plugin.php:1678
 #: inc/AnimationSettings/class-animation-settings.php:867
 #: src/modules/dashboard/layouts/MainLayout.jsx:121
 msgid "Loading"
 msgstr ""
 
-#: class-plugin.php:1627
+#: class-plugin.php:1629
 msgid "Back to Library"
 msgstr ""
 
-#: class-plugin.php:1660
+#: class-plugin.php:1662
 msgid "Open live preview in a new tab"
 msgstr ""
 
-#: class-plugin.php:1699
+#: class-plugin.php:1701
 #: widgets/notification.php:373
 #: widgets/post-comment.php:1069
 msgid "Block"
 msgstr ""
 
-#: class-plugin.php:1702
+#: class-plugin.php:1704
 #: inc/Aaeaddon_Post_Handler_Legacy_Trait.php:697
 #: inc/Aaeaddon_Post_Handler_Trait.php:670
 #: inc/AtomicWidgets/Widgets/PostContent/class-aae-a-post-content.php:368
@@ -407,42 +410,42 @@ msgstr ""
 msgid "Page"
 msgstr ""
 
-#: class-plugin.php:1735
+#: class-plugin.php:1737
 #: widgets/advance-pricing-table/advance-pricing-table.php:53
 msgid "Advanced Pricing Table"
 msgstr ""
 
-#: class-plugin.php:2030
-#: class-plugin.php:2039
+#: class-plugin.php:2032
+#: class-plugin.php:2041
 msgid "Setup Complete — Animation Addons"
 msgstr ""
 
-#: class-plugin.php:2049
+#: class-plugin.php:2051
 msgid "You do not have permission to access this page."
 msgstr ""
 
-#: class-plugin.php:2078
+#: class-plugin.php:2080
 msgid "Setup Complete"
 msgstr ""
 
-#: class-plugin.php:2079
+#: class-plugin.php:2081
 msgid "Animation Addons is already set up"
 msgstr ""
 
-#: class-plugin.php:2080
+#: class-plugin.php:2082
 msgid "Your site is ready to go. Manage widgets, extensions, templates and settings anytime from the dashboard."
 msgstr ""
 
-#: class-plugin.php:2083
-#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:96
+#: class-plugin.php:2085
+#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:99
 msgid "Go to Dashboard"
 msgstr ""
 
-#: class-plugin.php:2087
+#: class-plugin.php:2089
 msgid "Browse Templates"
 msgstr ""
 
-#: class-plugin.php:2090
+#: class-plugin.php:2092
 msgid "Back to Plugins"
 msgstr ""
 
@@ -4414,6 +4417,39 @@ msgstr ""
 msgid "not defined!"
 msgstr ""
 
+#: inc/admin/class-subscribe.php:98
+#: inc/Forms/Assets.php:110
+#: inc/Forms/Rest.php:146
+#: inc/Forms/Validator.php:360
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: inc/admin/class-subscribe.php:207
+#: inc/admin/dashboard.php:912
+#: inc/admin/dashboard.php:1011
+#: inc/admin/setup-wizard.php:77
+#: inc/ajax-handler.php:294
+#: inc/ajax-handler.php:328
+#: inc/AnimationSettings/class-animation-settings.php:2113
+#: inc/AtomicWidgets/Atomic_Admin.php:325
+#: inc/AtomicWidgets/Atomic_Admin.php:408
+#: inc/AtomicWidgets/Atomic_Admin.php:429
+#: inc/AtomicWidgets/Atomic_Admin.php:549
+#: inc/AtomicWidgets/Atomic_Admin.php:645
+#: inc/AtomicWidgets/Atomic_Admin.php:1200
+#: inc/AtomicWidgets/Atomic_Admin.php:1289
+#: inc/class-dynamic-tags.php:97
+msgid "Permission denied."
+msgstr ""
+
+#: inc/admin/class-subscribe.php:234
+msgid "Could not reach animation-addons.com. Please try again later."
+msgstr ""
+
+#: inc/admin/class-subscribe.php:243
+msgid "animation-addons.com could not save this right now. Please try again later."
+msgstr ""
+
 #: inc/admin/dashboard.php:363
 #: inc/admin/dashboard.php:364
 msgid "Animation Addon"
@@ -4533,7 +4569,7 @@ msgstr ""
 #: src/modules/dashboard/components/extentions/ExtensionGsapSettings.jsx:37
 #: src/modules/dashboard/components/shared/SettingsQuickLink.jsx:60
 #: src/modules/dashboard/config/nav/main-nav.jsx:53
-#: src/modules/dashboard/pages/AnimationSettings.jsx:162
+#: src/modules/dashboard/pages/AnimationSettings.jsx:166
 msgid "Settings"
 msgstr ""
 
@@ -4573,13 +4609,13 @@ msgstr ""
 msgid "CPT Builders"
 msgstr ""
 
-#: inc/admin/dashboard.php:846
-#: inc/admin/dashboard.php:965
-#: inc/admin/dashboard.php:1053
-#: inc/admin/dashboard.php:1075
-#: inc/admin/dashboard.php:1104
-#: inc/admin/dashboard.php:1267
-#: inc/admin/dashboard.php:1331
+#: inc/admin/dashboard.php:849
+#: inc/admin/dashboard.php:968
+#: inc/admin/dashboard.php:1056
+#: inc/admin/dashboard.php:1078
+#: inc/admin/dashboard.php:1107
+#: inc/admin/dashboard.php:1270
+#: inc/admin/dashboard.php:1334
 #: inc/admin/template-importer.php:102
 #: inc/class-custom-fonts-admin.php:83
 #: inc/class-custom-fonts-admin.php:113
@@ -4590,38 +4626,21 @@ msgstr ""
 msgid "you are not allowed to do this action"
 msgstr ""
 
-#: inc/admin/dashboard.php:858
-#: inc/admin/dashboard.php:933
-#: inc/admin/dashboard.php:981
-#: inc/admin/dashboard.php:1279
+#: inc/admin/dashboard.php:861
+#: inc/admin/dashboard.php:936
+#: inc/admin/dashboard.php:984
+#: inc/admin/dashboard.php:1282
 #: inc/class-custom-icon-admin.php:298
 msgid "Invalid option name."
 msgstr ""
 
-#: inc/admin/dashboard.php:887
-#: inc/admin/dashboard.php:1314
-#: inc/admin/dashboard.php:1350
+#: inc/admin/dashboard.php:890
+#: inc/admin/dashboard.php:1317
+#: inc/admin/dashboard.php:1353
 msgid "Option name not found!"
 msgstr ""
 
-#: inc/admin/dashboard.php:909
-#: inc/admin/dashboard.php:1008
-#: inc/admin/setup-wizard.php:77
-#: inc/ajax-handler.php:294
-#: inc/ajax-handler.php:328
-#: inc/AnimationSettings/class-animation-settings.php:2113
-#: inc/AtomicWidgets/Atomic_Admin.php:325
-#: inc/AtomicWidgets/Atomic_Admin.php:408
-#: inc/AtomicWidgets/Atomic_Admin.php:429
-#: inc/AtomicWidgets/Atomic_Admin.php:549
-#: inc/AtomicWidgets/Atomic_Admin.php:645
-#: inc/AtomicWidgets/Atomic_Admin.php:1200
-#: inc/AtomicWidgets/Atomic_Admin.php:1289
-#: inc/class-dynamic-tags.php:97
-msgid "Permission denied."
-msgstr ""
-
-#: inc/admin/dashboard.php:922
+#: inc/admin/dashboard.php:925
 #: inc/admin/plugin-installer.php:52
 #: inc/admin/plugin-installer.php:71
 #: inc/admin/plugin-installer.php:97
@@ -4629,64 +4648,64 @@ msgstr ""
 msgid "You are not allowed to do this action"
 msgstr ""
 
-#: inc/admin/dashboard.php:926
+#: inc/admin/dashboard.php:929
 msgid "Missing setting name."
 msgstr ""
 
-#: inc/admin/dashboard.php:1021
+#: inc/admin/dashboard.php:1024
 msgid "The Loop Grid widget is not available."
 msgstr ""
 
 #. translators: %d: number of taxonomies forgotten.
-#: inc/admin/dashboard.php:1030
+#: inc/admin/dashboard.php:1033
 #, php-format
 msgid "Forgot %d unused taxonomy."
 msgid_plural "Forgot %d unused taxonomies."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/admin/dashboard.php:1032
+#: inc/admin/dashboard.php:1035
 msgid "Nothing to forget — every remembered taxonomy is either registered or still used by a page."
 msgstr ""
 
 #. translators: %d: number of taxonomies kept because pages still use them.
-#: inc/admin/dashboard.php:1037
+#: inc/admin/dashboard.php:1040
 #, php-format
 msgid "%d was kept because a page still filters by it."
 msgid_plural "%d were kept because pages still filter by them."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/admin/dashboard.php:1115
+#: inc/admin/dashboard.php:1118
 msgid "Please provide your name, a valid email address, and a feature description."
 msgstr ""
 
-#: inc/admin/dashboard.php:1129
+#: inc/admin/dashboard.php:1132
 msgid "You have just sent a request. Please wait a moment before sending another."
 msgstr ""
 
-#: inc/admin/dashboard.php:1154
+#: inc/admin/dashboard.php:1157
 msgid "Could not reach the feature request service. Please try again later."
 msgstr ""
 
-#: inc/admin/dashboard.php:1170
+#: inc/admin/dashboard.php:1173
 #: src/modules/dashboard/components/dashboard/RequestFeatureForm.jsx:63
 #: src/modules/dashboard/components/dashboard/RequestFeatureForm.jsx:72
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-#: inc/admin/dashboard.php:1194
+#: inc/admin/dashboard.php:1197
 msgid "The service accepted the request but did not confirm it was saved. Nothing has been stored — please try again or contact support."
 msgstr ""
 
 #. translators: %d: stored feature request id.
-#: inc/admin/dashboard.php:1209
+#: inc/admin/dashboard.php:1212
 #, php-format
 msgid "You have already sent this request — it is on file as #%d."
 msgstr ""
 
 #. translators: %d: stored feature request id.
-#: inc/admin/dashboard.php:1218
+#: inc/admin/dashboard.php:1221
 #, php-format
 msgid "Thanks! Your feature request has been saved as #%d."
 msgstr ""
@@ -5046,7 +5065,7 @@ msgstr ""
 
 #: inc/AnimationSettings/class-animation-settings.php:964
 #: inc/AnimationSettings/class-animation-settings.php:971
-#: src/modules/dashboard/pages/AnimationSettings.jsx:36
+#: src/modules/dashboard/pages/AnimationSettings.jsx:37
 msgid "Smooth Scroll"
 msgstr ""
 
@@ -5076,7 +5095,7 @@ msgstr ""
 
 #: inc/AnimationSettings/class-animation-settings.php:1014
 #: inc/AnimationSettings/class-animation-settings.php:1016
-#: src/modules/dashboard/pages/AnimationSettings.jsx:37
+#: src/modules/dashboard/pages/AnimationSettings.jsx:38
 msgid "Preloader"
 msgstr ""
 
@@ -5177,7 +5196,7 @@ msgstr ""
 
 #: inc/AnimationSettings/class-animation-settings.php:1025
 #: inc/AnimationSettings/class-animation-settings.php:1027
-#: src/modules/dashboard/pages/AnimationSettings.jsx:38
+#: src/modules/dashboard/pages/AnimationSettings.jsx:39
 msgid "Cursor"
 msgstr ""
 
@@ -5221,7 +5240,7 @@ msgstr ""
 
 #: inc/AnimationSettings/class-animation-settings.php:1038
 #: inc/AnimationSettings/class-animation-settings.php:1059
-#: src/modules/dashboard/pages/AnimationSettings.jsx:39
+#: src/modules/dashboard/pages/AnimationSettings.jsx:40
 msgid "Scroll to Top"
 msgstr ""
 
@@ -5264,7 +5283,7 @@ msgstr ""
 
 #: inc/AnimationSettings/class-animation-settings.php:1103
 #: inc/AnimationSettings/class-animation-settings.php:1105
-#: src/modules/dashboard/pages/AnimationSettings.jsx:40
+#: src/modules/dashboard/pages/AnimationSettings.jsx:41
 msgid "Scroll Indicator"
 msgstr ""
 
@@ -9002,7 +9021,6 @@ msgstr ""
 #: widgets/timeline.php:51
 #: widgets/timeline.php:227
 #: widgets/timeline.php:376
-#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:87
 msgid "Timeline"
 msgstr ""
 
@@ -10666,13 +10684,8 @@ msgstr ""
 #: inc/Forms/Assets.php:107
 #: src/modules/atomic/element-controls/FormActionsControl.jsx:1015
 #: src/modules/atomic/element-controls/FormActionsControl.jsx:1191
+#: src/modules/dashboard/components/animation-settings/EmailUpdatesPanel.jsx:100
 msgid "Sending…"
-msgstr ""
-
-#: inc/Forms/Assets.php:110
-#: inc/Forms/Rest.php:146
-#: inc/Forms/Validator.php:360
-msgid "Please enter a valid email address."
 msgstr ""
 
 #: inc/Forms/Assets.php:111
@@ -12239,7 +12252,7 @@ msgstr ""
 #: inc/theme-builder/theme-builder.php:1743
 #: src/modules/dashboard/components/shared/GlobalSearch.jsx:54
 #: src/modules/dashboard/config/nav/wiz-nav.js:14
-#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:46
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:121
 msgid "Templates"
 msgstr ""
 
@@ -14151,6 +14164,7 @@ msgid "Contact Info"
 msgstr ""
 
 #: widgets/author-box.php:377
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:18
 msgid "Contact:"
 msgstr ""
 
@@ -16411,6 +16425,7 @@ msgid "Button:"
 msgstr ""
 
 #: widgets/mailchimp/mailchimp.php:616
+#: src/modules/dashboard/components/animation-settings/EmailUpdatesPanel.jsx:101
 msgid "Subscribe"
 msgstr ""
 
@@ -19855,6 +19870,71 @@ msgstr ""
 msgid "+ Add Condition"
 msgstr ""
 
+#: src/modules/dashboard/components/animation-settings/EmailUpdatesPanel.jsx:25
+msgid "You get our product updates and tips at this address."
+msgstr ""
+
+#: src/modules/dashboard/components/animation-settings/EmailUpdatesPanel.jsx:26
+msgid "Emails are stopped. We send nothing to this address."
+msgstr ""
+
+#: src/modules/dashboard/components/animation-settings/EmailUpdatesPanel.jsx:43
+#: src/modules/dashboard/pages/Migration.jsx:190
+msgid "Something went wrong."
+msgstr ""
+
+#: src/modules/dashboard/components/animation-settings/EmailUpdatesPanel.jsx:61
+#: src/modules/dashboard/pages/AnimationSettings.jsx:54
+msgid "Email Updates"
+msgstr ""
+
+#: src/modules/dashboard/components/animation-settings/EmailUpdatesPanel.jsx:64
+msgid "Product updates, new features and tips from Animation Addons. Only if you ask for them, and you can stop them any time."
+msgstr ""
+
+#: src/modules/dashboard/components/animation-settings/EmailUpdatesPanel.jsx:84
+msgid "Email address for updates"
+msgstr ""
+
+#: src/modules/dashboard/components/animation-settings/EmailUpdatesPanel.jsx:94
+msgid "Subscribed. A welcome email is on its way."
+msgstr ""
+
+#: src/modules/dashboard/components/animation-settings/EmailUpdatesPanel.jsx:113
+msgid "Emails stopped."
+msgstr ""
+
+#: src/modules/dashboard/components/animation-settings/EmailUpdatesPanel.jsx:118
+msgid "Stopping…"
+msgstr ""
+
+#: src/modules/dashboard/components/animation-settings/EmailUpdatesPanel.jsx:119
+msgid "Stop emails"
+msgstr ""
+
+#: src/modules/dashboard/components/animation-settings/EmailUpdatesPanel.jsx:129
+msgid "Your email was deleted from our list and from this site."
+msgstr ""
+
+#: src/modules/dashboard/components/animation-settings/EmailUpdatesPanel.jsx:135
+#: src/modules/dashboard/components/performance/PerformanceWizard.jsx:145
+msgid "Deleting…"
+msgstr ""
+
+#: src/modules/dashboard/components/animation-settings/EmailUpdatesPanel.jsx:136
+msgid "Delete my data"
+msgstr ""
+
+#. translators: %s: list of what is shared.
+#: src/modules/dashboard/components/animation-settings/EmailUpdatesPanel.jsx:144
+#, js-format
+msgid "What is shared: %s."
+msgstr ""
+
+#: src/modules/dashboard/components/animation-settings/EmailUpdatesPanel.jsx:145
+msgid "your email, name, site URL, plugin version and site language, sent to animation-addons.com and kept in our email service, Brevo"
+msgstr ""
+
 #: src/modules/dashboard/components/animation-settings/FeaturePanel.jsx:220
 msgid "Select an icon"
 msgstr ""
@@ -19878,7 +19958,7 @@ msgstr ""
 
 #: src/modules/dashboard/components/animation-settings/FeaturePanel.jsx:438
 #: src/modules/dashboard/components/animation-settings/FeaturePanel.jsx:515
-#: src/modules/dashboard/layouts/WizardLayout.jsx:262
+#: src/modules/dashboard/layouts/WizardLayout.jsx:268
 msgid "Saving…"
 msgstr ""
 
@@ -20005,7 +20085,7 @@ msgid "Upload Custom fonts"
 msgstr ""
 
 #: src/modules/dashboard/components/dashboard/QuickAccess.jsx:40
-#: src/modules/dashboard/pages/AnimationSettings.jsx:41
+#: src/modules/dashboard/pages/AnimationSettings.jsx:42
 msgid "Popup"
 msgstr ""
 
@@ -20078,7 +20158,7 @@ msgstr ""
 
 #: src/modules/dashboard/components/extentions/ExtensionTopBar.jsx:70
 #: src/modules/dashboard/config/nav/main-nav.jsx:26
-#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:47
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:122
 msgid "Extensions"
 msgstr ""
 
@@ -20274,13 +20354,13 @@ msgid "Total Integrations"
 msgstr ""
 
 #: src/modules/dashboard/components/integrations/ShowIntegrationsLibrary.jsx:93
-#: src/modules/dashboard/pages/AnimationSettings.jsx:132
+#: src/modules/dashboard/pages/AnimationSettings.jsx:136
 #: src/modules/dashboard/pages/Performance.jsx:402
 msgid "Settings saved"
 msgstr ""
 
 #: src/modules/dashboard/components/integrations/ShowIntegrationsLibrary.jsx:97
-#: src/modules/dashboard/pages/AnimationSettings.jsx:137
+#: src/modules/dashboard/pages/AnimationSettings.jsx:141
 #: src/modules/dashboard/pages/Performance.jsx:407
 msgid "Could not save settings"
 msgstr ""
@@ -20358,10 +20438,6 @@ msgstr ""
 
 #: src/modules/dashboard/components/performance/PerformanceWizard.jsx:125
 msgid "Type DELETE to confirm"
-msgstr ""
-
-#: src/modules/dashboard/components/performance/PerformanceWizard.jsx:145
-msgid "Deleting…"
 msgstr ""
 
 #: src/modules/dashboard/components/performance/PerformanceWizard.jsx:146
@@ -20532,7 +20608,7 @@ msgid "Finish"
 msgstr ""
 
 #: src/modules/dashboard/components/performance/PerformanceWizard.jsx:575
-#: src/modules/dashboard/layouts/WizardLayout.jsx:263
+#: src/modules/dashboard/layouts/WizardLayout.jsx:269
 msgid "Continue"
 msgstr ""
 
@@ -20783,7 +20859,7 @@ msgstr ""
 #: src/modules/dashboard/config/data/freeProComparisonList.js:246
 #: src/modules/dashboard/config/nav/main-nav.jsx:20
 #: src/modules/dashboard/lib/utils.js:202
-#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:45
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:120
 msgid "Widgets"
 msgstr ""
 
@@ -21636,33 +21712,33 @@ msgstr ""
 msgid "Setup steps"
 msgstr ""
 
-#: src/modules/dashboard/layouts/WizardLayout.jsx:204
-#: src/modules/dashboard/layouts/WizardLayout.jsx:214
+#: src/modules/dashboard/layouts/WizardLayout.jsx:210
+#: src/modules/dashboard/layouts/WizardLayout.jsx:220
 msgid "MotionKit could not be installed automatically. You can install it from Plugins > Add New."
 msgstr ""
 
-#: src/modules/dashboard/layouts/WizardLayout.jsx:259
+#: src/modules/dashboard/layouts/WizardLayout.jsx:265
 msgid "Installing MotionKit…"
 msgstr ""
 
-#: src/modules/dashboard/layouts/WizardLayout.jsx:260
+#: src/modules/dashboard/layouts/WizardLayout.jsx:266
 msgid "Install MotionKit & Continue"
 msgstr ""
 
-#: src/modules/dashboard/layouts/WizardLayout.jsx:285
+#: src/modules/dashboard/layouts/WizardLayout.jsx:291
 msgid "Skip setup and go to dashboard"
 msgstr ""
 
-#: src/modules/dashboard/layouts/WizardLayout.jsx:289
-#: src/modules/dashboard/layouts/WizardLayout.jsx:316
+#: src/modules/dashboard/layouts/WizardLayout.jsx:295
+#: src/modules/dashboard/layouts/WizardLayout.jsx:322
 msgid "Go back"
 msgstr ""
 
-#: src/modules/dashboard/layouts/WizardLayout.jsx:295
+#: src/modules/dashboard/layouts/WizardLayout.jsx:301
 msgid "Maybe later"
 msgstr ""
 
-#: src/modules/dashboard/layouts/WizardLayout.jsx:300
+#: src/modules/dashboard/layouts/WizardLayout.jsx:306
 msgid "Skip for now"
 msgstr ""
 
@@ -22124,37 +22200,37 @@ msgstr ""
 msgid "What is MCP?"
 msgstr ""
 
-#: src/modules/dashboard/pages/AnimationSettings.jsx:42
+#: src/modules/dashboard/pages/AnimationSettings.jsx:43
 #: src/modules/dashboard/pages/Performance.jsx:496
 #: src/modules/dashboard/pages/Performance.jsx:516
 msgid "Performance"
 msgstr ""
 
-#: src/modules/dashboard/pages/AnimationSettings.jsx:50
+#: src/modules/dashboard/pages/AnimationSettings.jsx:51
 msgid "Library"
 msgstr ""
 
-#: src/modules/dashboard/pages/AnimationSettings.jsx:66
+#: src/modules/dashboard/pages/AnimationSettings.jsx:70
 msgid "AAE Popup"
 msgstr ""
 
-#: src/modules/dashboard/pages/AnimationSettings.jsx:69
+#: src/modules/dashboard/pages/AnimationSettings.jsx:73
 msgid "Popups already have a full v4 builder — create one under Templates, then set its triggers and appearance from the popup's own settings."
 msgstr ""
 
-#: src/modules/dashboard/pages/AnimationSettings.jsx:75
+#: src/modules/dashboard/pages/AnimationSettings.jsx:79
 msgid "There is nothing to configure here, so this tab intentionally has no panel."
 msgstr ""
 
-#: src/modules/dashboard/pages/AnimationSettings.jsx:241
+#: src/modules/dashboard/pages/AnimationSettings.jsx:247
 msgid "Legacy (v3) features"
 msgstr ""
 
-#: src/modules/dashboard/pages/AnimationSettings.jsx:249
+#: src/modules/dashboard/pages/AnimationSettings.jsx:255
 msgid "Keeps the older AAE widgets in the Elementor widget panel, and the AAE Preloader, Cursor, Scroll to Top, Scroll Indicator and Popup tabs in Elementor → Site Settings."
 msgstr ""
 
-#: src/modules/dashboard/pages/AnimationSettings.jsx:255
+#: src/modules/dashboard/pages/AnimationSettings.jsx:261
 msgid "Turning this off only hides them. Pages that already use an older widget keep rendering exactly as before, and anything configured in those tabs keeps working — nothing is deleted or switched off."
 msgstr ""
 
@@ -22287,10 +22363,6 @@ msgstr ""
 
 #: src/modules/dashboard/pages/Migration.jsx:187
 msgid "Done. Your settings are on the new storage names."
-msgstr ""
-
-#: src/modules/dashboard/pages/Migration.jsx:190
-msgid "Something went wrong."
 msgstr ""
 
 #: src/modules/dashboard/pages/Migration.jsx:205
@@ -22879,43 +22951,43 @@ msgstr ""
 msgid "Feature type"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:54
+#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:67
 msgid "You're all set!"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:57
+#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:70
 msgid "Your setup is complete. Before you start building, come say hello in our community."
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:69
+#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:77
 msgid "Animation Addons Facebook Group"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:70
+#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:78
 msgid "Community"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:71
+#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:79
 msgid "Ask questions, share your animated pages and hear about new widgets and templates first."
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:72
+#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:80
 msgid "Join the Facebook Group"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:83
+#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:86
 msgid "Animation Addons on YouTube"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:85
+#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:88
 msgid "Watch tutorials on GSAP animations, templates and the Elementor MCP."
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:86
+#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:89
 msgid "Subscribe on YouTube"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:93
+#: src/modules/dashboard/pages/wizards/steps/WizFinish.jsx:96
 msgid "Create a new page"
 msgstr ""
 
@@ -23008,221 +23080,245 @@ msgstr ""
 msgid "Free vs Pro"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:5
+#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:6
 msgid "Builds full pages and whole websites from 10,000+ section templates"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:6
+#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:7
 msgid "Adds GSAP animation such as split text, parallax and pinning when you ask"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:7
+#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:8
 msgid "Creates real Elementor widgets you can edit in the Style tab"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:8
+#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:9
 msgid "Uses your global Classes and Variables, so pages match your design"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:9
+#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:10
 msgid "Uses your own Claude or ChatGPT plan, with secure sign-in and no password in the chat"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:13
-msgid "Install and activate Animation Addons Pro, then open AI Configuration in the dashboard."
-msgstr ""
-
-#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:14
-msgid "In Claude or ChatGPT, add a custom connector with your website address."
-msgstr ""
-
-#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:15
-msgid "Sign in with your WordPress account and approve the connection."
-msgstr ""
-
-#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:16
-msgid "Start a new chat and describe the page or animation you want."
-msgstr ""
-
-#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:33
+#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:27
 msgid "Build Elementor websites by chatting with Claude or ChatGPT"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:36
+#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:30
 msgid "Connect your AI to your site once. Then describe the page or animation you want, and it builds it for you."
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:50
+#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:44
 msgid "Set up AI & Connections"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:59
+#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:53
 msgid "See how it works"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:68
+#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:62
 msgid "Read the setup guide"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:89
-msgid "AI chat"
-msgstr ""
-
-#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:91
-msgid "Connected to your site"
-msgstr ""
-
-#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:95
-msgid "Build a landing page for my coffee shop with a parallax hero and a menu section."
-msgstr ""
-
-#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:98
-msgid "Done. I built a 6-section page from Animation Addons sections and added a parallax effect to the hero. Every part is a normal Elementor widget you can edit."
-msgstr ""
-
-#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:118
-msgid "Connect in 4 steps"
-msgstr ""
-
-#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:6
-msgid "Visual timeline to sequence every element"
+#: src/modules/dashboard/pages/wizards/steps/WizMcp.jsx:69
+msgid "Claude chat importing an Animation Addons starter template through the Elementor MCP"
 msgstr ""
 
 #: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:7
-msgid "110+ ready-made animation presets"
+msgid "Visual timeline to sequence every element"
 msgstr ""
 
 #: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:8
-msgid "ScrollTrigger controls: pin, scrub and triggers"
+msgid "110+ ready-made animation presets"
 msgstr ""
 
 #: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:9
-msgid "Text reveals by line, word or character"
+msgid "ScrollTrigger controls: pin, scrub and triggers"
 msgstr ""
 
 #: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:10
+msgid "Text reveals by line, word or character"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:11
 msgid "Works with Elementor, Bricks, Gutenberg and 20+ builders"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:14
-msgid "Heading · Text reveal"
-msgstr ""
-
-#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:15
-msgid "Subtext · Fade up"
-msgstr ""
-
-#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:16
-msgid "Button · Scale in"
-msgstr ""
-
-#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:17
-msgid "Section · Pin"
-msgstr ""
-
-#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:29
+#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:23
 msgid "From the team behind Animation Addons"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:31
+#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:25
 msgid "Animate visually with MotionKit"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:34
+#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:28
 msgid "MotionKit is a no-code GSAP animation editor for WordPress. Build scroll, text, hover and page-load animations on a visual timeline, then publish them to your live site."
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:45
+#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:39
 msgid "Install MotionKit (free plan: 1 site, 1 page, 10 animations)"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:49
+#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:43
 msgid "Installed from WordPress.org only if ticked. Remove it any time from Plugins."
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:58
+#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:52
 msgid "View on WordPress.org"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:66
+#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:60
 msgid "Learn more at motionkit.io"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizTemplates.jsx:25
-msgid "Explore 400+ pre-built websites"
+#: src/modules/dashboard/pages/wizards/steps/WizMotionKit.jsx:73
+msgid "MotionKit visual editor with a text reveal animation on the timeline"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizTemplates.jsx:12
+msgid "Fashion Designer website template"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizTemplates.jsx:13
+msgid "Cleaning Service website template"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizTemplates.jsx:14
+msgid "Handyman website template"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizTemplates.jsx:15
+msgid "Architecture Studio website template"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizTemplates.jsx:16
+msgid "Yoga Trainer website template"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizTemplates.jsx:17
+msgid "Event website template"
 msgstr ""
 
 #: src/modules/dashboard/pages/wizards/steps/WizTemplates.jsx:28
+msgid "Explore 400+ pre-built websites"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizTemplates.jsx:31
 msgid "Start from a ready-made website instead of a blank page. Pick a full site or a single section and import it with one click."
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizTemplates.jsx:35
+#: src/modules/dashboard/pages/wizards/steps/WizTemplates.jsx:38
 msgid "Instant setup with one-click demo import"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizTemplates.jsx:36
+#: src/modules/dashboard/pages/wizards/steps/WizTemplates.jsx:39
 msgid "Includes 100+ Elementor 4 websites"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizTemplates.jsx:37
+#: src/modules/dashboard/pages/wizards/steps/WizTemplates.jsx:40
 msgid "Ready-made header and footer sections"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizTemplates.jsx:46
+#: src/modules/dashboard/pages/wizards/steps/WizTemplates.jsx:49
 msgid "Browse templates"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:48
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:10
+msgid "System Specs:"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:11
+msgid "WordPress, PHP, and server versions, plus site language and charset."
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:14
+msgid "Plugin Data:"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:15
+msgid "Active plugins, active theme, total count of inactive plugins, and which Animation Addons widgets you use."
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:19
+msgid "Your admin email, name, site URL, plugin version and site language, so we can send you product updates. They go to animation-addons.com and our email service, Brevo. You get a welcome email right away, every email has an unsubscribe link, and Settings > Email Updates can stop or delete it any time."
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:44
+msgid "What We Collect?"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:47
+msgid "We only collect usage data if you choose to share it."
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:50
+msgid "Here is what is included:"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:60
+msgid "What we NEVER collect:"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:62
+msgid "Your website content, visitor data, or the names of your inactive plugins. Zero spam promise."
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:73
+msgid "Read our privacy policy"
+msgstr ""
+
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:123
 msgid "Installations"
 msgstr ""
 
 #. translators: %s: plugin version number.
-#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:59
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:134
 #, js-format
 msgid "Version %s"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:66
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:141
 msgid "Welcome to Animation Addons"
 msgstr ""
 
 #. translators: %d: number of setup steps.
-#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:71
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:146
 #, js-format
 msgid "Thanks for choosing Animation Addons for Elementor. Set up your widgets, extensions and templates in %d quick step."
 msgid_plural "Thanks for choosing Animation Addons for Elementor. Set up your widgets, extensions and templates in %d quick steps."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:85
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:160
 msgid "Which Elementor version do you build with?"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:88
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:163
 msgid "We pre-selected the version on your site"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:94
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:169
 msgid "Elementor V4"
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:95
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:170
 msgid "For sites built with the new V4 editor. We turn on the widgets, extensions and templates made for V4."
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:102
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:177
 msgid "Needs Elementor 4 with the V4 editor turned on."
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:111
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:186
 msgid "For sites built with the classic V3 editor. We turn on the widgets, extensions and templates made for V3."
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:136
-msgid "Share anonymous usage data to help us improve Animation Addons. Nothing is sent unless you tick this."
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:211
+msgid "Share usage data and get product updates by email to help us improve Animation Addons. Untick this if you do not want to share."
 msgstr ""
 
-#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:146
+#: src/modules/dashboard/pages/wizards/steps/WizWelcome.jsx:223
 msgid "What we collect"
 msgstr ""
 

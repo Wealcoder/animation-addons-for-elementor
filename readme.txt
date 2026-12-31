@@ -5,7 +5,7 @@ Tags: elementor addons, elementor widgets, animation, elementor templates, mcp
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.2.21
+Stable tag: 4.2.22
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -403,16 +403,19 @@ Vendored libraries:
 
 == Changelog ==
 
-= 4.2.21 =
+= 4.2.22 =
 * Added: Email updates: the setup wizard box "Share usage data and get product updates by email" (ticked by default) and Settings > Email Updates let an administrator get product emails at their own address. Every email has an unsubscribe link, and Settings > Email Updates has "Stop emails" and "Delete my data".
+* Changed: Setup wizard: the Templates, Elementor MCP and MotionKit steps show real pictures of the templates, an MCP chat and the MotionKit editor.
+* Changed: Setup wizard: the Finish step shows the Facebook and YouTube logos next to the community links.
+* Changed: Setup wizard: the box for sharing usage data and getting product updates is ticked by default. Untick it on the Welcome step to share nothing. "What we collect" next to it opens a short list of what would be shared.
+
+= 4.2.21 =
 * Added: Pages list: "Reduce Elementor data" on large Elementor pages. It removes empty settings that change nothing, so the page looks the same and saves with a much smaller request. The original is kept as a backup, with "Restore original Elementor data" in the same row.
 * Fixed: Saving a page built from template library sections could fail with "413 Request Entity Too Large" on hosts that limit the request size (for example XServer's firewall). Inserted V3 sections no longer carry thousands of empty settings: a 7-section page went from 2.2 MB to 527 KB.
 * Fixed: Inserting a V3 section from the template library no longer sends the whole template file from the browser to your site; the site downloads it itself. If that is not possible, the old way is used.
 * Fixed: Translations: the dashboard, setup wizard, Page Import and CPT Builder screens can now be translated. Their text was hardcoded in English, and translations made with Loco Translate or on translate.wordpress.org were not loaded for these screens.
 * Fixed: Dashboard on right-to-left sites (Persian, Arabic, Hebrew, Urdu): the notification panel and other side panels open from the left, so the WordPress menu no longer covers their title and close button.
 * Fixed: Animated Heading: Persian, Arabic and Urdu letters stay joined in character animations when Animation Addons Pro 4.5.3 or newer is active.
-* Changed: Setup wizard: the Templates, Elementor MCP and MotionKit steps show real pictures of the templates, an MCP chat and the MotionKit editor.
-* Changed: Setup wizard: the Finish step shows the Facebook and YouTube logos next to the community links.
 
 = 4.2.20 =
 * Removed: Code Snippets is no longer part of the free plugin. Snippets you saved are kept, not deleted, and run again with Animation Addons Pro 4.5.2 or newer. Administrators of a site with saved snippets see a short notice that can be dismissed.
