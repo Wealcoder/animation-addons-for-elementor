@@ -117,7 +117,7 @@ const WizardLayout = () => {
     Object.keys(allAtomicExtensions?.elements || {}).length > 0;
 
   const [mode, setMode] = useState(atomicAvailable ? "v4" : "v3");
-  const [usageOptIn, setUsageOptIn] = useState(false);
+  const [usageOptIn, setUsageOptIn] = useState(true);
   const [installMotionKit, setInstallMotionKit] = useState(false);
   const [busy, setBusy] = useState(false);
   const [mkError, setMkError] = useState("");
@@ -181,6 +181,12 @@ const WizardLayout = () => {
         action: "aaeaddon_wizard_usage_optin",
         optin: usageOptIn ? "yes" : "no",
       }).catch(() => null);
+
+      // Same box: the admin's own email, read on the server (never typed
+      // here). Sent once, to animation-addons.com only; a repeat is skipped.
+      if (usageOptIn) {
+        wizPost({ action: "aaeaddon_subscribe" }).catch(() => null);
+      }
     }
 
     if (step === "features") {

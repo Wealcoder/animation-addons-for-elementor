@@ -2,6 +2,80 @@ import { cn } from "@/lib/utils";
 import { STAGE_BG, useWizard } from "@/components/wizards/WizShared";
 import { Checkbox } from "@/components/ui/checkbox";
 import { __, _n, sprintf } from "@wordpress/i18n";
+import { useState } from "react";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+
+const COLLECTED = [
+  {
+    t: __("System Specs:", "animation-addons-for-elementor"),
+    d: __("WordPress, PHP, and server versions, plus site language and charset.", "animation-addons-for-elementor"),
+  },
+  {
+    t: __("Plugin Data:", "animation-addons-for-elementor"),
+    d: __("Active plugins, active theme, total count of inactive plugins, and which Animation Addons widgets you use.", "animation-addons-for-elementor"),
+  },
+  {
+    t: __("Contact:", "animation-addons-for-elementor"),
+    d: __(
+      "Your admin email, name, site URL, plugin version and site language, so we can send you product updates. They go to animation-addons.com and our email service, Brevo. You get a welcome email right away, every email has an unsubscribe link, and Settings > Email Updates can stop or delete it any time.",
+      "animation-addons-for-elementor"
+    ),
+  },
+];
+
+const CollectDialog = ({ open, setOpen }) => (
+  <Dialog open={open} onOpenChange={setOpen}>
+    {/* DialogContent ships bg-transparent: the background must be passed. */}
+    <DialogContent
+      hideClose
+      className="w-[600px] max-w-[calc(100vw-32px)] pr-0 bg-white rounded-2xl overflow-hidden shadow-[0_24px_60px_rgba(10,10,15,0.25)]"
+    >
+      <DialogClose
+        aria-label={__("Close", "animation-addons-for-elementor")}
+        className="absolute top-4 right-4 w-9 h-9 p-0 m-0 flex items-center justify-center rounded-full border-0 bg-[#F4F4F6] text-[#26262E] cursor-pointer transition-colors hover:bg-[#E4E4E9] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EE2A2C]"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+        </svg>
+      </DialogClose>
+      <div className="p-8 pr-16 flex flex-col gap-4 text-[#4A4A55]">
+        <DialogHeader>
+          <DialogTitle className="m-0 text-[26px] leading-tight font-bold tracking-[-0.01em] text-[#020202] text-start">
+            {__("What We Collect?", "animation-addons-for-elementor")}
+          </DialogTitle>
+          <DialogDescription className="m-0 pt-2 text-sm leading-relaxed text-[#4A4A55] text-start">
+            {__("We only collect usage data if you choose to share it.", "animation-addons-for-elementor")}
+          </DialogDescription>
+        </DialogHeader>
+        <p className="m-0 text-sm leading-relaxed">{__("Here is what is included:", "animation-addons-for-elementor")}</p>
+        <ul className="m-0 pl-5 list-disc flex flex-col gap-2 text-sm leading-relaxed">
+          {COLLECTED.map((item) => (
+            <li key={item.t} className="leading-relaxed">
+              <strong className="font-semibold text-[#020202]">{item.t}</strong> {item.d}
+            </li>
+          ))}
+        </ul>
+        <p className="m-0 text-sm leading-relaxed">
+          <strong className="font-semibold text-[#020202]">
+            {__("What we NEVER collect:", "animation-addons-for-elementor")}
+          </strong>{" "}
+          {__(
+            "Your website content, visitor data, or the names of your inactive plugins. Zero spam promise.",
+            "animation-addons-for-elementor"
+          )}
+        </p>
+        <a
+          href="https://animation-addons.com/privacy-policy/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="self-start text-sm text-[#C8431F] underline"
+        >
+          {__("Read our privacy policy", "animation-addons-for-elementor")}
+        </a>
+      </div>
+    </DialogContent>
+  </Dialog>
+);
 
 const VersionCard = ({ id, title, desc, note, selected, disabled, onPick }) => (
   <button
@@ -40,6 +114,7 @@ const VersionCard = ({ id, title, desc, note, selected, disabled, onPick }) => (
 
 const WizWelcome = () => {
   const { mode, setMode, atomicAvailable, usageOptIn, setUsageOptIn } = useWizard();
+  const [collectOpen, setCollectOpen] = useState(false);
 
   const stats = [
     { n: `${WCF_ADDONS_ADMIN?.widgets?.total || 100}+`, l: __("Widgets", "animation-addons-for-elementor") },
@@ -134,19 +209,22 @@ const WizWelcome = () => {
         <Checkbox checked={usageOptIn} onCheckedChange={(v) => setUsageOptIn(v === true)} className="w-4 h-4 shrink-0 mt-0.5 p-0 cursor-pointer flex items-center justify-center" svgClassName="h-3.5 w-3.5" />
         <span className="leading-normal">
           {__(
-            "Share anonymous usage data to help us improve Animation Addons. Nothing is sent unless you tick this.",
+            "Share usage data and get product updates by email to help us improve Animation Addons. Untick this if you do not want to share.",
             "animation-addons-for-elementor"
           )}{" "}
-          <a
-            href="https://animation-addons.com/privacy-policy/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[#C8431F] underline"
+          <button
+            type="button"
+            onClick={(e) => {
+              e.preventDefault();
+              setCollectOpen(true);
+            }}
+            className="p-0 m-0 bg-transparent border-0 text-[13px] leading-normal text-[#C8431F] underline cursor-pointer"
           >
             {__("What we collect", "animation-addons-for-elementor")}
-          </a>
+          </button>
         </span>
       </label>
+      <CollectDialog open={collectOpen} setOpen={setCollectOpen} />
     </div>
   );
 };

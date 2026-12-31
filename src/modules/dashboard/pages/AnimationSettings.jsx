@@ -1,4 +1,5 @@
 import FeaturePanel from "@/components/animation-settings/FeaturePanel";
+import EmailUpdatesPanel from "@/components/animation-settings/EmailUpdatesPanel";
 import InfoNote from "@/components/shared/InfoToggle";
 import ShowIntegrationsLibrary from "@/components/integrations/ShowIntegrationsLibrary";
 import Performance from "@/pages/Performance";
@@ -48,6 +49,9 @@ const SECTIONS = [
    * filtered out below.
    */
   { id: "library", schemaKey: null, label: __("Library", "animation-addons-for-elementor") },
+  // Stop emails / Delete my data must always be one click away (see
+  // inc/admin/class-subscribe.php), so this tab is never filtered out.
+  { id: "email", schemaKey: null, label: __("Email Updates", "animation-addons-for-elementor") },
 ];
 
 const HAS_LIBRARY = !!(
@@ -209,6 +213,8 @@ const AnimationSettings = () => {
           // Same arrangement as Performance: own store slice (allLibrary
           // through the app context), own save endpoint, own Save button.
           <ShowIntegrationsLibrary embedded />
+        ) : active.id === "email" ? (
+          <EmailUpdatesPanel />
         ) : (
           <PopupNotice />
         )}
@@ -230,7 +236,7 @@ const AnimationSettings = () => {
           // Hidden on the Performance section: that one governs how scripts
           // are DELIVERED and has nothing to do with the v3 chrome surface, so
           // leaving this sitting under it reads as if the switch applied there.
-          hidden={section === "performance"}
+          hidden={section === "performance" || section === "email"}
         >
           <div className="flex flex-row items-center justify-between gap-4">
             <InfoNote

@@ -60,7 +60,7 @@ return array(
 		'wcf_custom_font_setting'                 => 'aaeaddon_custom_font_setting',
 		'wcf_code_snippet_rewrite_rules_flushed'  => 'aaeaddon_code_snippet_rewrite_rules_flushed',
 		'wcf_templates_library'                   => 'aaeaddon_templates_library',
-		'wcf_addons_wizard_subscribed'            => 'aaeaddon_wizard_subscribed',       // written by a removed feature; listed so uninstall clears it
+		'wcf_addons_wizard_subscribed'            => 'aaeaddon_wizard_subscribed',       // email updates state (inc/admin/class-subscribe.php); uninstall clears it
 		'aae_installed'                           => 'aaeaddon_installed',
 		'aae_animation_settings'                  => 'aaeaddon_animation_settings',      // holds legacy_v3 / legacy_v3_user_set
 		'aae_atomic_widgets'                      => 'aaeaddon_atomic_widgets',          // * absent ≠ empty; Pro's Performance wizard writes it

@@ -1335,6 +1335,8 @@ class Plugin
 				add_action( 'admin_menu', array( $this, 'register_setup_complete_page' ), 999 );
 			}
 			require_once AAEADDON_PATH . 'inc/admin/dashboard.php';
+			// Email updates opt-in (wizard box + Settings panel). Sends only to animation-addons.com, only on an admin's click.
+			require_once AAEADDON_PATH . 'inc/admin/class-subscribe.php';
 
 			// JS translations of the admin React screens: finds the per-source
 			// JSON files that translate.wordpress.org and Loco Translate write.

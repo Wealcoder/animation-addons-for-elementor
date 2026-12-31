@@ -689,6 +689,9 @@ class Aaeaddon_Admin_Init
 			 * on-demand design exists to avoid.
 			 */
 			'usage' => apply_filters('aaeaddon/usage/dashboard_payload', array()),
+
+			// Email updates state for Settings -> Email Updates; never carries the token.
+			'subscription' => \Wealcoder\AnimationAddons\Admin\Aaeaddon_Subscribe::status(),
 		);
 
 		wp_localize_script('wcf-admin', 'WCF_ADDONS_ADMIN', $localize_data);

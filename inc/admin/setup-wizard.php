@@ -285,6 +285,9 @@ class Aaeaddon_Setup_Wizard_Init
 			// Appearance > Themes. Nothing here installs or activates a theme.
 			'theme_status' => $this->theme_status('hello-animation'),
 
+			// Email updates state; never carries the token.
+			'subscription' => \Wealcoder\AnimationAddons\Admin\Aaeaddon_Subscribe::status(),
+
 			'user' => [
 				'email'        => $current_user->user_email,
 				'roles'        => $current_user->roles,

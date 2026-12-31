@@ -1,17 +1,30 @@
 import { BTN, ExternalIcon, STAGE_BG, adminUrl, useWizard } from "@/components/wizards/WizShared";
 import { __ } from "@wordpress/i18n";
 
-const CommunityCard = ({ icon, iconBg, title, sub, text, cta, href, primary }) => (
+// Brand logos as drawn in the design: the Facebook "f" in its round blue mark,
+// the YouTube play button in its red rounded rectangle. No tile behind them.
+const FacebookLogo = () => (
+  <svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" className="shrink-0 block">
+    <circle cx="22" cy="22" r="22" fill="#0866FF" />
+    <path
+      d="M24.6 44V28.7h5.1l.8-6h-5.9v-3.8c0-1.7.5-2.9 3-2.9h3.1v-5.3c-.5-.1-2.4-.3-4.6-.3-4.5 0-7.6 2.8-7.6 7.8v4.5h-5.1v6h5.1V44h6.1z"
+      fill="#FFFFFF"
+    />
+  </svg>
+);
+
+const YouTubeLogo = () => (
+  <svg aria-hidden="true" width="48" height="44" viewBox="0 0 48 44" className="shrink-0 block">
+    <rect x="0" y="8" width="48" height="34" rx="9" fill="#FF0000" />
+    <path d="M19.5 17.5v15l13-7.5-13-7.5z" fill="#FFFFFF" />
+  </svg>
+);
+
+const CommunityCard = ({ icon, title, sub, text, cta, href, primary }) => (
   <section className="w-[440px] max-w-full box-border flex flex-col gap-3 px-6 py-[22px] bg-white border border-solid border-[#E4E4E9] rounded-2xl shadow-[0_12px_32px_rgba(23,23,28,0.06)]">
     <div className="flex items-center gap-3">
-      <span
-        aria-hidden="true"
-        className="w-11 h-11 shrink-0 rounded-xl flex items-center justify-center"
-        style={{ background: iconBg }}
-      >
-        {icon}
-      </span>
-      <div className="flex flex-col gap-1">
+      {icon}
+      <div className="flex flex-col gap-0.5">
         <h2 className="overflow-visible m-0 p-0 text-lg leading-tight font-bold text-[#020202]">{title}</h2>
         <span className="text-[13px] leading-none text-[#5C5C68]">{sub}</span>
       </div>
@@ -60,12 +73,7 @@ const WizFinish = () => {
 
       <div className="flex gap-5 flex-wrap justify-center">
         <CommunityCard
-          iconBg="#1464D2"
-          icon={
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF">
-              <path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H7v4h2v9h4v-9h3l1-4h-4V9c0-.6.4-1 1-1z" />
-            </svg>
-          }
+          icon={<FacebookLogo />}
           title={__("Animation Addons Facebook Group", "animation-addons-for-elementor")}
           sub={__("Community", "animation-addons-for-elementor")}
           text={__("Ask questions, share your animated pages and hear about new widgets and templates first.", "animation-addons-for-elementor")}
@@ -74,12 +82,7 @@ const WizFinish = () => {
           primary
         />
         <CommunityCard
-          iconBg="#E5262A"
-          icon={
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF">
-              <path d="M9 7.5v9l8-4.5-8-4.5z" />
-            </svg>
-          }
+          icon={<YouTubeLogo />}
           title={__("Animation Addons on YouTube", "animation-addons-for-elementor")}
           sub="@AnimationAddons"
           text={__("Watch tutorials on GSAP animations, templates and the Elementor MCP.", "animation-addons-for-elementor")}
